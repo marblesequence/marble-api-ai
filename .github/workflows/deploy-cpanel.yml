@@ -18,6 +18,17 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore Git file timestamps for delta sync
+        run: |
+          git ls-files -z | while IFS= read -r -d '' file; do
+            ts=$(git log -1 --format=%at -- "$file" || true)
+            if [ -n "$ts" ]; then
+              touch -d "@$ts" "$file"
+            fi
+          done
 
       - name: Set up PHP 8.4
         uses: shivammathur/setup-php@v2
@@ -48,39 +59,48 @@ jobs:
           npm ci
           npm run build
 
-      - name: Delta/Diff deploy via FTPS to cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          security: loose
-          # Change to ./public_html/ if your cPanel FTP account lands in your home directory instead of public_html
-          server-dir: ./
-          state-name: .ftp-deploy-sync-state.json
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            node_modules/**
-            tests/**
-            .env
-            .env.*
-            !.env.example
-            storage/logs/**
-            storage/framework/sessions/**
-            storage/framework/cache/**
-            storage/framework/views/**
-            database/database.sqlite
-            **/*.md
-            phpunit.xml
-            .phpunit*
-            .vscode/**
-            .idea/**
-            cgi-bin/**
-            .well-known/**
-            vendor/**/.git/**
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Delta/Diff deploy via FTPS (lftp) to cPanel
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          # Change remote target ./ to ./public_html/ if your cPanel FTP user lands in home directory
+          lftp --env-password -u "${FTP_USERNAME}," "ftp://${FTP_SERVER}" <<EOF
+            set cmd:fail-exit yes
+            set ftp:passive-mode true
+            set ftp:ssl-allow true
+            set ftp:ssl-protect-data true
+            set ssl:verify-certificate no
+            set net:max-retries 3
+            set net:timeout 25
+            mirror --reverse --only-newer --delete --no-perms --parallel=4 --verbose \
+              --exclude-glob '.git*' \
+              --exclude '.github/' \
+              --exclude 'node_modules/' \
+              --exclude 'tests/' \
+              --exclude-glob '.env' \
+              --exclude-glob '.env.backup' \
+              --exclude-glob '.env.production' \
+              --exclude 'storage/logs/' \
+              --exclude 'storage/framework/sessions/' \
+              --exclude 'storage/framework/cache/' \
+              --exclude 'storage/framework/views/' \
+              --exclude 'database/database.sqlite' \
+              --exclude-glob '*.md' \
+              --exclude 'phpunit.xml' \
+              --exclude-glob '.phpunit*' \
+              --exclude '.vscode/' \
+              --exclude '.idea/' \
+              --exclude 'cgi-bin/' \
+              --exclude '.well-known/' \
+              --exclude-glob 'vendor/**/.git*' \
+              ./ ./
+            bye
+          EOF
 
       - name: Run pending migrations (optional)
         env:
