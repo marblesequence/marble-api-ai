@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to sensitive dotfiles and project internals
+    RewriteRule ^(\.env|\.git|\.ftp-deploy-sync-state\.json|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js) - [F,L,NC]
+    RewriteRule ^(storage|database|bootstrap|config|app|routes|resources|tests|vendor)/ - [F,L,NC]
+
+    # Route all requests transparently into Laravel's public/ directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
+
+Options -Indexes

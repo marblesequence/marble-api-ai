@@ -1,0 +1,87 @@
+name: Deploy Laravel to cPanel (Delta/Diff)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Delta Sync to cPanel
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, pdo_sqlite, openssl, curl, zip, fileinfo
+          tools: composer:v2
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-
+
+      - name: Install Composer production dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Build production Vite assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Delta/Diff deploy via FTPS to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          # Change to ./public_html/ if your cPanel FTP account lands in your home directory instead of public_html
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            node_modules/**
+            tests/**
+            .env
+            .env.*
+            !.env.example
+            storage/logs/**
+            storage/framework/sessions/**
+            storage/framework/cache/**
+            storage/framework/views/**
+            database/database.sqlite
+            **/*.md
+            phpunit.xml
+            .phpunit*
+            .vscode/**
+            .idea/**
+            cgi-bin/**
+            .well-known/**
+            vendor/**/.git/**
+
+      - name: Run pending migrations (optional)
+        if: ${{ secrets.DEPLOY_MIGRATE_URL != '' }}
+        run: curl --fail --silent --show-error -H "Accept: application/json" "${{ secrets.DEPLOY_MIGRATE_URL }}"
