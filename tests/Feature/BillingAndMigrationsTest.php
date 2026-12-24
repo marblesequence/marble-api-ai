@@ -169,4 +169,39 @@ class BillingAndMigrationsTest extends TestCase
             ->assertRedirect(route('dashboard.migrations.index'))
             ->assertSessionHas('status');
     }
+
+    public function test_standalone_cpanel_migration_runner_route_and_buttons(): void
+    {
+        Config::set('services.deploy.migrate_token', 'cpanel-token-xyz');
+
+        // Locked view renders without exposing DB details or action buttons
+        $this->get('/cpanel/migrations')
+            ->assertStatus(200)
+            ->assertSee('Unlock Migration Console')
+            ->assertDontSee('Run Migrations');
+
+        // Invalid token blocked on POST actions
+        $this->post('/cpanel/migrations/run', ['token' => 'wrong'])->assertStatus(403);
+        $this->post('/cpanel/migrations/seed', ['token' => 'wrong'])->assertStatus(403);
+        $this->post('/cpanel/migrations/cache-clear', ['token' => 'wrong'])->assertStatus(403);
+
+        // Unlocked view shows Run Migrations button and migration list
+        $this->get('/cpanel/migrations?token=cpanel-token-xyz')
+            ->assertStatus(200)
+            ->assertSee('Run Migrations')
+            ->assertSee('Run Seeder')
+            ->assertSee('Clear Caches')
+            ->assertSee('2026_01_03_000001_create_billing_tables');
+
+        // Run Migrations button executes cleanly without sessions
+        $this->post('/cpanel/migrations/run', ['token' => 'cpanel-token-xyz'])
+            ->assertStatus(200)
+            ->assertSee('Database migrations executed.')
+            ->assertSee('Artisan Output');
+
+        // Clear Caches button executes cleanly
+        $this->post('/cpanel/migrations/cache-clear', ['token' => 'cpanel-token-xyz'])
+            ->assertStatus(200)
+            ->assertSee('Application caches cleared.');
+    }
 }
