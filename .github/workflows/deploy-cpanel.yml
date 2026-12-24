@@ -80,6 +80,7 @@ jobs:
             set net:max-retries 3
             set net:timeout 25
             cd public_html/marblesequence.com || cd /public_html/marblesequence.com || cd .
+            mkdir -p -f storage/framework/views storage/framework/cache/data storage/framework/sessions storage/logs bootstrap/cache
             set cmd:fail-exit yes
             pwd
             mirror --reverse --only-newer --delete --no-perms --parallel=4 --verbose \
@@ -90,10 +91,10 @@ jobs:
               --exclude-glob '.env' \
               --exclude-glob '.env.backup' \
               --exclude-glob '.env.production' \
-              --exclude 'storage/logs/' \
-              --exclude 'storage/framework/sessions/' \
-              --exclude 'storage/framework/cache/' \
-              --exclude 'storage/framework/views/' \
+              --exclude-glob 'storage/logs/*.log' \
+              --exclude-glob 'storage/framework/sessions/*' \
+              --exclude-glob 'storage/framework/cache/data/*' \
+              --exclude-glob 'storage/framework/views/*.php' \
               --exclude 'database/database.sqlite' \
               --exclude-glob '*.md' \
               --exclude 'phpunit.xml' \
