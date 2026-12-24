@@ -1,58 +1,159 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MarbleSequence — AI Model API & Inference Gateway
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**MarbleSequence** (`https://marblesequence.com`) is a Laravel 13 operational web platform for managing AI model registries, API endpoints, credential ownership, model configurations, inference request logs, usage analytics, billing, and deployments.
 
-## About Laravel
+- **Company:** Marble Sequence Technologies
+- **Founder:** Kavin Rajendran (Founded February 19, 2024)
+- **Americas HQ:** Marble Sequence Technologies Inc., 101 California Street, San Francisco, CA 94111, USA (`+1 415 104 0247`)
+- **APAC Engineering:** Marble Sequence Technologies (Pvt) Ltd, No. 42, Peradeniya Road, Kandy, Sri Lanka, 20000 (`+94 81 083 0247`)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Dashboard Access & RBAC Roles
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Open `/login` to sign in to the management console (`/dashboard`). The login screen includes Cloudflare Turnstile protection and quick role selectors. Default password for seeded workspace accounts: `password`.
 
-## Learning Laravel
+| Role | Email | Model Registry | API Endpoints | API Keys | Configurations | Requests | Delete / System |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Administrator** | `admin@marblesequence.com` | Full CRUD | Full CRUD | Full CRUD & Revoke | Full CRUD | Read, Log, Export, Delete | Full access, Inquiries, Migrations |
+| **ML Engineer** | `ml@marblesequence.com` | Create / Edit | Create / Edit | Read | Create / Edit | Read, Log, Export | Read-only |
+| **Developer** | `dev@marblesequence.com` | Read | Read | Create, Toggle, Delete own | Read | Read, Log, Export | Own keys only |
+| **Viewer** | `viewer@marblesequence.com` | Read | Read | Masked read | Read | Read & Export | Read-only |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Dashboard Modules
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 1. Overview & Performance Analytics (`/dashboard`)
+- Live SQL KPI cards for Registered Models, API Endpoints, API Keys, and Configurations.
+- Summary banner displaying total logged requests, 2xx success rate, average latency, and total token volume.
+- **14-day Inference Request Volume chart** comparing `2xx OK` vs `4xx/5xx` daily counts.
+- **Model Usage Distribution** bars and SQL-computed **HTTP 2xx Success Ring** with endpoint health breakdown (`Active`, `Degraded`, `Inactive`).
+- Recent Inference Requests ledger and live Activity feed.
 
-## Agentic Development
+### 2. Model Registry (`/dashboard/models`)
+- Full CRUD for AI models with semantic version tags, modality category (`LLM`, `Code`, `Vision`, `Embeddings`), engineering owner, context window size, serving runtime metadata (NVIDIA Dynamo, NIM, Triton, TensorRT-LLM, CUDA), and status (`Active`, `Staging`, `Deprecated`).
+- Search by name, slug, owner, or version with category and status filters.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 3. API Endpoint Management (`/dashboard/endpoints`)
+- Register versioned gateway URLs with strict HTTP/HTTPS URL validation, HTTP method (`POST`, `GET`, `PUT`), bound model relationship, environment (`production`, `staging`, `development`), region, target latency, and health status (`active`, `degraded`, `inactive`).
+- Filterable by environment, status, and keyword.
+
+### 4. API Key Management (`/dashboard/keys`)
+- Generates prefixed tokens (`ms_live_`, `ms_stg_`, `ms_dev_`).
+- Plaintext token is displayed **once** on creation with a copy button; only the **SHA-256 hash** and masked prefix (`ms_live_••••XXXX`) are persisted in SQL.
+- Track owner name/email, rate limit (RPM), optional expiration date, and instant **Activate / Revoke** toggle (`PATCH /dashboard/keys/{apiKey}/toggle`).
+
+### 5. Inference Request History (`/dashboard/requests`)
+- Chronological, filterable audit ledger storing `request_uid`, bound model, endpoint, API key prefix, environment, latency (ms), prompt/completion/total tokens, HTTP status code, and UTC timestamp.
+- Manual request logger modal that automatically computes `total_tokens = prompt_tokens + completion_tokens` and updates the API key's `last_used_at`.
+- Streaming **CSV export** at `/dashboard/requests/export`.
+
+### 6. Configuration Management (`/dashboard/configs`)
+- Manage validated inference profiles linked to models and optional endpoints.
+- Strict server-side validation for `temperature` (`0–2`), `top_p` (`0–1`), `max_tokens` (`64–128000`), `timeout_ms` (`500–120000`), `retry_attempts` (`0–5`), and valid JSON `extra_params`.
+- Every update automatically increments the configuration `revision` number.
+
+### 7. Activity & Audit (`/dashboard/activity`)
+- Filterable audit log recording actor, action, resource type, subject label, details, and IP address across authentication and CRUD mutations.
+- Administrator-only tabs to review landing page **Contact Inquiries** and **Newsletter Subscribers**.
+
+### 8. Billing & Stripe Sandbox (`/dashboard/billing`)
+- Manages workspace subscriptions (`Developer`, `Model Endpoint Management`, `Enterprise Inference Management`) and invoice history backed by `subscriptions` and `billing_invoices` tables.
+- **Dual-Mode Stripe Sandbox:**
+  - When live Stripe test keys (`STRIPE_KEY`, `STRIPE_SECRET` starting with `sk_test_`) are configured in `.env`, checkout creates a real **Stripe Checkout Session** via the Stripe REST API.
+  - Otherwise, checkout opens the built-in interactive **Stripe Test Checkout** (`/dashboard/billing/sandbox/{invoice}`) supporting official test cards (`4242 4242 4242 4242` approve, `4000 0000 0000 0002` decline).
+- HMAC-verified webhook handler at `POST /stripe/webhook` (CSRF-excluded) for `checkout.session.completed` and `customer.subscription.deleted`.
+- Printable invoice receipts at `/dashboard/billing/invoices/{invoice}`.
+
+### 9. Database Migrations & Deployment Manager (`/dashboard/migrations`)
+- Administrator-only UI displaying migration counts (`Total`, `Applied`, `Pending`, `Latest Batch`) and file-by-file status table.
+- One-click action buttons for:
+  - **Run Pending Migrations** (`php artisan migrate --force`)
+  - **Run Seeder** (`MarbleSequenceSeeder`)
+  - **Clear Caches** (`php artisan optimize:clear`)
+  - **Rollback 1 Step** (safe single batch rollback)
+- **Automatic Deploy Route:** `GET /deploy/migrate?token=YOUR_DEPLOY_MIGRATE_TOKEN` (also accessible directly by an authenticated Administrator). Returns an HTML report in the browser or JSON when requested with `Accept: application/json`.
+
+### 10. Global Search (`/dashboard/search`)
+- Press `Ctrl+K` (or `Cmd+K`) anywhere in the dashboard to jump directly to matching Models, API Endpoints, API Keys, and Inference Requests.
+
+### UI & Controls
+- Collapsible forest-emerald sidebar (`#14201c`) with 6-tile Quick Access grid and mobile off-canvas drawer.
+- Light / Dark theme toggle persisted in `localStorage`.
+- RBAC-aware Quick Create dropdown menu in the top header.
+
+---
+
+## Local Setup
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Visit:
+- Landing website: `http://127.0.0.1:8000`
+- Dashboard login: `http://127.0.0.1:8000/login`
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Environment Configuration
 
-## Code of Conduct
+Key variables in `.env`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```env
+# SMTP Email Notifications
+MAIL_MAILER=smtp
+MAIL_SCHEME=tls
+MAIL_HOST=smtp.marblesequence.com
+MAIL_PORT=587
+MAIL_USERNAME=hello@marblesequence.com
+MAIL_PASSWORD=replace-with-smtp-password
+MAIL_FROM_ADDRESS="hello@marblesequence.com"
+MAIL_ADMIN_ADDRESS="enterprise@marblesequence.com"
 
-## Security Vulnerabilities
+# Cloudflare Turnstile (Contact, Newsletter & Login)
+TURNSTILE_ENABLED=true
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Stripe Sandbox
+STRIPE_KEY=pk_test_replace_with_your_stripe_sandbox_key
+STRIPE_SECRET=sk_test_replace_with_your_stripe_sandbox_secret
+STRIPE_WEBHOOK_SECRET=whsec_replace_with_your_webhook_secret
+STRIPE_CURRENCY=usd
 
-## License
+# Automatic Migration Route Token (/deploy/migrate?token=...)
+DEPLOY_MIGRATE_TOKEN=change-this-secret-token
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Testing
+
+Run the full automated PHPUnit suite (landing website, dashboard CRUD, RBAC enforcement, Turnstile/mailables, Stripe sandbox & webhooks, and migration routes):
+
+```bash
+php artisan test
+```
+
+---
+
+## Automatic cPanel Deployment (GitHub Actions Delta/Diff)
+
+Pushes to `main` trigger [`.github/workflows/deploy-cpanel.yml`](.github/workflows/deploy-cpanel.yml), which builds PHP 8.4 production dependencies and Vite assets, then performs a delta/diff FTPS sync using `.ftp-deploy-sync-state.json`.
+
+Required GitHub Repository Secrets:
+- `FTP_SERVER`
+- `FTP_USERNAME`
+- `FTP_PASSWORD`
+
+Optional GitHub Repository Secret:
+- `DEPLOY_MIGRATE_URL` — e.g. `https://marblesequence.com/deploy/migrate?token=YOUR_DEPLOY_MIGRATE_TOKEN` (automatically runs pending migrations after every deploy when set).

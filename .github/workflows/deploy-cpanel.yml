@@ -83,5 +83,11 @@ jobs:
             vendor/**/.git/**
 
       - name: Run pending migrations (optional)
-        if: ${{ secrets.DEPLOY_MIGRATE_URL != '' }}
-        run: curl --fail --silent --show-error -H "Accept: application/json" "${{ secrets.DEPLOY_MIGRATE_URL }}"
+        env:
+          DEPLOY_MIGRATE_URL: ${{ secrets.DEPLOY_MIGRATE_URL }}
+        run: |
+          if [ -n "$DEPLOY_MIGRATE_URL" ]; then
+            curl --fail --silent --show-error -H "Accept: application/json" "$DEPLOY_MIGRATE_URL"
+          else
+            echo "DEPLOY_MIGRATE_URL secret not set; skipping automatic migration trigger."
+          fi
