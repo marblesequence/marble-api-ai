@@ -4,9 +4,12 @@
 
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-            <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">API Endpoint Management</h1>
-            <p class="text-[0.84rem] text-[var(--text-tertiary)]">Configure endpoint URLs, model bindings, environments, regions, and health status.</p>
+        <div class="flex items-center gap-3.5">
+            <span class="grid place-items-center size-11 rounded-xl bg-[#14201c] p-1.5 shrink-0"><img src="{{ asset('images/modules/api-endpoint-management.png') }}" alt="API Endpoints" class="size-full object-contain"></span>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">API Endpoint Management</h1>
+                <p class="text-[0.84rem] text-[var(--text-tertiary)]">Configure endpoint URLs, model bindings, environments, regions, and health status.</p>
+            </div>
         </div>
         @if (auth()->user()->canManageEndpoints())
             <button type="button" class="dc-btn-primary" data-modal-open="createEndpointModal">Add Endpoint</button>

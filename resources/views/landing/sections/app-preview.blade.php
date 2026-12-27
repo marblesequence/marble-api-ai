@@ -33,9 +33,14 @@
                 <!-- 01 Registry Panel -->
                 <div id="pp-registry" role="tabpanel" aria-labelledby="pt-registry" class="p-6 lg:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-text">Model Registry</h3>
-                            <p class="text-[0.86rem] text-muted">Track model versions, owners, descriptions, and lifecycle status.</p>
+                        <div class="flex items-center gap-3">
+                            <span class="grid h-10 w-10 flex-none place-items-center rounded-lg border border-line bg-[#0e1216] p-1.5">
+                                <img src="{{ asset('images/modules/model-registry.png') }}" alt="Model Registry" class="h-full w-full object-contain" loading="lazy">
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-text">Model Registry</h3>
+                                <p class="text-[0.86rem] text-muted">Track model versions, owners, descriptions, and lifecycle status.</p>
+                            </div>
                         </div>
                         <span class="badge font-mono">8 models (6 active)</span>
                     </div>
@@ -60,9 +65,14 @@
                 <!-- 02 Endpoints Panel -->
                 <div id="pp-endpoints" role="tabpanel" aria-labelledby="pt-endpoints" class="p-6 lg:p-8" hidden>
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-text">API Endpoint Management</h3>
-                            <p class="text-[0.86rem] text-muted">Bind gateway URLs to registered models and track operational status.</p>
+                        <div class="flex items-center gap-3">
+                            <span class="grid h-10 w-10 flex-none place-items-center rounded-lg border border-line bg-[#0e1216] p-1.5">
+                                <img src="{{ asset('images/modules/api-endpoint-management.png') }}" alt="API Endpoint Management" class="h-full w-full object-contain" loading="lazy">
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-text">API Endpoint Management</h3>
+                                <p class="text-[0.86rem] text-muted">Bind gateway URLs to registered models and track operational status.</p>
+                            </div>
                         </div>
                         <span class="badge badge-ok font-mono">4 routes healthy</span>
                     </div>
@@ -90,9 +100,14 @@
                 <!-- 03 API Keys Panel -->
                 <div id="pp-keys" role="tabpanel" aria-labelledby="pt-keys" class="p-6 lg:p-8" hidden>
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-text">API Key Management</h3>
-                            <p class="text-[0.86rem] text-muted">Ownership records, usage descriptions, masked prefixes, and activation switches.</p>
+                        <div class="flex items-center gap-3">
+                            <span class="grid h-10 w-10 flex-none place-items-center rounded-lg border border-line bg-[#0e1216] p-1.5">
+                                <img src="{{ asset('images/modules/api-key-management.png') }}" alt="API Key Management" class="h-full w-full object-contain" loading="lazy">
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-text">API Key Management</h3>
+                                <p class="text-[0.86rem] text-muted">Ownership records, usage descriptions, masked prefixes, and activation switches.</p>
+                            </div>
                         </div>
                         <span class="badge font-mono">Masked storage</span>
                     </div>
@@ -137,9 +152,14 @@
                 <!-- 04 Requests Panel -->
                 <div id="pp-requests" role="tabpanel" aria-labelledby="pt-requests" class="p-6 lg:p-8" hidden>
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-text">Inference Request History</h3>
-                            <p class="text-[0.86rem] text-muted">Chronological request ledger with IDs, associated models, timestamps, and HTTP statuses.</p>
+                        <div class="flex items-center gap-3">
+                            <span class="grid h-10 w-10 flex-none place-items-center rounded-lg border border-line bg-[#0e1216] p-1.5">
+                                <img src="{{ asset('images/modules/inference-request-history.png') }}" alt="Inference Request History" class="h-full w-full object-contain" loading="lazy">
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-text">Inference Request History</h3>
+                                <p class="text-[0.86rem] text-muted">Chronological request ledger with IDs, associated models, timestamps, and HTTP statuses.</p>
+                            </div>
                         </div>
                         <span class="badge font-mono">1.4M logged requests</span>
                     </div>
@@ -185,8 +205,15 @@
                 <div id="pp-configs" role="tabpanel" aria-labelledby="pt-configs" class="p-6 lg:p-8" hidden>
                     <div class="grid gap-6 lg:grid-cols-2">
                         <div>
-                            <h3 class="text-lg font-semibold text-text">Configuration Management</h3>
-                            <p class="mt-1 text-[0.86rem] text-muted">Validated model parameters and endpoint config snapshots with revision history.</p>
+                        <div class="flex items-center gap-3">
+                            <span class="grid h-10 w-10 flex-none place-items-center rounded-lg border border-line bg-[#0e1216] p-1.5">
+                                <img src="{{ asset('images/modules/configuration-management.png') }}" alt="Configuration Management" class="h-full w-full object-contain" loading="lazy">
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-text">Configuration Management</h3>
+                                <p class="mt-0.5 text-[0.86rem] text-muted">Validated model parameters and endpoint config snapshots with revision history.</p>
+                            </div>
+                        </div>
                             <ul class="mt-5 grid gap-2.5 text-[0.86rem] text-muted">
                                 <li class="flex items-center gap-2"><x-icon name="check" class="h-4 w-4 text-accent-ink"/> Schema validation before SQL commit</li>
                                 <li class="flex items-center gap-2"><x-icon name="check" class="h-4 w-4 text-accent-ink"/> Explicit timeout, retry, and rate-limit fields</li>
@@ -209,9 +236,14 @@
                 <!-- 06 Analytics Panel -->
                 <div id="pp-analytics" role="tabpanel" aria-labelledby="pt-analytics" class="p-6 lg:p-8" hidden>
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-text">Usage &amp; Performance Dashboard</h3>
-                            <p class="text-[0.86rem] text-muted">Aggregated daily request volumes, endpoint shares, and latency summaries.</p>
+                        <div class="flex items-center gap-3">
+                            <span class="grid h-10 w-10 flex-none place-items-center rounded-lg border border-line bg-[#0e1216] p-1.5">
+                                <img src="{{ asset('images/modules/usage-performance-dashboard.png') }}" alt="Usage and Performance Dashboard" class="h-full w-full object-contain" loading="lazy">
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-text">Usage &amp; Performance Dashboard</h3>
+                                <p class="text-[0.86rem] text-muted">Aggregated daily request volumes, endpoint shares, and latency summaries.</p>
+                            </div>
                         </div>
                         <span class="badge font-mono">Last 14 days</span>
                     </div>

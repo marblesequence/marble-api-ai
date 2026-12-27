@@ -11,6 +11,9 @@
     <div class="surface-card p-6 sm:p-10 max-w-3xl mx-auto">
         <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
             <div>
+                <div class="inline-flex items-center rounded-lg bg-[#14201c] px-3 py-1.5 mb-3">
+                    <img src="{{ asset('images/brand/logo-full.png') }}" alt="MarbleSequence" class="h-7 w-auto object-contain">
+                </div>
                 <h1 class="text-2xl font-extrabold text-[var(--text-primary)]">Invoice</h1>
                 <p class="mt-1 font-mono text-[0.84rem] text-[var(--text-tertiary)]">{{ $invoice->invoice_number }}</p>
             </div>

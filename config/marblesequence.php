@@ -86,6 +86,7 @@ return [
             'challenge' => 'Fragmented model configurations',
             'outcome' => 'Single canonical catalog of every active and staging model version.',
             'icon' => 'boxes',
+            'image' => 'images/modules/model-registry.png',
             'highlights' => [
                 'Semantic version tracking per model family',
                 'Owner assignment across ML & AI teams',
@@ -102,6 +103,7 @@ return [
             'challenge' => 'Difficult endpoint management',
             'outcome' => 'Structured routing table linking URLs directly to registered models.',
             'icon' => 'route',
+            'image' => 'images/modules/api-endpoint-management.png',
             'highlights' => [
                 'URL validation and environment tagging',
                 'Many-to-one model-to-endpoint bindings',
@@ -118,6 +120,7 @@ return [
             'challenge' => 'API credential management',
             'outcome' => 'Full accountability for every gateway credential across environments.',
             'icon' => 'key',
+            'image' => 'images/modules/api-key-management.png',
             'highlights' => [
                 'Key owner attribution and audit notes',
                 'Masked key prefixes (ms_live_••••)',
@@ -134,6 +137,7 @@ return [
             'challenge' => 'Limited request visibility',
             'outcome' => 'Searchable audit ledger across every recorded inference transaction.',
             'icon' => 'activity',
+            'image' => 'images/modules/inference-request-history.png',
             'highlights' => [
                 'Unique request identifiers (req_ms_...)',
                 'Filter by model, endpoint, and status code',
@@ -150,6 +154,7 @@ return [
             'challenge' => 'Inconsistent usage monitoring',
             'outcome' => 'Repeatable, validated JSON configs stored with versioned change history.',
             'icon' => 'sliders',
+            'image' => 'images/modules/configuration-management.png',
             'highlights' => [
                 'Parameter validation before persistence',
                 'Versioned endpoint configuration history',
@@ -166,6 +171,7 @@ return [
             'challenge' => 'Limited performance reporting',
             'outcome' => 'Executive and engineering visibility into inference demand and health.',
             'icon' => 'bar-chart',
+            'image' => 'images/modules/usage-performance-dashboard.png',
             'highlights' => [
                 'Daily request volume trend visualization',
                 'Endpoint distribution breakdown',

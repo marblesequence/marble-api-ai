@@ -147,8 +147,12 @@
         .app-shell.is-collapsed .sidebar-group-title,
         .app-shell.is-collapsed .sidebar-favorites,
         .app-shell.is-collapsed .sidebar-brand-text,
+        .app-shell.is-collapsed .sidebar-logo-full,
         .app-shell.is-collapsed .sidebar-user-meta {
             display: none;
+        }
+        .app-shell.is-collapsed .sidebar-logo-small {
+            display: block;
         }
         .app-shell.is-collapsed .sidebar-link {
             justify-content: center;

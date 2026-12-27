@@ -4,9 +4,12 @@
 
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-            <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Inference Request History</h1>
-            <p class="text-[0.84rem] text-[var(--text-tertiary)]">Searchable audit ledger of request IDs, latencies, token counts, and HTTP statuses.</p>
+        <div class="flex items-center gap-3.5">
+            <span class="grid place-items-center size-11 rounded-xl bg-[#14201c] p-1.5 shrink-0"><img src="{{ asset('images/modules/inference-request-history.png') }}" alt="Inference Requests" class="size-full object-contain"></span>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Inference Request History</h1>
+                <p class="text-[0.84rem] text-[var(--text-tertiary)]">Searchable audit ledger of request IDs, latencies, token counts, and HTTP statuses.</p>
+            </div>
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('dashboard.requests.export', request()->only(['model_id', 'status_code', 'environment'])) }}" class="dc-btn-secondary">Export CSV</a>

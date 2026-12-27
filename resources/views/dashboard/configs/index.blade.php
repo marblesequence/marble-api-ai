@@ -4,9 +4,12 @@
 
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-            <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Configuration Management</h1>
-            <p class="text-[0.84rem] text-[var(--text-tertiary)]">Validated model parameters, timeout/retry policies, and revision-tracked JSON options.</p>
+        <div class="flex items-center gap-3.5">
+            <span class="grid place-items-center size-11 rounded-xl bg-[#14201c] p-1.5 shrink-0"><img src="{{ asset('images/modules/configuration-management.png') }}" alt="Configurations" class="size-full object-contain"></span>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Configuration Management</h1>
+                <p class="text-[0.84rem] text-[var(--text-tertiary)]">Validated model parameters, timeout/retry policies, and revision-tracked JSON options.</p>
+            </div>
         </div>
         @if (auth()->user()->canManageConfigs())
             <button type="button" class="dc-btn-primary" data-modal-open="createConfigModal">New Configuration</button>

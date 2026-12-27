@@ -20,8 +20,8 @@
                 <article class="card card-pad flex flex-col justify-between transition-colors hover:border-line-strong" data-reveal>
                     <div>
                         <div class="flex items-center">
-                            <span class="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent-ink">
-                                <x-icon :name="$mod['icon']" class="h-5 w-5"/>
+                            <span class="grid h-14 w-14 place-items-center rounded-xl border border-line bg-[#0e1216] p-2">
+                                <img src="{{ asset($mod['image']) }}" alt="{{ $mod['name'] }}" class="h-full w-full object-contain" loading="lazy">
                             </span>
                         </div>
                         <h3 class="mt-5 text-[1.1rem] font-semibold tracking-tight text-text">{{ $mod['name'] }}</h3>

@@ -22,8 +22,8 @@
                             @foreach ($navModules as $mod)
                                 <li>
                                     <a href="{{ route('platform') }}#module-{{ $mod['key'] }}" class="mega-item">
-                                        <span class="mega-icon">
-                                            <x-icon :name="$mod['icon']" class="h-4 w-4"/>
+                                        <span class="grid h-9 w-9 flex-none place-items-center rounded-lg border border-line bg-[#0e1216] p-1">
+                                            <img src="{{ asset($mod['image']) }}" alt="{{ $mod['name'] }}" class="h-full w-full object-contain" loading="lazy">
                                         </span>
                                         <span class="min-w-0">
                                             <span class="block text-[0.84rem] font-medium text-text leading-tight">{{ $mod['name'] }}</span>

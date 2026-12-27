@@ -52,7 +52,7 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <article class="surface-card p-5">
             <div class="flex items-start justify-between">
-                <span class="grid place-items-center size-10 rounded-xl bg-primary-600 text-white"><x-icon name="boxes" class="size-5"/></span>
+                <span class="grid place-items-center size-11 rounded-xl bg-[#14201c] p-1.5"><img src="{{ asset('images/modules/model-registry.png') }}" alt="Model Registry" class="size-full object-contain"></span>
                 <span class="dc-badge dc-badge-success">{{ $kpis['active_models'] }} active</span>
             </div>
             <p class="mt-3.5 text-[0.78rem] font-medium text-[var(--text-tertiary)]">Registered Models</p>
@@ -62,7 +62,7 @@
 
         <article class="surface-card p-5">
             <div class="flex items-start justify-between">
-                <span class="grid place-items-center size-10 rounded-xl bg-teal-700 text-white"><x-icon name="route" class="size-5"/></span>
+                <span class="grid place-items-center size-11 rounded-xl bg-[#14201c] p-1.5"><img src="{{ asset('images/modules/api-endpoint-management.png') }}" alt="API Endpoints" class="size-full object-contain"></span>
                 <span class="dc-badge dc-badge-success">{{ $kpis['active_endpoints'] }} active</span>
             </div>
             <p class="mt-3.5 text-[0.78rem] font-medium text-[var(--text-tertiary)]">API Endpoints</p>
@@ -72,7 +72,7 @@
 
         <article class="surface-card p-5">
             <div class="flex items-start justify-between">
-                <span class="grid place-items-center size-10 rounded-xl bg-amber-600 text-white"><x-icon name="key" class="size-5"/></span>
+                <span class="grid place-items-center size-11 rounded-xl bg-[#14201c] p-1.5"><img src="{{ asset('images/modules/api-key-management.png') }}" alt="API Keys" class="size-full object-contain"></span>
                 <span class="dc-badge dc-badge-info">{{ $kpis['active_keys'] }} active</span>
             </div>
             <p class="mt-3.5 text-[0.78rem] font-medium text-[var(--text-tertiary)]">API Keys</p>
@@ -82,7 +82,7 @@
 
         <article class="surface-card p-5">
             <div class="flex items-start justify-between">
-                <span class="grid place-items-center size-10 rounded-xl bg-slate-700 text-white"><x-icon name="sliders" class="size-5"/></span>
+                <span class="grid place-items-center size-11 rounded-xl bg-[#14201c] p-1.5"><img src="{{ asset('images/modules/configuration-management.png') }}" alt="Configurations" class="size-full object-contain"></span>
                 <span class="dc-badge dc-badge-neutral">Versioned</span>
             </div>
             <p class="mt-3.5 text-[0.78rem] font-medium text-[var(--text-tertiary)]">Configurations</p>

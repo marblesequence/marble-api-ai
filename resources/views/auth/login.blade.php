@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <title>Sign In | MarbleSequence Console</title>
 
     <script>
@@ -31,15 +32,8 @@
         <div class="p-6 sm:p-10 flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between gap-3">
-                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-[var(--text-primary)] font-bold text-lg tracking-tight">
-                        <span class="grid place-items-center size-8 rounded-lg bg-primary-600 text-white">
-                            <svg class="size-4.5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                <path d="M8 22V10l4.5 6.2L17 10v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                                <circle cx="23.2" cy="11.2" r="2.4" fill="currentColor"/>
-                                <path d="M21 21.5h4.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-                            </svg>
-                        </span>
-                        <span>MarbleSequence</span>
+                    <a href="{{ route('home') }}" class="inline-flex items-center rounded-lg bg-[#14201c] px-3 py-1.5" aria-label="MarbleSequence home">
+                        <img src="{{ asset('images/brand/logo-full.png') }}" alt="MarbleSequence" class="h-8 w-auto object-contain" width="144" height="52">
                     </a>
                     <button type="button" class="header-icon-btn" data-admin-theme-toggle aria-label="Toggle theme">
                         <span class="dark:hidden"><x-icon name="moon" class="size-4"/></span>

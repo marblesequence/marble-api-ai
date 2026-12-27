@@ -21,9 +21,9 @@
             @foreach ($modules as $mod)
                 <article id="module-{{ $mod['key'] }}" class="card card-pad scroll-mt-24 grid gap-6 lg:grid-cols-[1.1fr_1fr]" data-reveal>
                     <div>
-                        <div class="flex items-center gap-3">
-                            <span class="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent-ink">
-                                <x-icon :name="$mod['icon']" class="h-5 w-5"/>
+                        <div class="flex items-center gap-3.5">
+                            <span class="grid h-16 w-16 flex-none place-items-center rounded-2xl border border-line bg-[#0e1216] p-2.5">
+                                <img src="{{ asset($mod['image']) }}" alt="{{ $mod['name'] }}" class="h-full w-full object-contain" loading="lazy">
                             </span>
                             <span class="mono-label text-accent-ink">Module {{ $mod['index'] }}</span>
                         </div>

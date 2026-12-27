@@ -1,27 +1,21 @@
 @php
     $user = auth()->user();
     $favItems = [
-        ['label' => 'Overview', 'route' => 'dashboard.index', 'match' => 'dashboard.index', 'icon' => 'bar-chart', 'tone' => 'bg-primary-600'],
-        ['label' => 'Models', 'route' => 'dashboard.models.index', 'match' => 'dashboard.models.*', 'icon' => 'boxes', 'tone' => 'bg-emerald-700'],
-        ['label' => 'Endpoints', 'route' => 'dashboard.endpoints.index', 'match' => 'dashboard.endpoints.*', 'icon' => 'route', 'tone' => 'bg-teal-700'],
-        ['label' => 'API Keys', 'route' => 'dashboard.keys.index', 'match' => 'dashboard.keys.*', 'icon' => 'key', 'tone' => 'bg-amber-600'],
-        ['label' => 'Requests', 'route' => 'dashboard.requests.index', 'match' => 'dashboard.requests.*', 'icon' => 'activity', 'tone' => 'bg-sky-700'],
-        ['label' => 'Configs', 'route' => 'dashboard.configs.index', 'match' => 'dashboard.configs.*', 'icon' => 'sliders', 'tone' => 'bg-slate-600'],
+        ['label' => 'Overview', 'route' => 'dashboard.index', 'match' => 'dashboard.index', 'image' => 'images/modules/usage-performance-dashboard.png'],
+        ['label' => 'Models', 'route' => 'dashboard.models.index', 'match' => 'dashboard.models.*', 'image' => 'images/modules/model-registry.png'],
+        ['label' => 'Endpoints', 'route' => 'dashboard.endpoints.index', 'match' => 'dashboard.endpoints.*', 'image' => 'images/modules/api-endpoint-management.png'],
+        ['label' => 'API Keys', 'route' => 'dashboard.keys.index', 'match' => 'dashboard.keys.*', 'image' => 'images/modules/api-key-management.png'],
+        ['label' => 'Requests', 'route' => 'dashboard.requests.index', 'match' => 'dashboard.requests.*', 'image' => 'images/modules/inference-request-history.png'],
+        ['label' => 'Configs', 'route' => 'dashboard.configs.index', 'match' => 'dashboard.configs.*', 'image' => 'images/modules/configuration-management.png'],
     ];
 @endphp
 
 <aside id="appSidebar" class="app-sidebar scroll-thin" aria-label="Sidebar navigation">
     <!-- Brand + Collapse Toggle -->
     <div class="sidebar-header flex items-center justify-between h-16 px-4 shrink-0 border-b border-[var(--sidebar-border)]">
-        <a href="{{ route('dashboard.index') }}" class="flex items-center gap-2.5 min-w-0">
-            <span class="grid place-items-center size-8 rounded-lg bg-primary-500 text-white shrink-0">
-                <svg class="size-4.5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <path d="M8 22V10l4.5 6.2L17 10v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="23.2" cy="11.2" r="2.4" fill="currentColor"/>
-                    <path d="M21 21.5h4.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-                </svg>
-            </span>
-            <span class="sidebar-brand-text text-[0.98rem] font-bold tracking-tight text-white truncate">MarbleSequence</span>
+        <a href="{{ route('dashboard.index') }}" class="flex items-center min-w-0">
+            <img src="{{ asset('images/brand/logo-full.png') }}" alt="MarbleSequence" class="sidebar-logo-full h-8 w-auto object-contain">
+            <img src="{{ asset('images/brand/logo-mark.png') }}" alt="MarbleSequence" class="sidebar-logo-small hidden size-8 object-contain">
         </a>
         <button type="button" id="sidebarCollapseBtn" class="hidden lg:inline-flex items-center justify-center size-7 rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-colors" aria-label="Toggle sidebar width">
             <svg class="sidebar-collapse-icon size-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -38,8 +32,8 @@
             <div id="sidebarFavGrid" class="grid grid-cols-2 gap-1.5 pt-1 pb-2">
                 @foreach ($favItems as $fav)
                     <a href="{{ route($fav['route']) }}" class="favorite-tile {{ request()->routeIs($fav['match']) ? 'is-active' : '' }}">
-                        <span class="grid place-items-center size-8 rounded-lg {{ $fav['tone'] }} text-white">
-                            <x-icon :name="$fav['icon']" class="size-4"/>
+                        <span class="grid place-items-center size-9 rounded-lg bg-[#0c1411] border border-white/10 p-1.5">
+                            <img src="{{ asset($fav['image']) }}" alt="{{ $fav['label'] }}" class="size-full object-contain" loading="lazy">
                         </span>
                         <span class="text-[0.69rem] font-medium truncate w-full text-center">{{ $fav['label'] }}</span>
                     </a>
