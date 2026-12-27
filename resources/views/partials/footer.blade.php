@@ -30,8 +30,11 @@
 
                 <div class="mt-5 flex flex-wrap gap-2">
                     @foreach ($socials as $social)
-                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" class="badge hover:border-line-strong hover:text-text transition-colors">
-                            {{ $social['label'] }}
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
+                           class="badge gap-1.5 hover:border-line-strong hover:text-text transition-colors"
+                           aria-label="MarbleSequence on {{ $social['label'] }}">
+                            <x-icon :name="$social['icon']" class="h-3.5 w-3.5 flex-none"/>
+                            <span>{{ $social['label'] }}</span>
                         </a>
                     @endforeach
                 </div>

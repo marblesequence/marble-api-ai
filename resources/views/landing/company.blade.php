@@ -53,9 +53,14 @@
                         @foreach ($socials as $social)
                             <li>
                                 <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                   class="flex items-center justify-between rounded-xl border border-line bg-bg-raised px-4 py-3 text-[0.88rem] transition-colors hover:border-line-strong">
-                                    <span class="font-medium text-text">{{ $social['label'] }}</span>
-                                    <span class="font-mono text-[0.76rem] text-muted">{{ $social['handle'] }}</span>
+                                   class="flex items-center justify-between gap-3 rounded-xl border border-line bg-bg-raised px-4 py-3 text-[0.88rem] transition-colors hover:border-line-strong">
+                                    <span class="inline-flex items-center gap-3 font-medium text-text">
+                                        <span class="grid h-8 w-8 flex-none place-items-center rounded-lg border border-line bg-surface text-accent-ink">
+                                            <x-icon :name="$social['icon']" class="h-4 w-4"/>
+                                        </span>
+                                        {{ $social['label'] }}
+                                    </span>
+                                    <span class="truncate font-mono text-[0.76rem] text-muted">{{ $social['handle'] }}</span>
                                 </a>
                             </li>
                         @endforeach

@@ -46,10 +46,11 @@ return [
     ],
 
     'socials' => [
-        ['label' => 'GitHub', 'handle' => 'github.com/marblesequence', 'url' => 'https://github.com/marblesequence'],
-        ['label' => 'X / Twitter', 'handle' => '@marblesequence', 'url' => 'https://x.com/marblesequence'],
-        ['label' => 'LinkedIn', 'handle' => 'Marble Sequence Technologies', 'url' => 'https://linkedin.com/company/marblesequence'],
-        ['label' => 'Documentation', 'handle' => 'marblesequence.com/workflows', 'url' => 'https://marblesequence.com/workflows'],
+        ['label' => 'GitHub', 'icon' => 'github', 'handle' => 'github.com/marblesequence', 'url' => 'https://github.com/marblesequence/marble-api-ai'],
+        ['label' => 'LinkedIn', 'icon' => 'linkedin', 'handle' => 'marble-sequence-technologie', 'url' => 'https://www.linkedin.com/company/marble-sequence-technologie/'],
+        ['label' => 'YouTube', 'icon' => 'youtube', 'handle' => '@MarbleSequenceTechnologies', 'url' => 'https://www.youtube.com/@MarbleSequenceTechnologies'],
+        ['label' => 'Medium', 'icon' => 'medium', 'handle' => '@marblesequence', 'url' => 'https://medium.com/@marblesequence'],
+        ['label' => 'Facebook', 'icon' => 'facebook', 'handle' => '/marblesequence', 'url' => 'https://www.facebook.com/marblesequence/'],
     ],
 
     'metrics' => [

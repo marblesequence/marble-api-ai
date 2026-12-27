@@ -49,14 +49,22 @@ class LandingWebsiteTest extends TestCase
             ->assertSee('+1 415 104 0247')
             ->assertSee('+94 81 083 0247')
             ->assertSee('Kavin Rajendran')
-            ->assertSee('February 19, 2024');
+            ->assertSee('February 19, 2024')
+            ->assertSee('https://www.facebook.com/marblesequence/', false)
+            ->assertSee('https://medium.com/@marblesequence', false)
+            ->assertSee('https://www.youtube.com/@MarbleSequenceTechnologies', false)
+            ->assertSee('https://www.linkedin.com/company/marble-sequence-technologie/', false);
 
         $company = $this->get('/company');
         $company->assertStatus(200)
             ->assertSee('Kavin Rajendran')
             ->assertSee('February 19, 2024')
             ->assertSee('Marble Sequence Technologies Inc.')
-            ->assertSee('Marble Sequence Technologies (Pvt) Ltd');
+            ->assertSee('Marble Sequence Technologies (Pvt) Ltd')
+            ->assertSee('https://www.facebook.com/marblesequence/', false)
+            ->assertSee('https://medium.com/@marblesequence', false)
+            ->assertSee('https://www.youtube.com/@MarbleSequenceTechnologies', false)
+            ->assertSee('https://www.linkedin.com/company/marble-sequence-technologie/', false);
     }
 
     public function test_contact_form_validates_and_persists_inquiry(): void

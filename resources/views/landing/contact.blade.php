@@ -109,6 +109,20 @@
                         </div>
                     </div>
                 @endforeach
+
+                <div class="card card-pad" data-reveal>
+                    <h2 class="text-lg font-semibold text-text">Follow MarbleSequence</h2>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        @foreach ($socials as $social)
+                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
+                               class="badge gap-1.5 hover:border-line-strong hover:text-text transition-colors"
+                               aria-label="MarbleSequence on {{ $social['label'] }}">
+                                <x-icon :name="$social['icon']" class="h-3.5 w-3.5 flex-none text-accent-ink"/>
+                                <span>{{ $social['label'] }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
             </div>
         </div>
     </section>

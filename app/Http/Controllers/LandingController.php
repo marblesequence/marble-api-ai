@@ -89,6 +89,7 @@ class LandingController extends Controller
         return view('landing.contact', [
             'brand' => config('marblesequence.brand'),
             'offices' => config('marblesequence.offices'),
+            'socials' => config('marblesequence.socials'),
             'plans' => config('marblesequence.plans'),
             'selectedPlan' => $request->query('plan', 'endpoint'),
             'selectedOffice' => $request->query('office', 'usa'),
