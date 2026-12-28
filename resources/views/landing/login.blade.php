@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Console Access Preview — MarbleSequence')
+@section('title', 'Console Access Preview | MarbleSequence')
 @section('description', 'MarbleSequence Console authentication preview showcasing the four RBAC roles supported by the backend dashboard.')
 
 @section('content')

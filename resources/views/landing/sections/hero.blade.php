@@ -8,7 +8,7 @@
             </h1>
 
             <p class="lead mx-auto max-w-2xl">
-                MarbleSequence unifies model registries, API endpoint configurations, credential ownership, request history, and usage analytics in one Laravel &amp; SQL platform — built on a five-layer NVIDIA serving architecture.
+                MarbleSequence unifies model registries, API endpoint configurations, credential ownership, request history, and usage analytics in one Laravel &amp; SQL platform built for modern AI teams.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -16,8 +16,8 @@
                     Contact Sales
                     <x-icon name="arrow-right" class="icon icon-shift"/>
                 </a>
-                <a href="{{ route('login') }}" class="btn btn-secondary btn-lg">
-                    Open Console
+                <a href="{{ route('product') }}" class="btn btn-secondary btn-lg">
+                    Explore Product
                 </a>
             </div>
         </div>

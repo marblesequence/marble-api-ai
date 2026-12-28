@@ -1,5 +1,6 @@
 @php
     $navModules = config('marblesequence.modules');
+    $isHome = request()->routeIs('home');
 @endphp
 
 <header class="site-header">
@@ -12,6 +13,7 @@
                     <button type="button"
                             class="nav-link {{ request()->routeIs('platform') ? 'is-active' : '' }}"
                             data-mega-trigger
+                            data-nav-sections="models,preview,capabilities"
                             aria-controls="mega-platform"
                             aria-expanded="false">
                         Platform
@@ -39,10 +41,30 @@
                         </a>
                     </div>
                 </li>
-                <li><a href="{{ route('nvidia') }}" class="nav-link {{ request()->routeIs('nvidia') ? 'is-active' : '' }}">NVIDIA Stack</a></li>
-                <li><a href="{{ route('workflows') }}" class="nav-link {{ request()->routeIs('workflows') ? 'is-active' : '' }}">Workflows</a></li>
-                <li><a href="{{ route('pricing') }}" class="nav-link {{ request()->routeIs('pricing') ? 'is-active' : '' }}">Pricing</a></li>
-                <li><a href="{{ route('company') }}" class="nav-link {{ request()->routeIs('company') ? 'is-active' : '' }}">Company</a></li>
+                <li>
+                    <a href="{{ $isHome ? '#workflows' : route('workflows') }}"
+                       data-nav-sections="workflows"
+                       class="nav-link {{ request()->routeIs('workflows') ? 'is-active' : '' }}">Workflows</a>
+                </li>
+                <li>
+                    <a href="{{ $isHome ? '#governance' : route('home').'#governance' }}"
+                       data-nav-sections="governance"
+                       class="nav-link">Governance</a>
+                </li>
+                <li>
+                    <a href="{{ $isHome ? '#pricing' : route('pricing') }}"
+                       data-nav-sections="pricing"
+                       class="nav-link {{ request()->routeIs('pricing', 'pricing.*') ? 'is-active' : '' }}">Pricing</a>
+                </li>
+                <li>
+                    <a href="{{ route('company') }}"
+                       data-nav-sections="faq,cta"
+                       class="nav-link {{ request()->routeIs('company') ? 'is-active' : '' }}">Company</a>
+                </li>
+                <li>
+                    <a href="{{ route('contact') }}"
+                       class="nav-link {{ request()->routeIs('contact') ? 'is-active' : '' }}">Contact</a>
+                </li>
             </ul>
         </nav>
 
@@ -51,9 +73,8 @@
                 <span class="dark:hidden"><x-icon name="moon" class="h-4 w-4"/></span>
                 <span class="hidden dark:inline"><x-icon name="sun" class="h-4 w-4"/></span>
             </button>
-            <a href="{{ route('login') }}" class="btn btn-secondary btn-sm hidden sm:inline-flex">Console</a>
-            <a href="{{ route('contact') }}" class="btn btn-primary btn-sm hidden sm:inline-flex">
-                Contact Enterprise
+            <a href="{{ route('product') }}" class="btn btn-primary btn-sm hidden sm:inline-flex {{ request()->routeIs('product') ? 'ring-2 ring-accent/40' : '' }}">
+                Product
                 <x-icon name="arrow-right" class="icon icon-shift"/>
             </a>
             <button type="button"
@@ -70,13 +91,15 @@
     <div id="mobile-nav" class="border-t border-line bg-bg lg:hidden" hidden>
         <nav class="container-oz grid gap-1 py-4" aria-label="Mobile navigation">
             <a href="{{ route('platform') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">Platform Modules</a>
-            <a href="{{ route('nvidia') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">NVIDIA Architecture</a>
             <a href="{{ route('workflows') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">Developer Workflows</a>
             <a href="{{ route('pricing') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">Pricing</a>
             <a href="{{ route('company') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">Company &amp; Offices</a>
-            <div class="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-4">
-                <a href="{{ route('login') }}" class="btn btn-secondary btn-sm">Console</a>
-                <a href="{{ route('contact') }}" class="btn btn-primary btn-sm">Contact Sales</a>
+            <a href="{{ route('contact') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">Contact</a>
+            <div class="mt-3 border-t border-line pt-4">
+                <a href="{{ route('product') }}" class="btn btn-primary btn-sm w-full">
+                    Product
+                    <x-icon name="arrow-right" class="icon icon-shift"/>
+                </a>
             </div>
         </nav>
     </div>

@@ -10,6 +10,8 @@ use App\Rules\CloudflareTurnstile;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
@@ -24,12 +26,22 @@ class LandingController extends Controller
             'modelsCatalog' => config('marblesequence.models_catalog'),
             'modules' => config('marblesequence.modules'),
             'personas' => config('marblesequence.personas'),
-            'nvidiaStack' => config('marblesequence.nvidia_stack'),
             'workflowSteps' => config('marblesequence.workflow_steps'),
             'rbacRoles' => config('marblesequence.rbac_roles'),
             'governancePillars' => config('marblesequence.governance_pillars'),
             'plans' => config('marblesequence.plans'),
             'faqs' => config('marblesequence.faqs'),
+        ]);
+    }
+
+    public function product(): View
+    {
+        return view('landing.product', [
+            'brand' => config('marblesequence.brand'),
+            'modules' => config('marblesequence.modules'),
+            'nvidiaStack' => config('marblesequence.nvidia_stack'),
+            'rbacRoles' => config('marblesequence.rbac_roles'),
+            'governancePillars' => config('marblesequence.governance_pillars'),
         ]);
     }
 
@@ -43,14 +55,6 @@ class LandingController extends Controller
             'securityStandards' => config('marblesequence.security_standards'),
             'governancePillars' => config('marblesequence.governance_pillars'),
             'rbacRoles' => config('marblesequence.rbac_roles'),
-        ]);
-    }
-
-    public function nvidia(): View
-    {
-        return view('landing.nvidia', [
-            'brand' => config('marblesequence.brand'),
-            'nvidiaStack' => config('marblesequence.nvidia_stack'),
         ]);
     }
 
@@ -96,7 +100,7 @@ class LandingController extends Controller
         ]);
     }
 
-    public function submitContact(Request $request): RedirectResponse
+    public function submitContact(Request $request): JsonResponse|RedirectResponse
     {
         $rules = [
             'name' => ['required', 'string', 'max:120'],
@@ -117,28 +121,52 @@ class LandingController extends Controller
 
         $inquiry = ContactInquiry::create($validated);
 
+        if (! $request->boolean('_formspree_handled')
+            && config('services.formspree.enabled')
+            && config('services.formspree.contact')) {
+            try {
+                Http::acceptJson()->timeout(8)->post((string) config('services.formspree.contact'), [
+                    'name' => $inquiry->name,
+                    'email' => $inquiry->email,
+                    'company' => $inquiry->company,
+                    'role' => $inquiry->role,
+                    'plan_interest' => $inquiry->plan_interest,
+                    'office' => $inquiry->office,
+                    'message' => $inquiry->message,
+                    '_subject' => 'MarbleSequence Contact Inquiry: '.$inquiry->name,
+                ]);
+            } catch (\Throwable $e) {
+                Log::warning('Formspree contact forwarding failed: '.$e->getMessage());
+            }
+        }
+
         try {
             Mail::to(config('mail.admin_address'))->send(new ContactInquiryReceived($inquiry));
         } catch (\Throwable $e) {
             Log::warning('Contact inquiry email could not be sent via SMTP: '.$e->getMessage());
         }
 
+        $officeLabel = $validated['office'] === 'sri_lanka' ? 'Kandy, Sri Lanka' : 'San Francisco, USA';
+        $message = 'Thank you, '.$validated['name'].'. Your inquiry has been received by our '.$officeLabel.' team.';
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => 'submitted',
+                'message' => $message,
+                'inquiry_id' => $inquiry->id,
+            ], 201);
+        }
+
         return redirect()
             ->route('contact')
-            ->with('contact_success', 'Thank you, '.$validated['name'].'. Your inquiry has been received by our '.($validated['office'] === 'sri_lanka' ? 'Kandy, Sri Lanka' : 'San Francisco, USA').' team.');
+            ->with('contact_success', $message);
     }
 
     public function subscribeNewsletter(Request $request): JsonResponse|RedirectResponse
     {
-        $rules = [
+        $validated = $request->validate([
             'email' => ['required', 'email', 'max:160'],
-        ];
-
-        if (config('services.turnstile.enabled')) {
-            $rules['cf-turnstile-response'] = ['required', new CloudflareTurnstile];
-        }
-
-        $validated = $request->validate($rules);
+        ]);
 
         $email = strtolower(trim($validated['email']));
         $existing = NewsletterSubscriber::where('email', $email)->first();
@@ -156,6 +184,20 @@ class LandingController extends Controller
             'email' => $email,
             'subscribed_at' => now(),
         ]);
+
+        if (! $request->boolean('_formspree_handled')
+            && config('services.formspree.enabled')
+            && config('services.formspree.newsletter')) {
+            try {
+                Http::acceptJson()->timeout(8)->post((string) config('services.formspree.newsletter'), [
+                    'email' => $subscriber->email,
+                    'source' => 'MarbleSequence Newsletter',
+                    '_subject' => 'New MarbleSequence Newsletter Subscriber',
+                ]);
+            } catch (\Throwable $e) {
+                Log::warning('Formspree newsletter forwarding failed: '.$e->getMessage());
+            }
+        }
 
         try {
             Mail::to($subscriber->email)->send(new NewsletterSubscribed($subscriber));
@@ -186,10 +228,32 @@ class LandingController extends Controller
     {
         return view('landing.legal', [
             'docType' => 'terms',
-            'title' => 'Terms of Service',
-            'subtitle' => 'Service scope, governance commitments, and acceptable use for the MarbleSequence platform.',
+            'title' => 'Terms & Conditions',
+            'subtitle' => 'Service scope, billing terms, governance commitments, and acceptable use for the MarbleSequence platform.',
             'brand' => config('marblesequence.brand'),
             'offices' => config('marblesequence.offices'),
         ]);
+    }
+
+    public function sitemap(): Response
+    {
+        $base = rtrim((string) config('marblesequence.brand.url', 'https://marblesequence.com'), '/');
+        $today = now()->toDateString();
+
+        $urls = [
+            ['loc' => $base.'/', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '1.0'],
+            ['loc' => $base.'/product', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $base.'/platform', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['loc' => $base.'/workflows', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['loc' => $base.'/pricing', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $base.'/company', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
+            ['loc' => $base.'/contact', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['loc' => $base.'/privacy', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.4'],
+            ['loc' => $base.'/terms', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.4'],
+        ];
+
+        return response()
+            ->view('landing.sitemap', ['urls' => $urls], 200)
+            ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }

@@ -76,6 +76,54 @@ const initNavigation = () => {
     });
 };
 
+const initScrollSpy = () => {
+    const navItems = Array.from(document.querySelectorAll('[data-nav-sections]'));
+    if (!navItems.length || !('IntersectionObserver' in window)) return;
+
+    const sectionMap = new Map();
+    navItems.forEach((item) => {
+        const ids = (item.getAttribute('data-nav-sections') || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+        ids.forEach((id) => {
+            const section = document.getElementById(id);
+            if (section) sectionMap.set(section, item);
+        });
+    });
+
+    if (sectionMap.size === 0) return;
+
+    const setActive = (activeEl) => {
+        navItems.forEach((item) => item.classList.remove('is-active'));
+        if (activeEl) activeEl.classList.add('is-active');
+    };
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            const visible = entries
+                .filter((e) => e.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (visible.length > 0) {
+                const targetNav = sectionMap.get(visible[0].target);
+                if (targetNav) setActive(targetNav);
+            }
+        },
+        {
+            rootMargin: '-25% 0px -55% 0px',
+            threshold: [0.1, 0.3, 0.6],
+        }
+    );
+
+    sectionMap.forEach((_, section) => observer.observe(section));
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY < 160) {
+            navItems.forEach((item) => item.classList.remove('is-active'));
+        }
+    }, { passive: true });
+};
+
 const initTabs = () => {
     document.querySelectorAll('[data-tabs]').forEach((group) => {
         const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
@@ -170,7 +218,7 @@ const initGatewaySimulator = () => {
                 model_version: 'v1.8.0',
                 endpoint: '/v1/reasoning/completions',
                 api_key_prefix: 'ms_live_••••3f18',
-                serving_runtime: 'NVIDIA NIM / Dynamo',
+                serving_runtime: 'Containerized Serving',
                 usage: { prompt_tokens: 62, completion_tokens: 214, total_tokens: 276 },
                 telemetry: { latency_ms: 154, status_code: 200, environment: 'production' },
                 status: 'recorded',
@@ -358,6 +406,13 @@ const initPricingToggle = () => {
                     ? el.getAttribute('data-period-annual')
                     : el.getAttribute('data-period-monthly');
         });
+        document.querySelectorAll('[data-stripe-plan-link]').forEach((link) => {
+            const nextHref =
+                mode === 'annual'
+                    ? link.getAttribute('data-href-annual')
+                    : link.getAttribute('data-href-monthly');
+            if (nextHref) link.setAttribute('href', nextHref);
+        });
     };
 
     buttons.forEach((btn) => {
@@ -435,14 +490,14 @@ const initNewsletterForms = () => {
                 return;
             }
 
-            const turnstileField = form.querySelector('[name="cf-turnstile-response"]');
-            const payload = { email };
-            if (turnstileField && turnstileField.value) {
-                payload['cf-turnstile-response'] = turnstileField.value;
-            }
+            const formspreeUrl = (form.getAttribute('data-formspree-url') || '').trim();
+            const payload = {
+                email,
+                _formspree_handled: Boolean(formspreeUrl),
+            };
 
             if (submitBtn) submitBtn.disabled = true;
-            statusEl.textContent = 'Submitting…';
+            statusEl.textContent = 'Submitting...';
             statusEl.className = 'mt-2 min-h-5 text-[0.8rem] text-muted';
 
             try {
@@ -464,6 +519,18 @@ const initNewsletterForms = () => {
                     statusEl.textContent = firstErr || data.message || 'Please check your input and try again.';
                     statusEl.className = 'mt-2 min-h-5 text-[0.8rem] text-err';
                 } else {
+                    if (formspreeUrl && data.status === 'subscribed') {
+                        try {
+                            const fd = new FormData();
+                            fd.append('email', email);
+                            fd.append('source', 'MarbleSequence Newsletter');
+                            await fetch(formspreeUrl, {
+                                method: 'POST',
+                                body: fd,
+                                headers: { Accept: 'application/json' },
+                            });
+                        } catch (_) {}
+                    }
                     statusEl.textContent = data.message || 'Subscribed!';
                     statusEl.className = 'mt-2 min-h-5 text-[0.8rem] text-ok';
                     if (data.status === 'subscribed') emailInput.value = '';
@@ -471,6 +538,79 @@ const initNewsletterForms = () => {
             } catch (_) {
                 statusEl.textContent = 'Unable to subscribe right now. Please try again.';
                 statusEl.className = 'mt-2 min-h-5 text-[0.8rem] text-err';
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    });
+};
+
+const initContactForms = () => {
+    document.querySelectorAll('[data-contact-form]').forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+            const formspreeUrl = (form.getAttribute('data-formspree-url') || '').trim();
+            if (!formspreeUrl) return;
+
+            e.preventDefault();
+            const submitBtn = form.querySelector('[data-contact-submit]');
+            const successBanner = document.getElementById('contactSuccessBanner');
+            const errorBanner = document.getElementById('contactErrorBanner');
+
+            if (successBanner) successBanner.classList.add('hidden');
+            if (errorBanner) errorBanner.classList.add('hidden');
+            if (submitBtn) submitBtn.disabled = true;
+
+            const fd = new FormData(form);
+            fd.append('_formspree_handled', '1');
+
+            try {
+                const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+                const res = await fetch(form.getAttribute('action'), {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'X-CSRF-TOKEN': tokenMeta ? tokenMeta.getAttribute('content') : '',
+                    },
+                    body: fd,
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    const msg = data.errors
+                        ? Object.values(data.errors).flat().join(' ')
+                        : (data.message || 'Please check your input and try again.');
+                    if (errorBanner) {
+                        errorBanner.textContent = msg;
+                        errorBanner.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                // Dual-send to Formspree
+                try {
+                    const fsData = new FormData();
+                    ['name', 'email', 'company', 'role', 'plan_interest', 'office', 'message'].forEach((k) => {
+                        const v = fd.get(k);
+                        if (v !== null && v !== '') fsData.append(k, String(v));
+                    });
+                    fsData.append('_subject', 'MarbleSequence Contact Inquiry: ' + (fd.get('name') || 'Visitor'));
+                    await fetch(formspreeUrl, {
+                        method: 'POST',
+                        body: fsData,
+                        headers: { Accept: 'application/json' },
+                    });
+                } catch (_) {}
+
+                if (successBanner) {
+                    successBanner.textContent = data.message || 'Your inquiry has been submitted.';
+                    successBanner.classList.remove('hidden');
+                }
+                form.reset();
+            } catch (_) {
+                if (errorBanner) {
+                    errorBanner.textContent = 'Unable to send your inquiry right now. Please try again.';
+                    errorBanner.classList.remove('hidden');
+                }
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
                 if (window.turnstile && typeof window.turnstile.reset === 'function') {
@@ -481,9 +621,161 @@ const initNewsletterForms = () => {
     });
 };
 
+const initChatbot = () => {
+    const root = document.querySelector('[data-chatbot]');
+    if (!root) return;
+
+    const toggle = document.getElementById('msChatbotToggle');
+    const panel = document.getElementById('msChatbotPanel');
+    const closeBtn = root.querySelector('[data-chatbot-close]');
+    const messages = document.getElementById('msChatbotMessages');
+    const form = document.getElementById('msChatbotForm');
+    const input = document.getElementById('msChatbotInput');
+    if (!toggle || !panel || !messages || !form || !input) return;
+
+    const replyFor = (query) => {
+        const q = query.toLowerCase();
+        if (q.includes('product') || q.includes('nvidia') || q.includes('module') || q.includes('overview')) {
+            return 'MarbleSequence includes 6 core modules: Model Registry, API Endpoint Management, API Key Management, Inference Request History, Configuration Management, and Analytics. Explore the full architecture on <a href="/product" class="underline text-accent-ink">Product</a>.';
+        }
+        if (q.includes('price') || q.includes('pricing') || q.includes('plan') || q.includes('stripe') || q.includes('cost')) {
+            return 'We offer 3 plans: Developer ($0), Model Endpoint Management ($149/mo or $119/mo annual), and Enterprise ($499/mo or $399/mo annual). Checkout with Stripe Sandbox on <a href="/pricing" class="underline text-accent-ink">Pricing</a>.';
+        }
+        if (q.includes('office') || q.includes('address') || q.includes('phone') || q.includes('kandy') || q.includes('san francisco')) {
+            return 'USA HQ: 101 California Street, San Francisco, CA 94111 (+1 415 104 0247).<br>Sri Lanka: No. 42, Peradeniya Road, Kandy 20000 (+94 81 083 0247). See <a href="/company#offices" class="underline text-accent-ink">Global Offices</a>.';
+        }
+        if (q.includes('api') || q.includes('security') || q.includes('rbac') || q.includes('key') || q.includes('role')) {
+            return 'API keys are SHA-256 hashed with masked prefixes. Access is governed by 4 RBAC roles (Administrator, ML Engineer, Developer, Viewer) with CSRF and Turnstile security. See <a href="/workflows" class="underline text-accent-ink">Workflows</a>.';
+        }
+        if (q.includes('login') || q.includes('dashboard') || q.includes('console') || q.includes('sign in') || q.includes('register')) {
+            return 'You can access the console or create an account (with Email or Google Sign-In) in a new tab: <a href="/login" target="_blank" rel="noopener noreferrer" class="underline text-accent-ink">Sign In</a> or <a href="/register" target="_blank" rel="noopener noreferrer" class="underline text-accent-ink">Create Account</a>.';
+        }
+        if (q.includes('contact') || q.includes('sales') || q.includes('demo') || q.includes('support') || q.includes('email')) {
+            return 'Reach our engineering and enterprise sales teams through the <a href="/contact" class="underline text-accent-ink">Contact page</a> or email enterprise@marblesequence.com.';
+        }
+        return 'Thanks for reaching out! You can explore our <a href="/product" class="underline text-accent-ink">Product</a>, check <a href="/pricing" class="underline text-accent-ink">Pricing</a>, or send your question directly on the <a href="/contact" class="underline text-accent-ink">Contact page</a>.';
+    };
+
+    const appendMsg = (html, isUser = false) => {
+        const bubble = document.createElement('div');
+        bubble.className = isUser
+            ? 'ml-8 rounded-xl rounded-tr-sm bg-accent px-3.5 py-2.5 text-on-accent leading-relaxed'
+            : 'mr-4 rounded-xl rounded-tl-sm border border-line bg-bg-raised px-3.5 py-2.5 text-text leading-relaxed';
+        if (isUser) {
+            bubble.textContent = html;
+        } else {
+            bubble.innerHTML = html;
+        }
+        messages.appendChild(bubble);
+        messages.scrollTop = messages.scrollHeight;
+    };
+
+    const setOpen = (open) => {
+        panel.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) input.focus();
+    };
+
+    toggle.addEventListener('click', () => {
+        setOpen(panel.classList.contains('hidden'));
+    });
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => setOpen(false));
+    }
+
+    const handleSend = (text) => {
+        const cleaned = text.trim();
+        if (!cleaned) return;
+        appendMsg(cleaned, true);
+        setTimeout(() => appendMsg(replyFor(cleaned), false), 160);
+    };
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleSend(input.value);
+        input.value = '';
+    });
+
+    root.querySelectorAll('[data-chat-prompt]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            handleSend(chip.getAttribute('data-chat-prompt') || '');
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+            setOpen(false);
+        }
+    });
+};
+
+const initCookieNotice = () => {
+    const notice = document.getElementById('msCookieNotice');
+    if (!notice) return;
+
+    const details = document.getElementById('msCookieDetails');
+    const saveBtn = notice.querySelector('[data-cookie-save]');
+    const customizeBtn = notice.querySelector('[data-cookie-customize]');
+    const prefCheck = document.getElementById('cookiePrefPreferences');
+    const analyticsCheck = document.getElementById('cookiePrefAnalytics');
+
+    const storeKey = 'ms-cookie-consent';
+    const saveConsent = (state) => {
+        try {
+            localStorage.setItem(storeKey, JSON.stringify({ ...state, updatedAt: new Date().toISOString() }));
+        } catch (_) {}
+        const cookieVal = encodeURIComponent(JSON.stringify(state));
+        document.cookie = `ms_cookie_consent=${cookieVal}; path=/; max-age=31536000; SameSite=Lax`;
+        notice.classList.add('hidden');
+    };
+
+    let existing = null;
+    try {
+        existing = localStorage.getItem(storeKey);
+    } catch (_) {}
+
+    if (!existing) {
+        notice.classList.remove('hidden');
+    }
+
+    notice.querySelector('[data-cookie-accept-all]')?.addEventListener('click', () => {
+        saveConsent({ essential: true, preferences: true, analytics: true });
+    });
+
+    notice.querySelector('[data-cookie-essential]')?.addEventListener('click', () => {
+        saveConsent({ essential: true, preferences: false, analytics: false });
+    });
+
+    customizeBtn?.addEventListener('click', () => {
+        if (details) details.classList.toggle('hidden');
+        if (saveBtn) saveBtn.classList.toggle('hidden');
+    });
+
+    saveBtn?.addEventListener('click', () => {
+        saveConsent({
+            essential: true,
+            preferences: Boolean(prefCheck?.checked),
+            analytics: Boolean(analyticsCheck?.checked),
+        });
+    });
+
+    notice.querySelector('[data-cookie-dismiss]')?.addEventListener('click', () => {
+        notice.classList.add('hidden');
+    });
+
+    document.querySelectorAll('[data-open-cookie-settings]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            notice.classList.remove('hidden');
+            if (details) details.classList.remove('hidden');
+            if (saveBtn) saveBtn.classList.remove('hidden');
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNavigation();
+    initScrollSpy();
     initTabs();
     initCopyButtons();
     initGatewaySimulator();
@@ -491,4 +783,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPricingToggle();
     initRevealAndCounters();
     initNewsletterForms();
+    initContactForms();
+    initChatbot();
+    initCookieNotice();
 });

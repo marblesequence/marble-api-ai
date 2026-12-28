@@ -97,7 +97,7 @@
                                     <span class="dc-badge dc-badge-warning">Pending</span>
                                 @endif
                             </td>
-                            <td class="font-mono text-[0.78rem]">{{ $m['batch'] ?? '—' }}</td>
+                            <td class="font-mono text-[0.78rem]">{{ $m['batch'] ?? '-' }}</td>
                         </tr>
                     @endforeach
                 </tbody>

@@ -17,7 +17,7 @@
             <div>
                 <h1 class="text-2xl font-extrabold text-white">Automatic Migration Deployment Complete</h1>
                 <p class="mt-1 text-[0.86rem] text-white/75">
-                    Executed <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded">php artisan migrate --force</code> —
+                    Executed <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded">php artisan migrate --force</code> |
                     {{ $summary['ran'] }} / {{ $summary['total'] }} migrations applied (Latest batch #{{ $summary['latest_batch'] }}).
                 </p>
             </div>
@@ -65,7 +65,7 @@
                                         <span class="dc-badge dc-badge-warning">Pending</span>
                                     @endif
                                 </td>
-                                <td class="font-mono text-[0.78rem]">{{ $m['batch'] ?? '—' }}</td>
+                                <td class="font-mono text-[0.78rem]">{{ $m['batch'] ?? '-' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

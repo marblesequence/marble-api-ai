@@ -9,6 +9,7 @@ use App\Models\ApiEndpoint;
 use App\Models\ApiKey;
 use App\Models\InferenceRequest;
 use App\Models\ModelConfiguration;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
@@ -94,7 +95,7 @@ class OverviewController extends Controller
         ]);
     }
 
-    public function search(Request $request): View
+    public function search(Request $request): JsonResponse|View
     {
         $query = trim((string) $request->query('q', ''));
         $like = '%'.$query.'%';
@@ -122,6 +123,13 @@ class OverviewController extends Controller
                 ->limit(15)->get()
             : collect();
 
+        $configs = $query !== ''
+            ? ModelConfiguration::with('model')
+                ->where('name', 'like', $like)
+                ->orWhere('notes', 'like', $like)
+                ->limit(15)->get()
+            : collect();
+
         $requests = $query !== ''
             ? InferenceRequest::with('model')
                 ->where('request_uid', 'like', $like)
@@ -129,11 +137,44 @@ class OverviewController extends Controller
                 ->limit(15)->get()
             : collect();
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'q' => $query,
+                'total' => $models->count() + $endpoints->count() + $keys->count() + $configs->count() + $requests->count(),
+                'models' => $models->take(4)->map(fn ($m) => [
+                    'title' => $m->name,
+                    'meta' => $m->slug,
+                    'url' => route('dashboard.models.index', ['search' => $m->slug]),
+                ])->values(),
+                'endpoints' => $endpoints->take(4)->map(fn ($e) => [
+                    'title' => $e->name,
+                    'meta' => $e->region,
+                    'url' => route('dashboard.endpoints.index', ['search' => $e->name]),
+                ])->values(),
+                'keys' => $keys->take(4)->map(fn ($k) => [
+                    'title' => $k->name,
+                    'meta' => $k->key_prefix,
+                    'url' => route('dashboard.keys.index', ['search' => $k->name]),
+                ])->values(),
+                'configs' => $configs->take(4)->map(fn ($c) => [
+                    'title' => $c->name,
+                    'meta' => 'Rev '.$c->revision,
+                    'url' => route('dashboard.configs.index', ['search' => $c->name]),
+                ])->values(),
+                'requests' => $requests->take(4)->map(fn ($r) => [
+                    'title' => $r->request_uid,
+                    'meta' => (string) $r->status_code,
+                    'url' => route('dashboard.requests.index', ['search' => $r->request_uid]),
+                ])->values(),
+            ]);
+        }
+
         return view('dashboard.search', [
             'q' => $query,
             'models' => $models,
             'endpoints' => $endpoints,
             'keys' => $keys,
+            'configs' => $configs,
             'requests' => $requests,
         ]);
     }

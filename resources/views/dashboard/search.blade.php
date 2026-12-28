@@ -3,15 +3,21 @@
 @section('title', 'Search Results')
 
 @section('content')
-    <div>
-        <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Global Search</h1>
-        <p class="text-[0.84rem] text-[var(--text-tertiary)]">
-            @if ($q !== '')
-                Showing matches for <strong class="text-[var(--text-primary)]">"{{ $q }}"</strong>
-            @else
-                Enter a keyword in the header search bar (or press Ctrl+K) to search across all modules.
-            @endif
-        </p>
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+            <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Global Search</h1>
+            <p class="text-[0.84rem] text-[var(--text-tertiary)]">
+                @if ($q !== '')
+                    Showing matches for <strong class="text-[var(--text-primary)]">"{{ $q }}"</strong>
+                @else
+                    Search across models, API endpoints, API keys, configurations, and inference requests.
+                @endif
+            </p>
+        </div>
+        <form action="{{ route('dashboard.search') }}" method="GET" class="flex items-center gap-2 w-full sm:w-auto">
+            <input type="search" name="q" value="{{ $q }}" placeholder="Search resources..." class="dc-input sm:w-72">
+            <button type="submit" class="dc-btn-primary shrink-0">Search</button>
+        </form>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -58,6 +64,20 @@
         </div>
 
         <div class="surface-card p-5">
+            <h2 class="text-[0.95rem] font-bold mb-3">Configurations ({{ $configs->count() }})</h2>
+            <ul class="space-y-2 text-[0.83rem]">
+                @forelse ($configs as $c)
+                    <li class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2 last:border-0">
+                        <a href="{{ route('dashboard.configs.index', ['search' => $c->name]) }}" class="font-semibold text-primary-600 dark:text-primary-400 hover:underline">{{ $c->name }}</a>
+                        <span class="font-mono text-[0.74rem] text-[var(--text-tertiary)]">Rev {{ $c->revision }}</span>
+                    </li>
+                @empty
+                    <li class="text-[var(--text-tertiary)]">No matching configurations.</li>
+                @endforelse
+            </ul>
+        </div>
+
+        <div class="surface-card p-5 lg:col-span-2">
             <h2 class="text-[0.95rem] font-bold mb-3">Inference Requests ({{ $requests->count() }})</h2>
             <ul class="space-y-2 text-[0.83rem]">
                 @forelse ($requests as $r)

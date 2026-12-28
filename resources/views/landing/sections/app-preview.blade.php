@@ -5,7 +5,7 @@
                 Application preview
             </h2>
             <p class="lead">
-                Preview all six operational modules planned for the authenticated MarbleSequence backend dashboard — connected to a relational SQL database with search, filtering, and RBAC enforcement.
+                Preview all six operational modules inside the authenticated MarbleSequence backend dashboard, connected to a relational SQL database with search, filtering, and RBAC enforcement.
             </p>
         </div>
 

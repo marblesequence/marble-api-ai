@@ -10,6 +10,7 @@ use App\Http\Controllers\Dashboard\InferenceRequestController;
 use App\Http\Controllers\Dashboard\ModelRegistryController;
 use App\Http\Controllers\Dashboard\OverviewController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\PublicCheckoutController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\System\MigrationManagerController;
 use Illuminate\Support\Facades\Route;
@@ -17,8 +18,9 @@ use Illuminate\Support\Facades\Route;
 // Public product landing website
 Route::controller(LandingController::class)->group(function () {
     Route::get('/', 'home')->name('home');
+    Route::get('/product', 'product')->name('product');
     Route::get('/platform', 'platform')->name('platform');
-    Route::get('/nvidia-architecture', 'nvidia')->name('nvidia');
+    Route::redirect('/nvidia-architecture', '/product', 301)->name('nvidia');
     Route::get('/workflows', 'workflows')->name('workflows');
     Route::get('/pricing', 'pricing')->name('pricing');
     Route::get('/company', 'company')->name('company');
@@ -27,6 +29,14 @@ Route::controller(LandingController::class)->group(function () {
     Route::post('/newsletter', 'subscribeNewsletter')->name('newsletter.subscribe');
     Route::get('/privacy', 'privacy')->name('privacy');
     Route::get('/terms', 'terms')->name('terms');
+    Route::get('/sitemap.xml', 'sitemap')->name('sitemap');
+});
+
+// Public Stripe Sandbox Checkout (from Pricing section)
+Route::controller(PublicCheckoutController::class)->prefix('pricing/checkout')->name('pricing.checkout')->group(function () {
+    Route::get('/{plan}', 'show');
+    Route::post('/{plan}', 'process')->name('.process');
+    Route::get('/{plan}/success', 'success')->name('.success');
 });
 
 // Stripe webhook (CSRF-excluded in bootstrap/app.php)
@@ -35,10 +45,13 @@ Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name
 // Automatic deployment migration runner (?token=DEPLOY_MIGRATE_TOKEN or authenticated Admin)
 Route::get('/deploy/migrate', [MigrationManagerController::class, 'autoDeploy'])->name('deploy.migrate');
 
-// Authentication
+// Authentication & Registration (with Firebase Google Sign-In)
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'show')->name('login');
     Route::post('/login', 'authenticate')->name('login.attempt');
+    Route::get('/register', 'showRegister')->name('register');
+    Route::post('/register', 'register')->name('register.store');
+    Route::post('/auth/firebase', 'authenticateFirebase')->name('auth.firebase');
     Route::post('/logout', 'logout')->middleware('auth')->name('logout');
 });
 

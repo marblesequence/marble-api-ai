@@ -103,7 +103,7 @@
             <div class="card">
                 <div style="background:#14201c; color:#fff; padding:22px 28px;">
                     <h1 style="margin:0; font-size:1.25rem; font-weight:800;">cPanel Migration Runner</h1>
-                    <p style="margin:4px 0 0; font-size:0.84rem; color:rgba(255,255,255,0.72);">MarbleSequence — Standalone Deployment Tool</p>
+                    <p style="margin:4px 0 0; font-size:0.84rem; color:rgba(255,255,255,0.72);">MarbleSequence | Standalone Deployment Tool</p>
                 </div>
                 <div class="lock-body">
                     @if ($tokenError)
@@ -228,7 +228,7 @@
                                             <span class="badge badge-warn">Pending</span>
                                         @endif
                                     </td>
-                                    <td class="mono">{{ $m['batch'] ?? '—' }}</td>
+                                    <td class="mono">{{ $m['batch'] ?? '-' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

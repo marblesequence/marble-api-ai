@@ -23,7 +23,7 @@
                     <p class="mt-1 text-[0.86rem] text-white/75">
                         {{ $activeSubscription->formattedAmount() }} / {{ $activeSubscription->billing_interval === 'annual' ? 'year' : 'month' }}
                         @if ($activeSubscription->current_period_end)
-                            — Renews {{ $activeSubscription->current_period_end->format('M j, Y') }}
+                            | Renews {{ $activeSubscription->current_period_end->format('M j, Y') }}
                         @endif
                     </p>
                 @else
@@ -95,7 +95,7 @@
                         @if ($plan['monthly_cents'] > 0)
                             <select name="billing_interval" class="dc-select !py-1.5 !text-xs">
                                 <option value="monthly">Monthly ({{ $monthlyDisplay }}/mo)</option>
-                                <option value="annual">Annual ({{ $annualDisplay }}/yr — Save 20%)</option>
+                                <option value="annual">Annual ({{ $annualDisplay }}/yr, Save 20%)</option>
                             </select>
                         @else
                             <input type="hidden" name="billing_interval" value="monthly">
@@ -144,7 +144,7 @@
                                 @if ($inv->payment_method_last4)
                                     {{ $inv->payment_method_brand ?? 'Card' }} ending {{ $inv->payment_method_last4 }}
                                 @else
-                                    —
+                                    -
                                 @endif
                             </td>
                             <td>

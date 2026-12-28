@@ -52,4 +52,19 @@ return [
         'migrate_token' => env('DEPLOY_MIGRATE_TOKEN', 'ms_deploy_migrate_2026'),
     ],
 
+    'formspree' => [
+        'enabled' => filter_var(env('FORMSPREE_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+        'contact' => env('FORMSPREE_CONTACT_URL', 'https://formspree.io/f/xvkrlgdv'),
+        'newsletter' => env('FORMSPREE_NEWSLETTER_URL', 'https://formspree.io/f/xrpkjbrj'),
+    ],
+
+    'firebase' => [
+        'api_key' => env('FIREBASE_API_KEY', 'AIzaSyAVwrnrueXADB_BoyU9ZCjaidH7gKFZcHQ'),
+        'auth_domain' => env('FIREBASE_AUTH_DOMAIN', 'marblesequence-altitude1.firebaseapp.com'),
+        'project_id' => env('FIREBASE_PROJECT_ID', 'marblesequence-altitude1'),
+        'storage_bucket' => env('FIREBASE_STORAGE_BUCKET', 'marblesequence-altitude1.firebasestorage.app'),
+        'messaging_sender_id' => env('FIREBASE_MESSAGING_SENDER_ID', '1096566427886'),
+        'app_id' => env('FIREBASE_APP_ID', '1:1096566427886:web:36c921fcddc3d347ada3ff'),
+    ],
+
 ];

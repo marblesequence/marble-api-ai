@@ -1,4 +1,4 @@
-/* MarbleSequence Dashboard — Dreams Core interaction logic */
+/* MarbleSequence Dashboard interaction logic */
 
 document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Mobile sidebar off-canvas drawer
     const mobileBtn = document.getElementById('mobileSidebarBtn');
+    const mobileCloseBtn = document.getElementById('mobileSidebarCloseBtn');
     const closeMobileSidebar = () => {
         if (sidebar) sidebar.classList.remove('is-mobile-open');
         if (mobileBackdrop) mobileBackdrop.hidden = true;
@@ -47,21 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (mobileBackdrop) mobileBackdrop.hidden = !open;
         });
     }
+    if (mobileCloseBtn) {
+        mobileCloseBtn.addEventListener('click', closeMobileSidebar);
+    }
     if (mobileBackdrop) {
         mobileBackdrop.addEventListener('click', closeMobileSidebar);
     }
-
-    // Favorites panel collapse
-    document.querySelectorAll('[data-fav-toggle]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('aria-controls');
-            const panel = targetId ? document.getElementById(targetId) : null;
-            if (!panel) return;
-            const expanded = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!expanded));
-            panel.hidden = expanded;
-        });
-    });
 
     // Dropdown menus (Quick Create, User Menu)
     const closeAllDropdowns = () => {
@@ -86,14 +78,88 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Global live search dropdown (Ctrl/Cmd + K)
+    const searchForm = document.querySelector('[data-global-search-form]');
+    const searchInput = document.getElementById('globalSearchInput');
+    const searchResults = document.getElementById('globalSearchResults');
+    const hideSearchResults = () => {
+        if (searchResults) searchResults.hidden = true;
+    };
+
+    const escapeHtml = (str) =>
+        String(str).replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;',
+        }[ch]));
+
+    if (searchForm && searchInput && searchResults) {
+        const searchUrl = searchForm.getAttribute('data-search-url') || '/dashboard/search';
+        let timer = null;
+        let activeAbort = null;
+
+        const renderSection = (label, items) => {
+            if (!items || !items.length) return '';
+            const rows = items
+                .map(
+                    (it) =>
+                        `<a href="${escapeHtml(it.url)}" class="flex items-center justify-between gap-2 px-3 py-2 text-[0.8rem] hover:bg-[var(--surface-sunken)] transition-colors">
+                            <span class="font-medium text-[var(--text-primary)] truncate">${escapeHtml(it.title)}</span>
+                            <span class="font-mono text-[0.7rem] text-[var(--text-tertiary)] shrink-0">${escapeHtml(it.meta)}</span>
+                        </a>`
+                )
+                .join('');
+            return `<div class="border-b border-[var(--border-subtle)] last:border-0">
+                <p class="px-3 pt-2 pb-1 text-[0.65rem] font-bold uppercase tracking-wider text-[var(--text-tertiary)]">${escapeHtml(label)}</p>
+                ${rows}
+            </div>`;
+        };
+
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim();
+            if (timer) clearTimeout(timer);
+            if (q.length < 2) {
+                hideSearchResults();
+                return;
+            }
+            timer = setTimeout(async () => {
+                if (activeAbort) activeAbort.abort();
+                activeAbort = new AbortController();
+                try {
+                    const res = await fetch(`${searchUrl}?q=${encodeURIComponent(q)}`, {
+                        headers: { Accept: 'application/json' },
+                        signal: activeAbort.signal,
+                    });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (data.total === 0) {
+                        searchResults.innerHTML = `<div class="px-4 py-3 text-[0.8rem] text-[var(--text-tertiary)]">No matches for "${escapeHtml(q)}".</div>`;
+                    } else {
+                        searchResults.innerHTML =
+                            renderSection('Models', data.models) +
+                            renderSection('API Endpoints', data.endpoints) +
+                            renderSection('API Keys', data.keys) +
+                            renderSection('Configurations', data.configs) +
+                            renderSection('Inference Requests', data.requests) +
+                            `<a href="${searchUrl}?q=${encodeURIComponent(q)}" class="block bg-[var(--surface-sunken)] px-3 py-2 text-center text-[0.76rem] font-semibold text-primary-600 dark:text-primary-400 hover:underline">View all ${data.total} results</a>`;
+                    }
+                    searchResults.hidden = false;
+                } catch (_) {}
+            }, 220);
+        });
+    }
+
     document.addEventListener('click', (e) => {
         if (!e.target.closest('[data-dropdown-wrap]')) {
             closeAllDropdowns();
         }
+        if (searchForm && !searchForm.contains(e.target)) {
+            hideSearchResults();
+        }
     });
 
-    // Global search shortcut (Ctrl/Cmd + K)
-    const searchInput = document.getElementById('globalSearchInput');
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             if (searchInput) {
@@ -105,6 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') {
             closeAllDropdowns();
             closeMobileSidebar();
+            hideSearchResults();
             document.querySelectorAll('.dc-modal-backdrop').forEach((m) => (m.hidden = true));
         }
     });

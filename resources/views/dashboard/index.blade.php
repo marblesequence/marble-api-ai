@@ -206,7 +206,7 @@
                         @forelse ($recentRequests as $req)
                             <tr>
                                 <td class="font-mono text-[0.78rem] text-[var(--text-primary)]">{{ $req->request_uid }}</td>
-                                <td class="font-mono text-[0.77rem] text-[var(--text-secondary)]">{{ $req->model?->slug ?? '—' }}</td>
+                                <td class="font-mono text-[0.77rem] text-[var(--text-secondary)]">{{ $req->model?->slug ?? '-' }}</td>
                                 <td class="tabular-nums">{{ $req->latency_ms }} ms</td>
                                 <td class="tabular-nums">{{ number_format($req->total_tokens) }}</td>
                                 <td>
@@ -241,7 +241,7 @@
                         </div>
                         <p class="mt-0.5 text-[0.78rem] text-[var(--text-secondary)]">{{ $log->description }}</p>
                         <p class="mt-1 text-[0.71rem] text-[var(--text-tertiary)]">
-                            {{ $log->user?->name ?? 'System' }} — {{ $log->created_at?->diffForHumans() }}
+                            {{ $log->user?->name ?? 'System' }} | {{ $log->created_at?->diffForHumans() }}
                         </p>
                     </li>
                 @empty

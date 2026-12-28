@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Contact Enterprise — MarbleSequence')
+@section('title', 'Contact Enterprise | MarbleSequence')
 @section('description', 'Submit an enterprise inquiry to Marble Sequence Technologies in San Francisco, USA or Kandy, Sri Lanka.')
 
 @section('content')
@@ -11,7 +11,7 @@
                 Contact MarbleSequence
             </h1>
             <p class="lead max-w-2xl">
-                Reach out for a dashboard walkthrough, architecture review, or custom enterprise inference management agreement. Inquiries are persisted directly in our Laravel SQL database.
+                Reach out for a dashboard walkthrough, architecture review, or custom enterprise inference management agreement. Inquiries are saved directly in our database and routed to our team via Formspree.
             </p>
         </div>
     </section>
@@ -19,23 +19,27 @@
     <section class="section">
         <div class="container-oz grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
             <div class="card card-pad" data-reveal>
-                @if (session('contact_success'))
-                    <div class="mb-6 rounded-xl border border-ok/40 bg-ok/10 px-4 py-3.5 text-[0.9rem] text-ok" role="status">
-                        {{ session('contact_success') }}
-                    </div>
-                @endif
+                <div id="contactSuccessBanner" class="{{ session('contact_success') ? '' : 'hidden' }} mb-6 rounded-xl border border-ok/40 bg-ok/10 px-4 py-3.5 text-[0.9rem] text-ok" role="status">
+                    {{ session('contact_success') }}
+                </div>
+                <div id="contactErrorBanner" class="hidden mb-6 rounded-xl border border-err/40 bg-err/10 px-4 py-3.5 text-[0.9rem] text-err" role="alert"></div>
 
-                <form method="POST" action="{{ route('contact.submit') }}" class="grid gap-5" novalidate>
+                <form method="POST"
+                      action="{{ route('contact.submit') }}"
+                      class="grid gap-5"
+                      data-contact-form
+                      data-formspree-url="{{ config('services.formspree.enabled') ? config('services.formspree.contact') : '' }}"
+                      novalidate>
                     @csrf
                     <div class="grid gap-5 sm:grid-cols-2">
                         <div>
                             <label for="name" class="label">Full name <span class="text-err">*</span></label>
-                            <input id="name" name="name" type="text" value="{{ old('name') }}" class="input" placeholder="Alex Perera" required>
+                            <input id="name" name="name" type="text" value="{{ old('name') }}" class="input" placeholder="Enter your name" required>
                             @error('name')<p class="mt-1.5 text-[0.8rem] text-err">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label for="email" class="label">Work email <span class="text-err">*</span></label>
-                            <input id="email" name="email" type="email" value="{{ old('email') }}" class="input" placeholder="alex@company.com" required>
+                            <input id="email" name="email" type="email" value="{{ old('email') }}" class="input" placeholder="Enter your email address" required>
                             @error('email')<p class="mt-1.5 text-[0.8rem] text-err">{{ $message }}</p>@enderror
                         </div>
                     </div>
@@ -43,12 +47,12 @@
                     <div class="grid gap-5 sm:grid-cols-2">
                         <div>
                             <label for="company" class="label">Company / Organization</label>
-                            <input id="company" name="company" type="text" value="{{ old('company') }}" class="input" placeholder="Acme AI Labs">
+                            <input id="company" name="company" type="text" value="{{ old('company') }}" class="input" placeholder="Enter your company name">
                             @error('company')<p class="mt-1.5 text-[0.8rem] text-err">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label for="role" class="label">Your role</label>
-                            <input id="role" name="role" type="text" value="{{ old('role') }}" class="input" placeholder="MLOps Engineer / Platform Lead">
+                            <input id="role" name="role" type="text" value="{{ old('role') }}" class="input" placeholder="Enter your role">
                             @error('role')<p class="mt-1.5 text-[0.8rem] text-err">{{ $message }}</p>@enderror
                         </div>
                     </div>
@@ -66,8 +70,8 @@
                         <div>
                             <label for="office" class="label">Preferred regional office <span class="text-err">*</span></label>
                             <select id="office" name="office" class="select" required>
-                                <option value="usa" @selected(old('office', $selectedOffice) === 'usa')>United States — San Francisco, CA</option>
-                                <option value="sri_lanka" @selected(old('office', $selectedOffice) === 'sri_lanka')>Sri Lanka — Kandy</option>
+                                <option value="usa" @selected(old('office', $selectedOffice) === 'usa')>United States (San Francisco, CA)</option>
+                                <option value="sri_lanka" @selected(old('office', $selectedOffice) === 'sri_lanka')>Sri Lanka (Kandy)</option>
                             </select>
                             @error('office')<p class="mt-1.5 text-[0.8rem] text-err">{{ $message }}</p>@enderror
                         </div>
@@ -75,7 +79,7 @@
 
                     <div>
                         <label for="message" class="label">Project or evaluation details <span class="text-err">*</span></label>
-                        <textarea id="message" name="message" rows="5" class="textarea" placeholder="Tell us about your AI model endpoints, governance requirements, or timeline..." required>{{ old('message') }}</textarea>
+                        <textarea id="message" name="message" rows="5" class="textarea" placeholder="Enter your message" required>{{ old('message') }}</textarea>
                         @error('message')<p class="mt-1.5 text-[0.8rem] text-err">{{ $message }}</p>@enderror
                     </div>
 
@@ -83,7 +87,7 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
                         <p class="text-[0.8rem] text-faint">Protected with Cloudflare Turnstile and CSRF validation.</p>
-                        <button type="submit" class="btn btn-primary btn-lg">
+                        <button type="submit" class="btn btn-primary btn-lg" data-contact-submit>
                             Submit Inquiry
                             <x-icon name="send" class="h-4 w-4"/>
                         </button>

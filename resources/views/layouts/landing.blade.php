@@ -24,11 +24,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
 
-    <title>@yield('title', 'MarbleSequence — AI Model API & Inference Gateway Control Plane')</title>
+    <title>@yield('title', 'MarbleSequence | AI Model API & Inference Gateway Control Plane')</title>
     <meta name="description" content="@yield('description', 'MarbleSequence centralizes AI model registries, API endpoint configurations, API key records, inference request history, and usage analytics built on Laravel and SQL.')">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @if (config('services.turnstile.enabled'))
+    @if (config('services.turnstile.enabled') && request()->routeIs('contact'))
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endif
 </head>
@@ -42,5 +42,7 @@
     </main>
 
     @include('partials.footer')
+    @include('partials.cookie-notice')
+    @include('partials.chatbot')
 </body>
 </html>

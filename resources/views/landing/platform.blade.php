@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Platform Architecture — MarbleSequence')
+@section('title', 'Platform Architecture | MarbleSequence')
 @section('description', 'Explore MarbleSequence’s six control-plane modules, PHP/Laravel and SQL architecture, and governance pillars.')
 
 @section('content')

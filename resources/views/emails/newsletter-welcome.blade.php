@@ -8,10 +8,10 @@
     <h2 style="color: #146553; margin-bottom: 8px;">You are subscribed to MarbleSequence</h2>
     <p>Hello,</p>
     <p>Thank you for subscribing <strong>{{ $subscriber->email }}</strong> to monthly platform updates from Marble Sequence Technologies.</p>
-    <p>We share release notes, NVIDIA inference serving guides, and control-plane engineering updates.</p>
+    <p>We share release notes, inference serving guides, and control-plane engineering updates.</p>
     <p style="margin-top: 24px; color: #6e7872; font-size: 13px;">
-        Marble Sequence Technologies Inc. — San Francisco, CA<br>
-        Marble Sequence Technologies (Pvt) Ltd — Kandy, Sri Lanka
+        Marble Sequence Technologies Inc., San Francisco, CA<br>
+        Marble Sequence Technologies (Pvt) Ltd, Kandy, Sri Lanka
     </p>
 </body>
 </html>

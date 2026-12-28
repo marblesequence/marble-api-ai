@@ -35,7 +35,7 @@
                         <div>
                             <h2 class="text-[1rem] font-bold text-[var(--text-primary)]">{{ $cfg->name }}</h2>
                             <p class="mt-0.5 font-mono text-[0.75rem] text-primary-600 dark:text-primary-400">
-                                {{ $cfg->model?->slug ?? '—' }}
+                                {{ $cfg->model?->slug ?? '-' }}
                                 @if ($cfg->endpoint)
                                     <span class="text-[var(--text-tertiary)]">→ {{ $cfg->endpoint->name }}</span>
                                 @endif

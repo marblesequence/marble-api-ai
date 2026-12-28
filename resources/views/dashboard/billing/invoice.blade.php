@@ -47,7 +47,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td class="font-semibold text-[var(--text-primary)]">MarbleSequence — {{ $invoice->plan_name }}</td>
+                    <td class="font-semibold text-[var(--text-primary)]">MarbleSequence: {{ $invoice->plan_name }}</td>
                     <td>{{ ucfirst($invoice->billing_interval) }}</td>
                     <td class="text-right font-mono">{{ $invoice->formattedAmount() }}</td>
                 </tr>

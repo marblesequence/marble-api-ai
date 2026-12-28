@@ -59,7 +59,7 @@
                                 <p class="font-semibold text-[var(--text-primary)]">{{ $ep->name }}</p>
                                 <p class="font-mono text-[0.72rem] font-normal text-[var(--text-tertiary)]">{{ $ep->http_method }} {{ $ep->url }}</p>
                             </th>
-                            <td class="font-mono text-[0.76rem] text-[var(--text-secondary)]">{{ $ep->model?->slug ?? '—' }}</td>
+                            <td class="font-mono text-[0.76rem] text-[var(--text-secondary)]">{{ $ep->model?->slug ?? '-' }}</td>
                             <td><span class="dc-badge dc-badge-neutral">{{ ucfirst($ep->environment) }}</span></td>
                             <td class="font-mono text-[0.76rem]">{{ $ep->region }}</td>
                             <td class="tabular-nums">{{ $ep->target_latency_ms }} ms</td>

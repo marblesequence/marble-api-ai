@@ -6,7 +6,7 @@
                     Frequently asked questions
                 </h2>
                 <p class="lead">
-                    Technical details on MarbleSequence's Laravel &amp; SQL architecture, NVIDIA inference serving stack, and enterprise onboarding.
+                    Technical details on MarbleSequence's Laravel &amp; SQL architecture, inference serving workflows, and enterprise onboarding.
                 </p>
                 <a href="{{ route('contact') }}" class="btn btn-secondary mt-7">
                     Ask our engineering team

@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\ContactInquiry;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class LandingWebsiteTest extends TestCase
@@ -15,13 +17,14 @@ class LandingWebsiteTest extends TestCase
     {
         $routes = [
             '/',
+            '/product',
             '/platform',
-            '/nvidia-architecture',
             '/workflows',
             '/pricing',
             '/company',
             '/contact',
             '/login',
+            '/register',
             '/privacy',
             '/terms',
         ];
@@ -30,18 +33,42 @@ class LandingWebsiteTest extends TestCase
             $response = $this->get($uri);
             $response->assertStatus(200);
         }
+
+        // Legacy NVIDIA URL redirects cleanly to Product page
+        $this->get('/nvidia-architecture')->assertRedirect('/product')->assertStatus(301);
     }
 
-    public function test_home_and_company_pages_display_ba_report_facts(): void
+    public function test_nvidia_only_appears_on_product_page_and_no_long_hyphens(): void
     {
-        $home = $this->get('/');
-        $home->assertStatus(200)
-            ->assertSee('MarbleSequence')
+        // Product page hosts the NVIDIA stack
+        $product = $this->get('/product');
+        $product->assertStatus(200)
             ->assertSee('NVIDIA Dynamo')
             ->assertSee('NVIDIA NIM')
             ->assertSee('NVIDIA Triton')
             ->assertSee('NVIDIA TensorRT-LLM')
-            ->assertSee('NVIDIA CUDA')
+            ->assertSee('NVIDIA CUDA');
+
+        $nonNvidiaPages = ['/', '/platform', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms', '/login', '/register'];
+        foreach ($nonNvidiaPages as $uri) {
+            $content = $this->get($uri)->assertStatus(200)->getContent();
+            $this->assertStringNotContainsStringIgnoringCase('nvidia', $content, "Found 'NVIDIA' on {$uri}");
+            $this->assertStringNotContainsString('—', $content, "Found em dash on {$uri}");
+            $this->assertStringNotContainsString('–', $content, "Found en dash on {$uri}");
+            $this->assertStringNotContainsString('&mdash;', $content, "Found &mdash; on {$uri}");
+            $this->assertStringNotContainsString('&ndash;', $content, "Found &ndash; on {$uri}");
+        }
+
+        $productHtml = $product->getContent();
+        $this->assertStringNotContainsString('—', $productHtml);
+        $this->assertStringNotContainsString('–', $productHtml);
+    }
+
+    public function test_home_company_footer_and_seo_endpoints(): void
+    {
+        $home = $this->get('/');
+        $home->assertStatus(200)
+            ->assertSee('MarbleSequence')
             ->assertSee('Marble Sequence Technologies Inc.')
             ->assertSee('Marble Sequence Technologies (Pvt) Ltd')
             ->assertSee('101 California Street')
@@ -53,22 +80,41 @@ class LandingWebsiteTest extends TestCase
             ->assertSee('https://www.facebook.com/marblesequence/', false)
             ->assertSee('https://medium.com/@marblesequence', false)
             ->assertSee('https://www.youtube.com/@MarbleSequenceTechnologies', false)
-            ->assertSee('https://www.linkedin.com/company/marble-sequence-technologie/', false);
+            ->assertSee('https://www.linkedin.com/company/marble-sequence-technologie/', false)
+            ->assertSee('Crunchbase')
+            ->assertSee('F6S')
+            ->assertDontSee('GitHub')
+            ->assertDontSee('Open Console')
+            ->assertDontSee('cf-turnstile')
+            ->assertSee('Cookie Notice')
+            ->assertSee('Ask Assistant');
 
-        $company = $this->get('/company');
-        $company->assertStatus(200)
-            ->assertSee('Kavin Rajendran')
-            ->assertSee('February 19, 2024')
-            ->assertSee('Marble Sequence Technologies Inc.')
-            ->assertSee('Marble Sequence Technologies (Pvt) Ltd')
-            ->assertSee('https://www.facebook.com/marblesequence/', false)
-            ->assertSee('https://medium.com/@marblesequence', false)
-            ->assertSee('https://www.youtube.com/@MarbleSequenceTechnologies', false)
-            ->assertSee('https://www.linkedin.com/company/marble-sequence-technologie/', false);
+        // Navbar Product button opens in same tab and no Console link in header
+        $html = $home->getContent();
+        $this->assertStringNotContainsString('>Sign in<', $html);
+        $this->assertMatchesRegularExpression('/href="[^"]*\/register"[^>]*target="_blank"/', $html);
+
+        // Sitemap XML
+        $sitemap = $this->get('/sitemap.xml');
+        $sitemap->assertStatus(200);
+        $this->assertStringContainsString('xml', (string) $sitemap->headers->get('Content-Type'));
+        $sitemap->assertSee('https://marblesequence.com/product', false)
+            ->assertSee('https://marblesequence.com/pricing', false);
+
+        // robots.txt
+        $robots = file_get_contents(public_path('robots.txt'));
+        $this->assertStringContainsString('Disallow: /dashboard', $robots);
+        $this->assertStringContainsString('Sitemap: https://marblesequence.com/sitemap.xml', $robots);
     }
 
-    public function test_contact_form_validates_and_persists_inquiry(): void
+    public function test_contact_form_placeholders_validation_persistence_and_formspree(): void
     {
+        $this->get('/contact')
+            ->assertStatus(200)
+            ->assertSee('Enter your name', false)
+            ->assertSee('Enter your email address', false)
+            ->assertSee('Enter your message', false);
+
         $invalid = $this->post('/contact', [
             'name' => '',
             'email' => 'not-an-email',
@@ -77,6 +123,10 @@ class LandingWebsiteTest extends TestCase
         ]);
         $invalid->assertSessionHasErrors(['name', 'email', 'office', 'message']);
         $this->assertSame(0, ContactInquiry::count());
+
+        Config::set('services.formspree.enabled', true);
+        Config::set('services.formspree.contact', 'https://formspree.io/f/xvkrlgdv');
+        Http::fake(['https://formspree.io/*' => Http::response(['ok' => true], 200)]);
 
         $valid = $this->post('/contact', [
             'name' => 'Amaya Fernando',
@@ -97,19 +147,64 @@ class LandingWebsiteTest extends TestCase
             'plan_interest' => 'enterprise',
             'office' => 'sri_lanka',
         ]);
+
+        Http::assertSent(fn ($req) => str_contains($req->url(), 'xvkrlgdv'));
     }
 
-    public function test_newsletter_subscription_validates_saves_and_handles_duplicates(): void
+    public function test_newsletter_works_without_turnstile_and_forwards_to_formspree(): void
     {
+        Config::set('services.turnstile.enabled', true);
+        Config::set('services.formspree.enabled', true);
+        Config::set('services.formspree.newsletter', 'https://formspree.io/f/xrpkjbrj');
+        Http::fake(['https://formspree.io/*' => Http::response(['ok' => true], 200)]);
+
         $bad = $this->postJson('/newsletter', ['email' => 'bad']);
         $bad->assertStatus(422)->assertJsonValidationErrors(['email']);
 
+        // Succeeds with NO cf-turnstile-response even when Turnstile is enabled globally
         $first = $this->postJson('/newsletter', ['email' => 'dev@marblesequence.com']);
         $first->assertStatus(201)->assertJson(['status' => 'subscribed']);
         $this->assertSame(1, NewsletterSubscriber::count());
+        Http::assertSent(fn ($req) => str_contains($req->url(), 'xrpkjbrj'));
 
         $dup = $this->postJson('/newsletter', ['email' => 'DEV@marblesequence.com']);
         $dup->assertStatus(200)->assertJson(['status' => 'exists']);
         $this->assertSame(1, NewsletterSubscriber::count());
+    }
+
+    public function test_public_pricing_stripe_sandbox_checkout_approve_and_decline(): void
+    {
+        Config::set('services.stripe.secret', 'sk_test_replace_with_your_stripe_sandbox_secret');
+
+        $this->get('/pricing/checkout/endpoint?interval=annual')
+            ->assertStatus(200)
+            ->assertSee('Model Endpoint Management')
+            ->assertSee('$1,428.00');
+
+        // Decline card
+        $this->post('/pricing/checkout/endpoint', [
+            'billing_interval' => 'monthly',
+            'customer_name' => 'Nadia Perera',
+            'customer_email' => 'nadia@example.com',
+            'card_number' => '4000 0000 0000 0002',
+            'card_expiry' => '12/29',
+            'card_cvc' => '424',
+        ])->assertSessionHasErrors('card_number');
+
+        // Approve card
+        $this->post('/pricing/checkout/endpoint', [
+            'billing_interval' => 'monthly',
+            'customer_name' => 'Nadia Perera',
+            'customer_email' => 'nadia@example.com',
+            'card_number' => '4242 4242 4242 4242',
+            'card_expiry' => '12/29',
+            'card_cvc' => '424',
+        ])->assertRedirect(route('pricing.checkout', ['plan' => 'endpoint', 'interval' => 'monthly']))
+            ->assertSessionHas('checkout_receipt');
+
+        $this->assertDatabaseHas('contact_inquiries', [
+            'email' => 'nadia@example.com',
+            'plan_interest' => 'endpoint',
+        ]);
     }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'NVIDIA Technology Architecture — MarbleSequence')
+@section('title', 'Product Architecture | MarbleSequence')
 @section('description', 'Explore MarbleSequence’s five-layer NVIDIA technology architecture: NVIDIA Dynamo, NIM, Triton, TensorRT-LLM, and CUDA.')
 
 @section('content')

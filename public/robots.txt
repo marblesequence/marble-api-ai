@@ -1,2 +1,13 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /register
+Disallow: /cpanel
+Disallow: /cpanel/
+Disallow: /deploy
+Disallow: /deploy/
+Disallow: /stripe/
+
+Sitemap: https://marblesequence.com/sitemap.xml

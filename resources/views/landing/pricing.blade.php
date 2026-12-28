@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Commercial Plans & Pricing — MarbleSequence')
+@section('title', 'Commercial Plans & Pricing | MarbleSequence')
 @section('description', 'Explore MarbleSequence Developer, Model Endpoint Management, and Enterprise Inference Management plans.')
 
 @section('content')

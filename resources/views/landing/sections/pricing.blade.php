@@ -49,20 +49,37 @@
                         </ul>
                     </div>
 
-                    <div class="mt-8">
-                        @php
-                            $planHref = $plan['key'] === 'endpoint'
-                                ? route('dashboard.billing.index', ['plan' => 'endpoint'])
-                                : ($plan['cta_route'] === 'contact' ? route('contact', ['plan' => $plan['key']]) : route($plan['cta_route']));
-                        @endphp
-                        <a href="{{ $planHref }}"
-                           class="btn {{ $plan['featured'] ? 'btn-primary' : 'btn-secondary' }} w-full">
-                            {{ $plan['cta'] }}
-                            <x-icon name="arrow-right" class="icon icon-shift"/>
-                        </a>
+                    <div class="mt-8 space-y-2.5">
+                        @if ($plan['key'] === 'developer')
+                            <a href="{{ route('register') }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-secondary w-full">
+                                {{ $plan['cta'] }}
+                                <x-icon name="arrow-right" class="icon icon-shift"/>
+                            </a>
+                        @else
+                            <a href="{{ route('pricing.checkout', ['plan' => $plan['key'], 'interval' => 'monthly']) }}"
+                               data-stripe-plan-link
+                               data-href-monthly="{{ route('pricing.checkout', ['plan' => $plan['key'], 'interval' => 'monthly']) }}"
+                               data-href-annual="{{ route('pricing.checkout', ['plan' => $plan['key'], 'interval' => 'annual']) }}"
+                               class="btn {{ $plan['featured'] ? 'btn-primary' : 'btn-secondary' }} w-full">
+                                {{ $plan['cta'] }}
+                                <x-icon name="arrow-right" class="icon icon-shift"/>
+                            </a>
+                            @if ($plan['key'] === 'enterprise')
+                                <a href="{{ route('contact', ['plan' => 'enterprise']) }}" class="block text-center text-[0.8rem] text-muted hover:text-text transition-colors">
+                                    Or contact enterprise sales
+                                </a>
+                            @endif
+                        @endif
                     </div>
                 </article>
             @endforeach
         </div>
+
+        <p class="mt-6 text-center text-[0.8rem] text-faint">
+            Secure subscription billing powered by Stripe Sandbox. Use test card <span class="font-mono text-muted">4242 4242 4242 4242</span> during sandbox evaluation.
+        </p>
     </div>
 </section>

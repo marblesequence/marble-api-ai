@@ -85,9 +85,9 @@
                     @forelse ($requests as $req)
                         <tr>
                             <td class="font-mono text-[0.76rem] font-medium text-[var(--text-primary)]">{{ $req->request_uid }}</td>
-                            <td class="font-mono text-[0.75rem]">{{ $req->model?->slug ?? '—' }}</td>
-                            <td class="text-[0.78rem] text-[var(--text-secondary)]">{{ $req->endpoint?->name ?? '—' }}</td>
-                            <td class="font-mono text-[0.74rem] text-[var(--text-tertiary)]">{{ $req->apiKey?->key_prefix ?? '—' }}</td>
+                            <td class="font-mono text-[0.75rem]">{{ $req->model?->slug ?? '-' }}</td>
+                            <td class="text-[0.78rem] text-[var(--text-secondary)]">{{ $req->endpoint?->name ?? '-' }}</td>
+                            <td class="font-mono text-[0.74rem] text-[var(--text-tertiary)]">{{ $req->apiKey?->key_prefix ?? '-' }}</td>
                             <td><span class="dc-badge dc-badge-neutral">{{ ucfirst($req->environment) }}</span></td>
                             <td class="tabular-nums">{{ $req->latency_ms }} ms</td>
                             <td class="tabular-nums">{{ number_format($req->total_tokens) }}</td>

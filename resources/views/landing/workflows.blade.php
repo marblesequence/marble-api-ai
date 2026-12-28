@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Developer Integration Workflows — MarbleSequence')
+@section('title', 'Developer Integration Workflows | MarbleSequence')
 @section('description', 'Follow the four-step MarbleSequence developer workflow: register models, configure endpoints, provision API keys, and audit inference request usage.')
 
 @section('content')

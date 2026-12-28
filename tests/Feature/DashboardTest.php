@@ -270,4 +270,59 @@ class DashboardTest extends TestCase
             'environment' => 'production',
         ])->assertStatus(403);
     }
+
+    public function test_registration_and_firebase_google_auth_and_dashboard_qa_updates(): void
+    {
+        // Email registration creates Developer user and signs in
+        $this->post('/register', [
+            'name' => 'New Dev',
+            'email' => 'newdev@marblesequence.com',
+            'department' => 'Platform',
+            'password' => 'StrongPass123!',
+            'password_confirmation' => 'StrongPass123!',
+        ])->assertRedirect('/dashboard');
+
+        $this->assertAuthenticated();
+        $this->assertDatabaseHas('users', [
+            'email' => 'newdev@marblesequence.com',
+            'role' => 'developer',
+        ]);
+
+        // Sidebar checks: no Quick Access, no Public Site, logo goes to main site, close button present, favicon present
+        $dash = $this->get('/dashboard')->assertStatus(200);
+        $dash->assertDontSee('Quick Access')
+            ->assertDontSee('PUBLIC SITE')
+            ->assertDontSee('NVIDIA Architecture')
+            ->assertSee('mobileSidebarCloseBtn', false)
+            ->assertSee('favicon.png', false)
+            ->assertSee('href="'.route('home').'"', false);
+
+        // Live global search JSON returns all 5 module buckets
+        $this->getJson('/dashboard/search?q=llama')
+            ->assertStatus(200)
+            ->assertJsonStructure(['q', 'total', 'models', 'endpoints', 'keys', 'configs', 'requests']);
+
+        // Firebase Google Auth endpoint with mocked token verifier
+        $this->post('/logout');
+        $mock = \Mockery::mock(\App\Services\FirebaseTokenVerifier::class);
+        $mock->shouldReceive('verify')->once()->with('fake-google-jwt')->andReturn([
+            'uid' => 'firebase-uid-123',
+            'email' => 'googleuser@marblesequence.com',
+            'name' => 'Google Engineer',
+            'picture' => 'https://example.com/avatar.png',
+            'email_verified' => true,
+        ]);
+        $this->app->instance(\App\Services\FirebaseTokenVerifier::class, $mock);
+
+        $this->postJson('/auth/firebase', ['id_token' => 'fake-google-jwt'])
+            ->assertStatus(200)
+            ->assertJson(['status' => 'authenticated', 'redirect' => route('dashboard.index')]);
+
+        $this->assertAuthenticated();
+        $this->assertDatabaseHas('users', [
+            'email' => 'googleuser@marblesequence.com',
+            'firebase_uid' => 'firebase-uid-123',
+            'role' => 'developer',
+        ]);
+    }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Company & Offices — Marble Sequence Technologies')
+@section('title', 'Company & Offices | Marble Sequence Technologies')
 @section('description', 'Learn about Marble Sequence Technologies, founded February 19, 2024 by Kavin Rajendran, with legal entities in San Francisco, USA and Kandy, Sri Lanka.')
 
 @section('content')

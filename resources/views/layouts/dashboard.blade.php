@@ -65,7 +65,7 @@
             </main>
 
             <footer class="border-t border-[var(--border-subtle)] px-4 lg:px-6 py-4 text-[0.78rem] text-[var(--text-tertiary)] flex flex-wrap items-center justify-between gap-2">
-                <span>MarbleSequence Operations Console — {{ config('marblesequence.brand.company') }}</span>
+                <span>MarbleSequence Operations Console | {{ config('marblesequence.brand.company') }}</span>
                 <a href="{{ route('home') }}" class="hover:text-[var(--text-primary)]">View public website</a>
             </footer>
         </div>

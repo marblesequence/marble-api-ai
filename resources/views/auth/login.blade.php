@@ -41,7 +41,13 @@
                     </button>
                 </div>
 
-                <h1 class="mt-8 text-2xl sm:text-[1.7rem] font-extrabold tracking-tight text-[var(--text-primary)]">
+                <!-- Sign In / Create Account tabs -->
+                <div class="mt-7 grid grid-cols-2 rounded-xl bg-[var(--surface-sunken)] p-1 border border-[var(--border-subtle)]">
+                    <a href="{{ route('login') }}" class="rounded-lg bg-[var(--surface-base)] py-2 text-center text-[0.82rem] font-semibold text-[var(--text-primary)] shadow-sm">Sign In</a>
+                    <a href="{{ route('register') }}" class="rounded-lg py-2 text-center text-[0.82rem] font-semibold text-[var(--text-tertiary)] hover:text-[var(--text-primary)]">Create Account</a>
+                </div>
+
+                <h1 class="mt-6 text-2xl sm:text-[1.7rem] font-extrabold tracking-tight text-[var(--text-primary)]">
                     Sign in to the console
                 </h1>
                 <p class="mt-1.5 text-[0.88rem] text-[var(--text-tertiary)]">
@@ -49,16 +55,34 @@
                 </p>
 
                 @if (session('status'))
-                    <div class="mt-5 rounded-lg border border-primary-300 bg-primary-50 dark:bg-primary-950/60 dark:border-primary-700 px-3.5 py-2.5 text-[0.83rem] text-primary-800 dark:text-primary-200">
+                    <div class="mt-4 rounded-lg border border-primary-300 bg-primary-50 dark:bg-primary-950/60 dark:border-primary-700 px-3.5 py-2.5 text-[0.83rem] text-primary-800 dark:text-primary-200">
                         {{ session('status') }}
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('login.attempt') }}" class="mt-6 space-y-4">
+                <div id="firebaseError" class="hidden mt-4 rounded-lg border border-red-300 dark:border-red-800/60 bg-red-50 dark:bg-red-950/40 px-3.5 py-2.5 text-[0.82rem] text-red-700 dark:text-red-300" role="alert"></div>
+
+                <!-- Firebase Google Sign-In -->
+                <div class="mt-5">
+                    <button type="button"
+                            id="firebaseGoogleBtn"
+                            class="w-full flex items-center justify-center gap-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-base)] hover:bg-[var(--surface-sunken)] px-4 py-2.5 text-[0.86rem] font-semibold text-[var(--text-primary)] transition-colors">
+                        <x-icon name="google" class="size-4.5 shrink-0"/>
+                        <span>Continue with Google</span>
+                    </button>
+                </div>
+
+                <div class="my-5 flex items-center gap-3 text-[0.75rem] text-[var(--text-tertiary)]">
+                    <span class="h-px flex-1 bg-[var(--border-subtle)]"></span>
+                    <span>or continue with email</span>
+                    <span class="h-px flex-1 bg-[var(--border-subtle)]"></span>
+                </div>
+
+                <form method="POST" action="{{ route('login.attempt') }}" class="space-y-4">
                     @csrf
                     <div>
                         <label for="email" class="dc-label">Work email</label>
-                        <input id="email" name="email" type="email" value="{{ old('email', 'admin@marblesequence.com') }}" class="dc-input" autocomplete="email" required autofocus>
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="Enter your work email" class="dc-input" autocomplete="email" required autofocus>
                         @error('email')
                             <p class="mt-1 text-[0.78rem] text-red-600 dark:text-red-400">{{ $message }}</p>
                         @enderror
@@ -66,7 +90,7 @@
 
                     <div>
                         <label for="password" class="dc-label">Password</label>
-                        <input id="password" name="password" type="password" value="password" class="dc-input" autocomplete="current-password" required>
+                        <input id="password" name="password" type="password" placeholder="Enter your password" class="dc-input" autocomplete="current-password" required>
                         @error('password')
                             <p class="mt-1 text-[0.78rem] text-red-600 dark:text-red-400">{{ $message }}</p>
                         @enderror
@@ -86,10 +110,15 @@
                         Sign in to dashboard
                     </button>
                 </form>
+
+                <p class="mt-4 text-center text-[0.82rem] text-[var(--text-tertiary)]">
+                    New to MarbleSequence?
+                    <a href="{{ route('register') }}" class="font-semibold text-primary-600 dark:text-primary-400 hover:underline">Create an account</a>
+                </p>
             </div>
 
             <p class="mt-8 text-[0.76rem] text-[var(--text-tertiary)]">
-                Marble Sequence Technologies — San Francisco &amp; Kandy
+                Marble Sequence Technologies | San Francisco &amp; Kandy
             </p>
         </div>
 
@@ -129,5 +158,66 @@
             </div>
         </div>
     </div>
+
+    @php
+        $firebaseConfig = [
+            'apiKey' => config('services.firebase.api_key'),
+            'authDomain' => config('services.firebase.auth_domain'),
+            'projectId' => config('services.firebase.project_id'),
+            'storageBucket' => config('services.firebase.storage_bucket'),
+            'messagingSenderId' => config('services.firebase.messaging_sender_id'),
+            'appId' => config('services.firebase.app_id'),
+        ];
+    @endphp
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        const btn = document.getElementById('firebaseGoogleBtn');
+        const errBox = document.getElementById('firebaseError');
+
+        if (btn) {
+            const firebaseConfig = @json($firebaseConfig);
+
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+
+            btn.addEventListener('click', async () => {
+                if (errBox) errBox.classList.add('hidden');
+                btn.disabled = true;
+                try {
+                    const result = await signInWithPopup(auth, provider);
+                    const idToken = await result.user.getIdToken();
+                    const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+                    const res = await fetch(@json(route('auth.firebase')), {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrf,
+                        },
+                        body: JSON.stringify({ id_token: idToken }),
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.message || 'Unable to verify Google account.');
+                    }
+
+                    window.location.href = data.redirect || @json(route('dashboard.index'));
+                } catch (err) {
+                    if (errBox) {
+                        errBox.textContent = err?.message || 'Google sign-in was cancelled or could not be completed.';
+                        errBox.classList.remove('hidden');
+                    }
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        }
+    </script>
 </body>
 </html>

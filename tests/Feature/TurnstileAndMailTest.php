@@ -23,7 +23,7 @@ class TurnstileAndMailTest extends TestCase
 
     public function test_public_pitch_pages_contain_no_proposed_wording(): void
     {
-        foreach (['/', '/platform', '/nvidia-architecture', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms'] as $uri) {
+        foreach (['/', '/product', '/platform', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms'] as $uri) {
             $response = $this->get($uri);
             $response->assertStatus(200);
             $content = strtolower($response->getContent());
@@ -60,12 +60,6 @@ class TurnstileAndMailTest extends TestCase
             'cf-turnstile-response' => 'invalid-token',
         ])->assertSessionHasErrors('cf-turnstile-response');
 
-        // Newsletter invalid token
-        $this->postJson('/newsletter', [
-            'email' => 'jane@example.com',
-            'cf-turnstile-response' => 'invalid-token',
-        ])->assertStatus(422)->assertJsonValidationErrors('cf-turnstile-response');
-
         // Login invalid token
         $this->post('/login', [
             'email' => 'admin@marblesequence.com',
@@ -73,6 +67,11 @@ class TurnstileAndMailTest extends TestCase
             'cf-turnstile-response' => 'invalid-token',
         ])->assertSessionHasErrors('cf-turnstile-response');
         $this->assertGuest();
+
+        // Newsletter no longer requires Turnstile (per QA report)
+        $this->postJson('/newsletter', [
+            'email' => 'jane@example.com',
+        ])->assertStatus(201)->assertJson(['status' => 'subscribed']);
     }
 
     public function test_turnstile_passes_and_smtp_mailables_dispatch_on_valid_submissions(): void
@@ -102,7 +101,6 @@ class TurnstileAndMailTest extends TestCase
         // Newsletter form
         $this->postJson('/newsletter', [
             'email' => 'tariq@enterprise.io',
-            'cf-turnstile-response' => 'valid-token',
         ])->assertStatus(201)->assertJson(['status' => 'subscribed']);
 
         Mail::assertSent(NewsletterSubscribed::class);

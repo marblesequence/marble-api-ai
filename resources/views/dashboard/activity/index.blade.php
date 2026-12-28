@@ -39,7 +39,7 @@
                                     <p class="font-semibold text-[var(--text-primary)]">{{ $inq->name }}</p>
                                     <p class="text-[0.74rem] font-normal text-[var(--text-tertiary)]">{{ $inq->email }}</p>
                                 </th>
-                                <td>{{ $inq->company ?: '—' }}</td>
+                                <td>{{ $inq->company ?: '-' }}</td>
                                 <td><span class="dc-badge dc-badge-info">{{ ucfirst($inq->plan_interest ?: 'general') }}</span></td>
                                 <td>{{ $inq->office === 'sri_lanka' ? 'Kandy, SL' : 'San Francisco, USA' }}</td>
                                 <td class="max-w-sm text-[0.79rem] text-[var(--text-secondary)]">{{ $inq->message }}</td>

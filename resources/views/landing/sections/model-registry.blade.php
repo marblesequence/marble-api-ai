@@ -6,7 +6,7 @@
                     Model registry
                 </h2>
                 <p class="lead">
-                    Active model catalog tracked with semantic versions, bound API endpoints, engineering ownership, and NVIDIA serving runtimes.
+                    Active model catalog tracked with semantic versions, bound API endpoints, engineering ownership, and serving runtimes.
                 </p>
             </div>
 
