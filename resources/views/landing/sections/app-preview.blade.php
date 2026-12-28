@@ -2,10 +2,10 @@
     <div class="container-oz">
         <div class="section-head" data-reveal>
             <h2 id="preview-title" class="h-section text-text">
-                Application preview
+                Everything You Need to Manage AI Services
             </h2>
             <p class="lead">
-                Preview all six operational modules inside the authenticated MarbleSequence backend dashboard, connected to a relational SQL database with search, filtering, and RBAC enforcement.
+                Explore six useful tools designed to help you manage AI models, API connections, access details, settings, and usage activity. Keep important information organised and manage your services from one central dashboard.
             </p>
         </div>
 
@@ -38,8 +38,8 @@
                                 <img src="{{ asset('images/modules/model-registry.png') }}" alt="Model Registry" class="h-full w-full object-contain" loading="lazy">
                             </span>
                             <div>
-                                <h3 class="text-lg font-semibold text-text">Model Registry</h3>
-                                <p class="text-[0.86rem] text-muted">Track model versions, owners, descriptions, and lifecycle status.</p>
+                                <h3 class="text-lg font-semibold text-text">AI Model Management</h3>
+                                <p class="text-[0.86rem] text-muted">Keep your AI models organised with their versions, descriptions, assigned owners, and current status.</p>
                             </div>
                         </div>
                         <span class="badge font-mono">8 models (6 active)</span>
@@ -70,8 +70,8 @@
                                 <img src="{{ asset('images/modules/api-endpoint-management.png') }}" alt="API Endpoint Management" class="h-full w-full object-contain" loading="lazy">
                             </span>
                             <div>
-                                <h3 class="text-lg font-semibold text-text">API Endpoint Management</h3>
-                                <p class="text-[0.86rem] text-muted">Bind gateway URLs to registered models and track operational status.</p>
+                                <h3 class="text-lg font-semibold text-text">API Connection Management</h3>
+                                <p class="text-[0.86rem] text-muted">Organise your API connections, link them to the right AI models, and check their current availability.</p>
                             </div>
                         </div>
                         <span class="badge badge-ok font-mono">4 routes healthy</span>
@@ -105,8 +105,8 @@
                                 <img src="{{ asset('images/modules/api-key-management.png') }}" alt="API Key Management" class="h-full w-full object-contain" loading="lazy">
                             </span>
                             <div>
-                                <h3 class="text-lg font-semibold text-text">API Key Management</h3>
-                                <p class="text-[0.86rem] text-muted">Ownership records, usage descriptions, masked prefixes, and activation switches.</p>
+                                <h3 class="text-lg font-semibold text-text">API Access Management</h3>
+                                <p class="text-[0.86rem] text-muted">Keep API access details organised by recording assigned owners, usage information, and access status.</p>
                             </div>
                         </div>
                         <span class="badge font-mono">Masked storage</span>
@@ -157,8 +157,8 @@
                                 <img src="{{ asset('images/modules/inference-request-history.png') }}" alt="Inference Request History" class="h-full w-full object-contain" loading="lazy">
                             </span>
                             <div>
-                                <h3 class="text-lg font-semibold text-text">Inference Request History</h3>
-                                <p class="text-[0.86rem] text-muted">Chronological request ledger with IDs, associated models, timestamps, and HTTP statuses.</p>
+                                <h3 class="text-lg font-semibold text-text">Request History and Tracking</h3>
+                                <p class="text-[0.86rem] text-muted">Keep a record of API requests, including their associated models, dates, response status, and processing times.</p>
                             </div>
                         </div>
                         <span class="badge font-mono">1.4M logged requests</span>
@@ -211,7 +211,7 @@
                             </span>
                             <div>
                                 <h3 class="text-lg font-semibold text-text">Configuration Management</h3>
-                                <p class="mt-0.5 text-[0.86rem] text-muted">Validated model parameters and endpoint config snapshots with revision history.</p>
+                                <p class="mt-0.5 text-[0.86rem] text-muted">Keep your model and API settings organised, review details, and track changes consistently.</p>
                             </div>
                         </div>
                             <ul class="mt-5 grid gap-2.5 text-[0.86rem] text-muted">
@@ -241,8 +241,8 @@
                                 <img src="{{ asset('images/modules/usage-performance-dashboard.png') }}" alt="Usage and Performance Dashboard" class="h-full w-full object-contain" loading="lazy">
                             </span>
                             <div>
-                                <h3 class="text-lg font-semibold text-text">Usage &amp; Performance Dashboard</h3>
-                                <p class="text-[0.86rem] text-muted">Aggregated daily request volumes, endpoint shares, and latency summaries.</p>
+                                <h3 class="text-lg font-semibold text-text">Usage and Performance Tracking</h3>
+                                <p class="text-[0.86rem] text-muted">Monitor API requests, model activity, and service performance through one dashboard.</p>
                             </div>
                         </div>
                         <span class="badge font-mono">Last 14 days</span>

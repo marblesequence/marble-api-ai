@@ -8,10 +8,10 @@
         <div class="pointer-events-none absolute inset-0 grid-bg mask-fade-radial" aria-hidden="true"></div>
         <div class="container-oz relative">
             <h1 class="h-display max-w-4xl text-text">
-                Commercial plans and pricing
+                Plans That Grow With Your Needs
             </h1>
             <p class="lead max-w-2xl">
-                Start with a usage-based Developer workspace, scale with Model Endpoint Management, or tailor RBAC and retention for Enterprise organizations.
+                Choose a plan that suits your project or business. Whether you are starting with AI development or managing multiple AI services, MarbleSequence offers options for different requirements.
             </p>
         </div>
     </section>

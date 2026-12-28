@@ -20,8 +20,9 @@ class PublicCheckoutController extends Controller
 
     public function show(Request $request, string $plan): View
     {
+        $plan = $plan === 'endpoint' ? 'growth' : $plan;
         $catalog = $this->stripe->catalogPlans();
-        abort_unless(isset($catalog[$plan]) && $plan !== 'developer', 404);
+        abort_unless(isset($catalog[$plan]), 404);
 
         $interval = $request->query('interval') === 'annual' ? 'annual' : 'monthly';
         $planData = $catalog[$plan];
@@ -39,8 +40,9 @@ class PublicCheckoutController extends Controller
 
     public function process(Request $request, string $plan): RedirectResponse
     {
+        $plan = $plan === 'endpoint' ? 'growth' : $plan;
         $catalog = $this->stripe->catalogPlans();
-        abort_unless(isset($catalog[$plan]) && $plan !== 'developer', 404);
+        abort_unless(isset($catalog[$plan]), 404);
 
         $planData = $catalog[$plan];
         $hasLiveStripe = $this->stripe->hasRealSandboxKeys();
@@ -189,8 +191,9 @@ class PublicCheckoutController extends Controller
 
     public function success(Request $request, string $plan): RedirectResponse
     {
+        $plan = $plan === 'endpoint' ? 'growth' : $plan;
         $catalog = $this->stripe->catalogPlans();
-        abort_unless(isset($catalog[$plan]) && $plan !== 'developer', 404);
+        abort_unless(isset($catalog[$plan]), 404);
 
         $sessionId = (string) $request->query('session_id', '');
         $session = $sessionId !== '' ? $this->stripe->retrieveCheckoutSession($sessionId) : null;

@@ -4,11 +4,11 @@
     <div class="container-oz relative">
         <div class="mx-auto max-w-4xl text-center">
             <h1 id="hero-title" class="h-display text-text">
-                Manage AI models, API endpoints, and inference usage in one place.
+                One Place to Keep Everything Connected
             </h1>
 
             <p class="lead mx-auto max-w-2xl">
-                MarbleSequence unifies model registries, API endpoint configurations, credential ownership, request history, and usage analytics in one Laravel &amp; SQL platform built for modern AI teams.
+                MarbleSequence brings AI models, API connections, access details, and usage tracking together in one platform. Manage your AI resources, organise connected services, and monitor activity from one central place.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">

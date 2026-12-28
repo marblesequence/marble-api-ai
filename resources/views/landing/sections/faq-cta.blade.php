@@ -3,10 +3,10 @@
         <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
             <div data-reveal>
                 <h2 id="faq-title" class="h-section text-text">
-                    Frequently asked questions
+                    Everything You Need to Know
                 </h2>
                 <p class="lead">
-                    Technical details on MarbleSequence's Laravel &amp; SQL architecture, inference serving workflows, and enterprise onboarding.
+                    Find answers to common questions about MarbleSequence, its features, AI model connections, API management, and available plans.
                 </p>
                 <a href="{{ route('contact') }}" class="btn btn-secondary mt-7">
                     Ask our engineering team
@@ -38,10 +38,10 @@
             <div class="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
                 <div>
                     <h2 id="cta-title" class="h-section text-text">
-                        Ready to organize your model endpoints?
+                        Bring Your AI Services Together
                     </h2>
                     <p class="lead">
-                        Connect with Marble Sequence Technologies in San Francisco or Kandy to plan your deployment, evaluate the control-plane architecture, or schedule a walkthrough.
+                        Manage your AI models, API connections, and service activity from one central platform. Discover how MarbleSequence can help your team keep its AI services organised.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3">
                         <a href="{{ route('contact') }}" class="btn btn-primary btn-lg">

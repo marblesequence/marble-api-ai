@@ -3,10 +3,10 @@
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div class="section-head" data-reveal>
                 <h2 id="pricing-title" class="h-section text-text">
-                    Commercial plans
+                    Plans That Grow With Your Needs
                 </h2>
                 <p class="lead">
-                    API usage-based subscriptions, developer plans, model endpoint management plans, and enterprise inference governance agreements.
+                    Choose a plan that suits your project or business. Whether you are starting with AI development or managing multiple AI services, MarbleSequence offers options for different requirements.
                 </p>
             </div>
 
@@ -27,7 +27,7 @@
                         <p class="mt-2 text-[0.87rem] leading-relaxed text-muted">{{ $plan['subtitle'] }}</p>
 
                         <div class="mt-6 border-y border-line py-5">
-                            <p class="stat-num text-text"
+                            <p class="stat-num text-text {{ $plan['key'] === 'enterprise' ? '!text-3xl sm:!text-[2.1rem]' : '' }}"
                                data-price-monthly="{{ $plan['monthly_price'] }}"
                                data-price-annual="{{ $plan['annual_price'] }}">
                                 {{ $plan['monthly_price'] }}
@@ -50,10 +50,8 @@
                     </div>
 
                     <div class="mt-8 space-y-2.5">
-                        @if ($plan['key'] === 'developer')
-                            <a href="{{ route('register') }}"
-                               target="_blank"
-                               rel="noopener noreferrer"
+                        @if ($plan['key'] === 'enterprise')
+                            <a href="{{ route('contact', ['plan' => 'enterprise']) }}"
                                class="btn btn-secondary w-full">
                                 {{ $plan['cta'] }}
                                 <x-icon name="arrow-right" class="icon icon-shift"/>
@@ -67,11 +65,6 @@
                                 {{ $plan['cta'] }}
                                 <x-icon name="arrow-right" class="icon icon-shift"/>
                             </a>
-                            @if ($plan['key'] === 'enterprise')
-                                <a href="{{ route('contact', ['plan' => 'enterprise']) }}" class="block text-center text-[0.8rem] text-muted hover:text-text transition-colors">
-                                    Or contact enterprise sales
-                                </a>
-                            @endif
                         @endif
                     </div>
                 </article>

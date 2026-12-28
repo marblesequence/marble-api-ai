@@ -8,10 +8,10 @@
         <div class="pointer-events-none absolute inset-0 grid-bg mask-fade-radial" aria-hidden="true"></div>
         <div class="container-oz relative">
             <h1 class="h-display max-w-4xl text-text">
-                Developer integration workflows
+                A Simple Way to Manage Your AI Services
             </h1>
             <p class="lead max-w-2xl">
-                Register model entries, validate endpoint JSON configurations, assign API key owners, and query SQL usage summaries with predictable schemas.
+                Follow four simple steps to organise your AI models, connect API services, manage access, and review request activity. Keep your daily work organised with one central platform.
             </p>
         </div>
     </section>

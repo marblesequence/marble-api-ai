@@ -1,7 +1,7 @@
 @extends('layouts.landing')
 
-@section('title', 'MarbleSequence | AI Model API & Inference Gateway Control Plane')
-@section('description', 'Centralize AI model registries, API endpoints, API key ownership, inference request history, and usage analytics on Laravel and SQL.')
+@section('title', 'MarbleSequence Gateway | One Place to Keep Everything Connected')
+@section('description', 'MarbleSequence brings AI models, API connections, access details, and usage tracking together in one platform.')
 
 @section('content')
     @include('landing.sections.hero')
@@ -12,5 +12,6 @@
     @include('landing.sections.workflows')
     @include('landing.sections.governance')
     @include('landing.sections.pricing')
+    @include('landing.sections.testimonials')
     @include('landing.sections.faq-cta')
 @endsection

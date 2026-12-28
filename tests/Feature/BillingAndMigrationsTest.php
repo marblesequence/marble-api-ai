@@ -37,7 +37,7 @@ class BillingAndMigrationsTest extends TestCase
             'billing_interval' => 'annual',
         ]);
 
-        $invoice = BillingInvoice::where('plan_name', 'Enterprise Inference Management')->latest()->firstOrFail();
+        $invoice = BillingInvoice::where('plan_name', 'Enterprise Plan')->latest()->firstOrFail();
         $res->assertRedirect(route('dashboard.billing.sandbox', $invoice));
 
         // Decline card fails cleanly

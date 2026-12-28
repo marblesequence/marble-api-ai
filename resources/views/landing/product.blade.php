@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Product Overview | MarbleSequence AI Model API & Inference Gateway')
+@section('title', 'MarbleSequence Gateway | Product Overview')
 @section('description', 'Explore the complete MarbleSequence product: six control-plane modules, RBAC governance, and the five-layer NVIDIA accelerated inference serving architecture.')
 
 @section('content')
@@ -8,7 +8,7 @@
         <div class="pointer-events-none absolute inset-0 grid-bg mask-fade-radial" aria-hidden="true"></div>
         <div class="container-oz relative">
             <h1 class="h-display max-w-4xl text-text">
-                MarbleSequence Product
+                MarbleSequence Gateway
             </h1>
             <p class="lead max-w-2xl">
                 A unified AI Model API and Inference Gateway platform combining centralized model registries, API endpoint management, credential governance, request auditing, and analytics over a five-layer NVIDIA accelerated serving stack.

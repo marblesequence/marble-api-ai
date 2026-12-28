@@ -33,7 +33,10 @@ class BillingController extends Controller
 
         $plans = $this->stripe->catalogPlans();
         $isLiveSandbox = $this->stripe->hasRealSandboxKeys();
-        $selectedPlan = $request->query('plan', 'endpoint');
+        $selectedPlan = $request->query('plan', 'growth');
+        if ($selectedPlan === 'endpoint') {
+            $selectedPlan = 'growth';
+        }
 
         return view('dashboard.billing.index', compact(
             'activeSubscription',
@@ -50,12 +53,13 @@ class BillingController extends Controller
         abort_unless($user->isAdmin() || $user->canManageKeys(), 403, 'Viewers cannot modify billing plans.');
 
         $validated = $request->validate([
-            'plan_key' => ['required', Rule::in(['developer', 'endpoint', 'enterprise'])],
+            'plan_key' => ['required', Rule::in(['developer', 'growth', 'endpoint', 'enterprise'])],
             'billing_interval' => ['required', Rule::in(['monthly', 'annual'])],
         ]);
 
+        $planKey = $validated['plan_key'] === 'endpoint' ? 'growth' : $validated['plan_key'];
         $plans = $this->stripe->catalogPlans();
-        $plan = $plans[$validated['plan_key']];
+        $plan = $plans[$planKey];
         $interval = $validated['billing_interval'];
         $amountCents = $interval === 'annual' ? $plan['annual_cents'] : $plan['monthly_cents'];
 
@@ -270,7 +274,8 @@ class BillingController extends Controller
     {
         return match (true) {
             str_contains(strtolower($name), 'enterprise') => 'enterprise',
-            str_contains(strtolower($name), 'endpoint') => 'endpoint',
+            str_contains(strtolower($name), 'growth'),
+            str_contains(strtolower($name), 'endpoint') => 'growth',
             default => 'developer',
         };
     }

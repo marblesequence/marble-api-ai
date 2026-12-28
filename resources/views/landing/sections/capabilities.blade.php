@@ -3,10 +3,10 @@
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div class="section-head" data-reveal>
                 <h2 id="capabilities-title" class="h-section text-text">
-                    Core capabilities
+                    Everything You Need to Manage AI Models
                 </h2>
                 <p class="lead">
-                    Every core module resolves a real operational bottleneck faced by AI infrastructure and platform teams managing multiple models and credentials.
+                    MarbleSequence brings essential AI management tools together in one place. Manage your models, API connections, access details, settings, and service activity with greater clarity and control.
                 </p>
             </div>
             <a href="{{ route('platform') }}" class="btn btn-secondary self-start lg:self-end" data-reveal>

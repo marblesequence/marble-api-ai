@@ -2,10 +2,10 @@
     <div class="container-oz">
         <div class="section-head" data-reveal>
             <h2 id="governance-title" class="h-section text-text">
-                Governance and access control
+                Keep Your AI Services Organised and Secure
             </h2>
             <p class="lead">
-                Track endpoint availability targets alongside five core governance pillars and a four-role RBAC permission matrix designed for enterprise audits.
+                Manage access, review service activity, and keep important changes organised. MarbleSequence helps teams maintain clear records of their AI models, API connections, and platform usage.
             </p>
         </div>
 
@@ -14,10 +14,10 @@
             <div class="card card-pad flex flex-col justify-between" data-reveal>
                 <div>
                     <div class="flex items-center justify-between gap-3">
-                        <h3 class="text-lg font-semibold text-text">Gateway Service Visibility</h3>
+                        <h3 class="text-lg font-semibold text-text">Service Activity Overview</h3>
                         <span class="badge badge-ok font-mono text-[0.68rem]">90-day view</span>
                     </div>
-                    <p class="mt-1.5 text-[0.86rem] text-muted">90-day gateway availability and service telemetry across core API routes.</p>
+                    <p class="mt-1.5 text-[0.86rem] text-muted">Review service availability and monitor the activity of your connected API services over time.</p>
 
                     <ul class="mt-7 grid gap-6">
                         @foreach ([
@@ -63,8 +63,8 @@
             <!-- Right: 4-Role RBAC Matrix -->
             <div class="card overflow-hidden p-0 flex flex-col" data-reveal>
                 <div class="p-6 pb-4">
-                    <h3 class="text-lg font-semibold text-text">Role-Based Access Control (RBAC)</h3>
-                    <p class="mt-1.5 text-[0.86rem] text-muted">Four built-in roles separate platform administration, ML configuration, developer key usage, and read-only auditing.</p>
+                    <h3 class="text-lg font-semibold text-text">Access Management</h3>
+                    <p class="mt-1.5 text-[0.86rem] text-muted">Give team members access based on their responsibilities. Manage platform settings, AI models, API connections, and reports through four different access roles.</p>
                 </div>
                 <div class="overflow-x-auto border-t border-line flex-1">
                     <table class="data-table w-full min-w-[34rem]">

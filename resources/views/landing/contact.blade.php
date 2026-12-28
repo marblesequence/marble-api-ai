@@ -61,9 +61,9 @@
                         <div>
                             <label for="plan_interest" class="label">Plan interest</label>
                             <select id="plan_interest" name="plan_interest" class="select">
-                                <option value="developer" @selected(old('plan_interest', $selectedPlan) === 'developer')>Developer (Starter)</option>
-                                <option value="endpoint" @selected(old('plan_interest', $selectedPlan) === 'endpoint')>Model Endpoint Management</option>
-                                <option value="enterprise" @selected(old('plan_interest', $selectedPlan) === 'enterprise')>Enterprise Inference Management</option>
+                                <option value="developer" @selected(old('plan_interest', $selectedPlan) === 'developer')>Developer Plan ($99/mo)</option>
+                                <option value="growth" @selected(in_array(old('plan_interest', $selectedPlan), ['growth', 'endpoint'], true))>Growth Plan ($199/mo)</option>
+                                <option value="enterprise" @selected(old('plan_interest', $selectedPlan) === 'enterprise')>Enterprise Plan (Custom Pricing)</option>
                             </select>
                             @error('plan_interest')<p class="mt-1.5 text-[0.8rem] text-err">{{ $message }}</p>@enderror
                         </div>

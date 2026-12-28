@@ -636,10 +636,10 @@ const initChatbot = () => {
     const replyFor = (query) => {
         const q = query.toLowerCase();
         if (q.includes('product') || q.includes('nvidia') || q.includes('module') || q.includes('overview')) {
-            return 'MarbleSequence includes 6 core modules: Model Registry, API Endpoint Management, API Key Management, Inference Request History, Configuration Management, and Analytics. Explore the full architecture on <a href="/product" class="underline text-accent-ink">Product</a>.';
+            return 'MarbleSequence Gateway includes 6 core tools: AI Model Management, API Connection Management, API Access Management, Request History and Tracking, Configuration Management, and Usage and Performance Tracking. Explore more on <a href="/product" class="underline text-accent-ink">Product</a>.';
         }
         if (q.includes('price') || q.includes('pricing') || q.includes('plan') || q.includes('stripe') || q.includes('cost')) {
-            return 'We offer 3 plans: Developer ($0), Model Endpoint Management ($149/mo or $119/mo annual), and Enterprise ($499/mo or $399/mo annual). Checkout with Stripe Sandbox on <a href="/pricing" class="underline text-accent-ink">Pricing</a>.';
+            return 'We offer 3 plans: Developer Plan ($99/mo), Growth Plan ($199/mo), and Enterprise Plan (Custom Pricing). Checkout with Stripe Sandbox on <a href="/pricing" class="underline text-accent-ink">Pricing</a>.';
         }
         if (q.includes('office') || q.includes('address') || q.includes('phone') || q.includes('kandy') || q.includes('san francisco')) {
             return 'USA HQ: 101 California Street, San Francisco, CA 94111 (+1 415 104 0247).<br>Sri Lanka: No. 42, Peradeniya Road, Kandy 20000 (+94 81 083 0247). See <a href="/company#offices" class="underline text-accent-ink">Global Offices</a>.';

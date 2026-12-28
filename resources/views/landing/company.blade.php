@@ -8,11 +8,28 @@
         <div class="pointer-events-none absolute inset-0 grid-bg mask-fade-radial" aria-hidden="true"></div>
         <div class="container-oz relative">
             <h1 class="h-display max-w-4xl text-text">
-                About {{ $brand['company'] }}
+                About Us
             </h1>
             <p class="lead max-w-2xl">
-                Founded on {{ $brand['founded_date'] }} by {{ $brand['founder'] }}, {{ $brand['company'] }} builds centralized model API governance and inference visibility tools for engineering teams worldwide.
+                Marble Sequence Technologies is a SaaS company established on February 19, 2024. We focus on AI infrastructure and API management, helping businesses manage AI models, API connections, access details, and service activity through MarbleSequence Gateway.
             </p>
+        </div>
+    </section>
+
+    <section class="section pb-0">
+        <div class="container-oz grid gap-6 md:grid-cols-2">
+            <div class="card card-pad" data-reveal>
+                <p class="mono-label text-accent-ink">Our Vision</p>
+                <p class="mt-3 text-xl font-medium leading-snug text-text">
+                    To create a future where businesses can manage and connect their AI services with ease.
+                </p>
+            </div>
+            <div class="card card-pad" data-reveal>
+                <p class="mono-label text-accent-ink">Our Mission</p>
+                <p class="mt-3 text-xl font-medium leading-snug text-text">
+                    To provide simple and organised tools that help teams manage AI models, API connections, and service activity in one place.
+                </p>
+            </div>
         </div>
     </section>
 
@@ -23,7 +40,7 @@
                 <h2 class="mt-3 text-3xl font-semibold tracking-tight text-text">{{ $brand['founder'] }}</h2>
                 <p class="mt-1 text-[0.95rem] text-muted">Founder, {{ $brand['company'] }}</p>
                 <p class="mt-5 text-[0.95rem] leading-relaxed text-muted">
-                    MarbleSequence was established to solve the operational fragmentation faced by AI development companies, SaaS providers, and ML engineering teams managing multiple model versions, API endpoints, and credential lifecycles across separate tools.
+                    Kavin Rajendran founded Marble Sequence Technologies on February 19, 2024, to simplify AI model management, API connections, and service access for engineering teams. His vision is to bring essential AI management tools together in one organised platform.
                 </p>
                 <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6">
                     <div>

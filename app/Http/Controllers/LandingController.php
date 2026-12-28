@@ -30,6 +30,7 @@ class LandingController extends Controller
             'rbacRoles' => config('marblesequence.rbac_roles'),
             'governancePillars' => config('marblesequence.governance_pillars'),
             'plans' => config('marblesequence.plans'),
+            'testimonials' => config('marblesequence.testimonials'),
             'faqs' => config('marblesequence.faqs'),
         ]);
     }
@@ -72,6 +73,7 @@ class LandingController extends Controller
         return view('landing.pricing', [
             'brand' => config('marblesequence.brand'),
             'plans' => config('marblesequence.plans'),
+            'testimonials' => config('marblesequence.testimonials'),
             'faqs' => config('marblesequence.faqs'),
             'rbacRoles' => config('marblesequence.rbac_roles'),
         ]);
@@ -95,7 +97,7 @@ class LandingController extends Controller
             'offices' => config('marblesequence.offices'),
             'socials' => config('marblesequence.socials'),
             'plans' => config('marblesequence.plans'),
-            'selectedPlan' => $request->query('plan', 'endpoint'),
+            'selectedPlan' => $request->query('plan', 'growth'),
             'selectedOffice' => $request->query('office', 'usa'),
         ]);
     }
@@ -107,7 +109,7 @@ class LandingController extends Controller
             'email' => ['required', 'email', 'max:160'],
             'company' => ['nullable', 'string', 'max:140'],
             'role' => ['nullable', 'string', 'max:100'],
-            'plan_interest' => ['nullable', 'string', 'in:developer,endpoint,enterprise'],
+            'plan_interest' => ['nullable', 'string', 'in:developer,growth,endpoint,enterprise'],
             'office' => ['required', 'string', 'in:usa,sri_lanka'],
             'message' => ['required', 'string', 'min:10', 'max:2000'],
         ];

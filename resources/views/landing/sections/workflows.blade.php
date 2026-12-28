@@ -3,10 +3,10 @@
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div class="section-head" data-reveal>
                 <h2 id="workflows-title" class="h-section text-text">
-                    Developer integration workflows
+                    A Simple Way to Manage Your AI Services
                 </h2>
                 <p class="lead">
-                    Four clean operational steps standardize how engineering teams register models, bind endpoints, manage API key records, and analyze inference histories.
+                    Follow four simple steps to organise your AI models, connect API services, manage access, and review request activity. Keep your daily work organised with one central platform.
                 </p>
             </div>
             <a href="{{ route('workflows') }}" class="btn btn-secondary self-start lg:self-end" data-reveal>

@@ -349,11 +349,11 @@ class MarbleSequenceSeeder extends Seeder
 
         // Seed active Stripe Sandbox subscription & 3 paid invoices for admin
         $subscription = Subscription::updateOrCreate(
-            ['user_id' => $admin->id, 'plan_key' => 'endpoint'],
+            ['user_id' => $admin->id, 'plan_key' => 'growth'],
             [
-                'plan_name' => 'Model Endpoint Management',
+                'plan_name' => 'Growth Plan',
                 'billing_interval' => 'monthly',
-                'amount_cents' => 14900,
+                'amount_cents' => 19900,
                 'currency' => 'usd',
                 'status' => 'active',
                 'stripe_customer_id' => 'cus_test_ms_admin',
@@ -375,9 +375,9 @@ class MarbleSequenceSeeder extends Seeder
                     'user_id' => $admin->id,
                     'subscription_id' => $subscription->id,
                     'stripe_payment_intent_id' => 'pi_test_'.strtolower(str_replace('-', '', $invNumber)),
-                    'plan_name' => 'Model Endpoint Management',
+                    'plan_name' => 'Growth Plan',
                     'billing_interval' => 'monthly',
-                    'amount_cents' => 14900,
+                    'amount_cents' => 19900,
                     'currency' => 'usd',
                     'status' => 'paid',
                     'payment_method_brand' => 'Visa',

@@ -43,6 +43,7 @@ class LandingWebsiteTest extends TestCase
         // Product page hosts the NVIDIA stack
         $product = $this->get('/product');
         $product->assertStatus(200)
+            ->assertSee('MarbleSequence Gateway')
             ->assertSee('NVIDIA Dynamo')
             ->assertSee('NVIDIA NIM')
             ->assertSee('NVIDIA Triton')
@@ -68,7 +69,32 @@ class LandingWebsiteTest extends TestCase
     {
         $home = $this->get('/');
         $home->assertStatus(200)
-            ->assertSee('MarbleSequence')
+            ->assertSee('One Place to Keep Everything Connected')
+            ->assertSee('Everything You Need to Manage AI Services')
+            ->assertSee('Everything You Need to Manage AI Models')
+            ->assertSee('AI Model Management')
+            ->assertSee('API Connection Management')
+            ->assertSee('API Access Management')
+            ->assertSee('Request History and Tracking')
+            ->assertSee('Usage and Performance Tracking')
+            ->assertSee('A Simple Way to Manage Your AI Services')
+            ->assertSee('Keep Your AI Services Organised and Secure')
+            ->assertSee('Plans That Grow With Your Needs')
+            ->assertSee('Developer Plan')
+            ->assertSee('$99')
+            ->assertSee('Growth Plan')
+            ->assertSee('$199')
+            ->assertSee('Enterprise Plan')
+            ->assertSee('Custom Pricing')
+            ->assertSee('Experiences from Our Users')
+            ->assertSee('Daniel Carter')
+            ->assertSee('Sarah Mitchell')
+            ->assertSee('Michael Anderson')
+            ->assertSee('Emily Wilson')
+            ->assertSee('James Bennett')
+            ->assertSee('Everything You Need to Know')
+            ->assertSee('Bring Your AI Services Together')
+            ->assertDontSee('How does the accelerated serving architecture connect with MarbleSequence?')
             ->assertSee('Marble Sequence Technologies Inc.')
             ->assertSee('Marble Sequence Technologies (Pvt) Ltd')
             ->assertSee('101 California Street')
@@ -89,10 +115,19 @@ class LandingWebsiteTest extends TestCase
             ->assertSee('Cookie Notice')
             ->assertSee('Ask Assistant');
 
+        // About Us page displays Vision, Mission, and updated founder bio
+        $this->get('/company')
+            ->assertStatus(200)
+            ->assertSee('About Us')
+            ->assertSee('Our Vision')
+            ->assertSee('Our Mission')
+            ->assertSee('MarbleSequence Gateway');
+
         // Navbar Product button opens in same tab and no Console link in header
         $html = $home->getContent();
         $this->assertStringNotContainsString('>Sign in<', $html);
-        $this->assertMatchesRegularExpression('/href="[^"]*\/register"[^>]*target="_blank"/', $html);
+        $this->assertStringContainsString('/pricing/checkout/developer', $html);
+        $this->assertStringContainsString('/pricing/checkout/growth', $html);
 
         // Sitemap XML
         $sitemap = $this->get('/sitemap.xml');
@@ -176,13 +211,13 @@ class LandingWebsiteTest extends TestCase
     {
         Config::set('services.stripe.secret', 'sk_test_replace_with_your_stripe_sandbox_secret');
 
-        $this->get('/pricing/checkout/endpoint?interval=annual')
+        $this->get('/pricing/checkout/growth?interval=annual')
             ->assertStatus(200)
-            ->assertSee('Model Endpoint Management')
-            ->assertSee('$1,428.00');
+            ->assertSee('Growth Plan')
+            ->assertSee('$1,908.00');
 
         // Decline card
-        $this->post('/pricing/checkout/endpoint', [
+        $this->post('/pricing/checkout/growth', [
             'billing_interval' => 'monthly',
             'customer_name' => 'Nadia Perera',
             'customer_email' => 'nadia@example.com',
@@ -192,19 +227,19 @@ class LandingWebsiteTest extends TestCase
         ])->assertSessionHasErrors('card_number');
 
         // Approve card
-        $this->post('/pricing/checkout/endpoint', [
+        $this->post('/pricing/checkout/growth', [
             'billing_interval' => 'monthly',
             'customer_name' => 'Nadia Perera',
             'customer_email' => 'nadia@example.com',
             'card_number' => '4242 4242 4242 4242',
             'card_expiry' => '12/29',
             'card_cvc' => '424',
-        ])->assertRedirect(route('pricing.checkout', ['plan' => 'endpoint', 'interval' => 'monthly']))
+        ])->assertRedirect(route('pricing.checkout', ['plan' => 'growth', 'interval' => 'monthly']))
             ->assertSessionHas('checkout_receipt');
 
         $this->assertDatabaseHas('contact_inquiries', [
             'email' => 'nadia@example.com',
-            'plan_interest' => 'endpoint',
+            'plan_interest' => 'growth',
         ]);
     }
 }
