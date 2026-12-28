@@ -144,7 +144,7 @@
                     </li>
                     <li class="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
                         <x-icon name="check" class="mt-0.5 size-4 text-primary-300 shrink-0"/>
-                        <span>Upgrade anytime to Model Endpoint Management or Enterprise via Stripe Sandbox.</span>
+                        <span>Upgrade anytime to Growth Plan or Enterprise Plan via Stripe.</span>
                     </li>
                 </ul>
             </div>

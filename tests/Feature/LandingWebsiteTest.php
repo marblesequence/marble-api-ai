@@ -211,9 +211,19 @@ class LandingWebsiteTest extends TestCase
     {
         Config::set('services.stripe.secret', 'sk_test_replace_with_your_stripe_sandbox_secret');
 
+        $this->get('/pricing')
+            ->assertStatus(200)
+            ->assertDontSee('Sandbox')
+            ->assertDontSee('4242 4242 4242 4242');
+
         $this->get('/pricing/checkout/growth?interval=annual')
             ->assertStatus(200)
             ->assertSee('Growth Plan')
+            ->assertSee('Secured by Stripe')
+            ->assertDontSee('Sandbox')
+            ->assertDontSee('Test Mode')
+            ->assertDontSee('4242 4242 4242 4242')
+            ->assertDontSee('4000 0000 0000 0002')
             ->assertSee('$1,908.00');
 
         // Decline card

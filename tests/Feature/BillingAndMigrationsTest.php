@@ -28,10 +28,12 @@ class BillingAndMigrationsTest extends TestCase
 
         $this->actingAs($admin)->get('/dashboard/billing')
             ->assertStatus(200)
-            ->assertSee('Stripe Interactive Sandbox Mode')
+            ->assertSee('Stripe Billing Active')
+            ->assertDontSee('Sandbox')
+            ->assertDontSee('4242 4242 4242 4242')
             ->assertSee('INV-MS-2026-0001');
 
-        // Start checkout -> redirects to local sandbox screen
+        // Start checkout -> redirects to checkout screen without sandbox/dummy card details
         $res = $this->actingAs($admin)->post('/dashboard/billing/checkout', [
             'plan_key' => 'enterprise',
             'billing_interval' => 'annual',
@@ -39,6 +41,14 @@ class BillingAndMigrationsTest extends TestCase
 
         $invoice = BillingInvoice::where('plan_name', 'Enterprise Plan')->latest()->firstOrFail();
         $res->assertRedirect(route('dashboard.billing.sandbox', $invoice));
+
+        $this->actingAs($admin)->get(route('dashboard.billing.sandbox', $invoice))
+            ->assertStatus(200)
+            ->assertSee('Secured by Stripe')
+            ->assertDontSee('Test Mode')
+            ->assertDontSee('4242 4242 4242 4242')
+            ->assertDontSee('4000 0000 0000 0002')
+            ->assertDontSee('Sandbox');
 
         // Decline card fails cleanly
         $this->actingAs($admin)->post(route('dashboard.billing.sandbox.complete', $invoice), [

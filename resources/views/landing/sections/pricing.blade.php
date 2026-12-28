@@ -72,7 +72,7 @@
         </div>
 
         <p class="mt-6 text-center text-[0.8rem] text-faint">
-            Secure subscription billing powered by Stripe Sandbox. Use test card <span class="font-mono text-muted">4242 4242 4242 4242</span> during sandbox evaluation.
+            Secure subscription billing powered by Stripe. Encrypted payment processing with instant plan activation.
         </p>
     </div>
 </section>

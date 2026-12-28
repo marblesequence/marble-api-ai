@@ -42,7 +42,7 @@
                         <h2 class="text-lg font-semibold text-text">4. Third-Party Service Processors</h2>
                         <ul class="mt-2 list-disc ps-5 space-y-1.5">
                             <li><strong class="text-text">Formspree:</strong> Dual-delivers contact inquiries and newsletter opt-ins to our engineering inbox alongside our SQL database.</li>
-                            <li><strong class="text-text">Stripe:</strong> Processes subscription checkouts, test-mode evaluations, and invoice records. Card numbers are never stored on our application servers.</li>
+                            <li><strong class="text-text">Stripe:</strong> Processes subscription checkouts and invoice records. Card numbers are never stored on our application servers.</li>
                             <li><strong class="text-text">Google Firebase Authentication:</strong> Provides optional Google Sign-In identity verification for dashboard access.</li>
                             <li><strong class="text-text">Cloudflare Turnstile:</strong> Protects contact and authentication forms against automated spam and bot traffic.</li>
                         </ul>
@@ -88,7 +88,7 @@
                     <div>
                         <h2 class="text-lg font-semibold text-text">3. Subscriptions &amp; Stripe Billing</h2>
                         <p class="mt-2">
-                            Paid subscription plans (Model Endpoint Management and Enterprise Inference Management) are billed monthly or annually in USD via Stripe. Sandbox mode checkouts do not incur real charges. Administrators may cancel active subscriptions inside the Billing module, and plan changes take effect at the start of the billing period unless stated otherwise.
+                            Paid subscription plans (Developer Plan, Growth Plan, and Enterprise Plan) are billed monthly or annually in USD via Stripe. Administrators may cancel active subscriptions inside the Billing module, and plan changes take effect at the start of the billing period unless stated otherwise.
                         </p>
                     </div>
                     <div>

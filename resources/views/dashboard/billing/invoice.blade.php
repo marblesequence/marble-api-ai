@@ -59,7 +59,7 @@
                 @if ($invoice->payment_method_last4)
                     Paid with {{ $invoice->payment_method_brand ?? 'Card' }} ending {{ $invoice->payment_method_last4 }}
                 @else
-                    Stripe Sandbox Invoice
+                    Stripe Billing Invoice
                 @endif
             </span>
             <span class="text-xl font-extrabold text-[var(--text-primary)] tabular-nums">{{ $invoice->formattedAmount() }} {{ strtoupper($invoice->currency) }}</span>

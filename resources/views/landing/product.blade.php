@@ -187,7 +187,7 @@
                 <div>
                     <h2 class="text-2xl font-semibold text-text">Ready to deploy MarbleSequence?</h2>
                     <p class="mt-2 text-[0.92rem] leading-relaxed text-muted">
-                        Open the management console in a separate tab, explore Stripe sandbox pricing plans, or schedule an onboarding call with our San Francisco or Kandy engineering teams.
+                        Open the management console in a separate tab, explore Stripe pricing plans, or schedule an onboarding call with our San Francisco or Kandy engineering teams.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-3 lg:justify-end">

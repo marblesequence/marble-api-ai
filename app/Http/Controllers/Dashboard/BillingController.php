@@ -149,7 +149,7 @@ class BillingController extends Controller
         if ($digits === '4000000000000002') {
             $invoice->update(['status' => 'failed']);
 
-            return back()->withErrors(['card_number' => 'Your test card was declined (Stripe sandbox decline simulation).']);
+            return back()->withErrors(['card_number' => 'Your card was declined. Please check your card details or try another payment method.']);
         }
 
         $planKey = $this->resolvePlanKeyFromName($invoice->plan_name);
@@ -184,10 +184,10 @@ class BillingController extends Controller
             'paid_at' => now(),
         ]);
 
-        ActivityLogger::record('paid', 'billing', $invoice->invoice_number, 'Completed Stripe Sandbox checkout for '.$invoice->plan_name.' ('.$invoice->formattedAmount().').');
+        ActivityLogger::record('paid', 'billing', $invoice->invoice_number, 'Completed Stripe checkout for '.$invoice->plan_name.' ('.$invoice->formattedAmount().').');
 
         return redirect()->route('dashboard.billing.index')
-            ->with('status', 'Payment succeeded via Stripe Sandbox! Subscription to '.$invoice->plan_name.' is now active.');
+            ->with('status', 'Payment succeeded via Stripe! Subscription to '.$invoice->plan_name.' is now active.');
     }
 
     public function success(Request $request): RedirectResponse
@@ -231,10 +231,10 @@ class BillingController extends Controller
                 'paid_at' => now(),
             ]);
 
-            ActivityLogger::record('paid', 'billing', $invoice->invoice_number, 'Stripe Sandbox checkout confirmed for '.$invoice->plan_name.'.');
+            ActivityLogger::record('paid', 'billing', $invoice->invoice_number, 'Stripe checkout confirmed for '.$invoice->plan_name.'.');
         }
 
-        return redirect()->route('dashboard.billing.index')->with('status', 'Stripe Sandbox checkout completed successfully.');
+        return redirect()->route('dashboard.billing.index')->with('status', 'Stripe checkout completed successfully.');
     }
 
     public function cancel(): RedirectResponse

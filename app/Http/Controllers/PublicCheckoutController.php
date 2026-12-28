@@ -111,7 +111,7 @@ class PublicCheckoutController extends Controller
         $digits = preg_replace('/\D+/', '', $validated['card_number']) ?? '';
         if ($digits === '4000000000000002') {
             return back()->withInput()->withErrors([
-                'card_number' => 'Your test card was declined (Stripe sandbox decline simulation).',
+                'card_number' => 'Your card was declined. Please check your card details or try another payment method.',
             ]);
         }
 
@@ -165,7 +165,7 @@ class PublicCheckoutController extends Controller
             'plan_interest' => $planData['key'],
             'office' => 'usa',
             'message' => sprintf(
-                'Stripe Sandbox checkout completed: %s (%s) %s. Invoice %s, %s ending %s.',
+                'Stripe checkout completed: %s (%s) %s. Invoice %s, %s ending %s.',
                 $planData['name'],
                 $interval,
                 '$'.number_format($amountCents / 100, 2),
@@ -210,7 +210,7 @@ class PublicCheckoutController extends Controller
                 'customer_name' => (string) ($session['customer_details']['name'] ?? 'Subscriber'),
                 'customer_email' => (string) ($session['customer_email'] ?? ''),
                 'card_brand' => 'Stripe',
-                'card_last4' => 'TEST',
+                'card_last4' => '••••',
             ]);
     }
 }

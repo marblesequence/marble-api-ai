@@ -6,10 +6,10 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
             <h1 class="text-xl font-extrabold tracking-tight text-[var(--text-primary)]">Billing &amp; Subscriptions</h1>
-            <p class="text-[0.84rem] text-[var(--text-tertiary)]">Manage your MarbleSequence workspace plan, Stripe Sandbox checkout, and invoice history.</p>
+            <p class="text-[0.84rem] text-[var(--text-tertiary)]">Manage your MarbleSequence workspace plan, Stripe billing, and invoice history.</p>
         </div>
-        <span class="dc-badge {{ $isLiveSandbox ? 'dc-badge-success' : 'dc-badge-warning' }}">
-            {{ $isLiveSandbox ? 'Connected to Stripe Test API' : 'Stripe Interactive Sandbox Mode' }}
+        <span class="dc-badge dc-badge-success">
+            Stripe Billing Active
         </span>
     </div>
 
@@ -28,7 +28,7 @@
                     </p>
                 @else
                     <h2 class="mt-1 text-2xl font-extrabold text-white">No active paid plan</h2>
-                    <p class="mt-1 text-[0.86rem] text-white/75">Select a plan below to activate via Stripe Sandbox checkout.</p>
+                    <p class="mt-1 text-[0.86rem] text-white/75">Select a plan below to activate via Stripe checkout.</p>
                 @endif
             </div>
 
@@ -42,13 +42,6 @@
             @endif
         </div>
     </section>
-
-    @if (! $isLiveSandbox)
-        <div class="surface-card p-4 border-amber-300/70 dark:border-amber-700/60 bg-amber-50/70 dark:bg-amber-950/25 text-[0.83rem] text-[var(--text-secondary)]">
-            <strong class="text-[var(--text-primary)]">Stripe Sandbox Ready:</strong>
-            Currently running with the built-in interactive Stripe test-card checkout (`4242 4242 4242 4242`). Paste your <code class="font-mono text-[0.78rem]">STRIPE_KEY</code> and <code class="font-mono text-[0.78rem]">STRIPE_SECRET</code> (`sk_test_...`) in <code class="font-mono text-[0.78rem]">.env</code> to redirect directly to Stripe's hosted Checkout page.
-        </div>
-    @endif
 
     <!-- Plan Selection Cards -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -104,7 +97,7 @@
                             @if ($plan['monthly_cents'] === 0)
                                 Switch to Developer
                             @else
-                                Checkout with Stripe Sandbox
+                                Subscribe with Stripe
                             @endif
                         </button>
                     </form>
