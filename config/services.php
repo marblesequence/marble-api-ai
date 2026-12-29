@@ -67,4 +67,9 @@ return [
         'app_id' => env('FIREBASE_APP_ID', '1:1096566427886:web:36c921fcddc3d347ada3ff'),
     ],
 
+    'chatwoot' => [
+        'base_url' => env('CHATWOOT_BASE_URL', 'https://app.chatwoot.com'),
+        'website_token' => env('CHATWOOT_WEBSITE_TOKEN', 'UAsnX42QrCtsuoSJLgFzE4mM'),
+    ],
+
 ];

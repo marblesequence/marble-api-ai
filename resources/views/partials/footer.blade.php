@@ -48,7 +48,7 @@
                 <div>
                     <h2 class="mono-label">Explore</h2>
                     <ul class="mt-4 grid gap-2.5">
-                        <li><a class="footer-link" href="{{ route('product') }}">Product</a></li>
+                        <li><a class="footer-link" href="{{ route('product') }}">MarbleSequence Gateway</a></li>
                         <li><a class="footer-link" href="{{ route('workflows') }}">Developer Workflows</a></li>
                         <li><a class="footer-link" href="{{ route('home') }}#governance">RBAC Governance</a></li>
                         <li><a class="footer-link" href="{{ route('pricing') }}">Commercial Plans</a></li>
@@ -97,7 +97,6 @@
             <div class="flex flex-wrap items-center gap-5">
                 <a class="footer-link text-[0.83rem]" href="{{ route('privacy') }}">Privacy</a>
                 <a class="footer-link text-[0.83rem]" href="{{ route('terms') }}">Terms</a>
-                <a class="footer-link text-[0.83rem]" href="{{ route('sitemap') }}">Sitemap</a>
             </div>
         </div>
     </div>

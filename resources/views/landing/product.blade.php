@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'MarbleSequence Gateway | Product Overview')
+@section('title', 'MarbleSequence Gateway | AI Model API & Inference Gateway')
 @section('description', 'Explore the complete MarbleSequence product: six control-plane modules, RBAC governance, and the five-layer NVIDIA accelerated inference serving architecture.')
 
 @section('content')

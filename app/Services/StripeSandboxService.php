@@ -75,10 +75,10 @@ class StripeSandboxService
     }
 
     public function createCheckoutSession(
-        User $user,
+        ?User $user,
         array $plan,
         string $interval,
-        BillingInvoice $invoice,
+        ?BillingInvoice $invoice,
         string $successUrl,
         string $cancelUrl
     ): array {
@@ -86,27 +86,32 @@ class StripeSandboxService
         $stripeInterval = $interval === 'annual' ? 'year' : 'month';
         $currency = strtolower((string) config('services.stripe.currency', 'usd'));
 
+        $payload = [
+            'mode' => 'subscription',
+            'success_url' => $successUrl.'?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => $cancelUrl,
+            'line_items[0][price_data][currency]' => $currency,
+            'line_items[0][price_data][unit_amount]' => $amountCents,
+            'line_items[0][price_data][recurring][interval]' => $stripeInterval,
+            'line_items[0][price_data][product_data][name]' => 'MarbleSequence Gateway - '.$plan['name'],
+            'line_items[0][quantity]' => 1,
+            'metadata[invoice_id]' => (string) ($invoice?->id ?? 0),
+            'metadata[user_id]' => (string) ($user?->id ?? 0),
+            'metadata[plan_key]' => $plan['key'],
+            'metadata[interval]' => $interval,
+        ];
+
+        if ($user && ! empty($user->email)) {
+            $payload['customer_email'] = $user->email;
+        }
+
         $response = Http::withToken((string) config('services.stripe.secret'))
             ->asForm()
             ->timeout(12)
-            ->post('https://api.stripe.com/v1/checkout/sessions', [
-                'mode' => 'subscription',
-                'customer_email' => $user->email,
-                'success_url' => $successUrl.'?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => $cancelUrl,
-                'line_items[0][price_data][currency]' => $currency,
-                'line_items[0][price_data][unit_amount]' => $amountCents,
-                'line_items[0][price_data][recurring][interval]' => $stripeInterval,
-                'line_items[0][price_data][product_data][name]' => 'MarbleSequence - '.$plan['name'],
-                'line_items[0][quantity]' => 1,
-                'metadata[invoice_id]' => (string) $invoice->id,
-                'metadata[user_id]' => (string) $user->id,
-                'metadata[plan_key]' => $plan['key'],
-                'metadata[interval]' => $interval,
-            ]);
+            ->post('https://api.stripe.com/v1/checkout/sessions', $payload);
 
         if (! $response->successful()) {
-            throw new \RuntimeException('Stripe Sandbox API error: '.$response->body());
+            throw new \RuntimeException('Stripe API error: '.$response->body());
         }
 
         return [

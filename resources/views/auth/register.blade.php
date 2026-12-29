@@ -71,7 +71,7 @@
                     <span class="h-px flex-1 bg-[var(--border-subtle)]"></span>
                 </div>
 
-                <form method="POST" action="{{ route('register.store') }}" class="space-y-3.5">
+                <form id="registerForm" method="POST" action="{{ route('register.store') }}" class="space-y-3.5" novalidate>
                     @csrf
                     <div>
                         <label for="name" class="dc-label">Full name</label>
@@ -94,13 +94,42 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="password" class="dc-label">Password</label>
-                            <input id="password" name="password" type="password" placeholder="Min 8 characters" class="dc-input" autocomplete="new-password" required>
+                            <div class="relative">
+                                <input id="password" name="password" type="password" placeholder="Min 8 characters" class="dc-input !pe-14" autocomplete="new-password" required>
+                                <button type="button" data-toggle-pw="password" class="absolute end-2.5 top-1/2 -translate-y-1/2 text-[0.72rem] font-semibold text-[var(--text-tertiary)] hover:text-[var(--text-primary)]">Show</button>
+                            </div>
                             @error('password')<p class="mt-1 text-[0.78rem] text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label for="password_confirmation" class="dc-label">Confirm password</label>
-                            <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Repeat password" class="dc-input" autocomplete="new-password" required>
+                            <div class="relative">
+                                <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Repeat password" class="dc-input !pe-14" autocomplete="new-password" required>
+                                <button type="button" data-toggle-pw="password_confirmation" class="absolute end-2.5 top-1/2 -translate-y-1/2 text-[0.72rem] font-semibold text-[var(--text-tertiary)] hover:text-[var(--text-primary)]">Show</button>
+                            </div>
+                            <p id="pwMatchMsg" class="hidden mt-1 text-[0.74rem] font-medium"></p>
                         </div>
+                    </div>
+
+                    <!-- Live Password Strength & Requirements Checklist -->
+                    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3 space-y-2.5">
+                        <div class="flex items-center justify-between text-[0.74rem]">
+                            <span class="font-semibold text-[var(--text-secondary)]">Password strength</span>
+                            <span id="pwStrengthLabel" class="font-mono font-semibold text-[var(--text-tertiary)]">Enter password</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5" aria-hidden="true">
+                            <span id="pwBar1" class="h-1.5 rounded-full bg-[var(--border-default)] transition-colors"></span>
+                            <span id="pwBar2" class="h-1.5 rounded-full bg-[var(--border-default)] transition-colors"></span>
+                            <span id="pwBar3" class="h-1.5 rounded-full bg-[var(--border-default)] transition-colors"></span>
+                            <span id="pwBar4" class="h-1.5 rounded-full bg-[var(--border-default)] transition-colors"></span>
+                        </div>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[0.73rem] text-[var(--text-tertiary)]" id="pwChecklist">
+                            <li data-rule="len" class="flex items-center gap-1.5"><span data-dot class="size-1.5 rounded-full bg-[var(--border-strong)]"></span><span>At least 8 characters</span></li>
+                            <li data-rule="upper" class="flex items-center gap-1.5"><span data-dot class="size-1.5 rounded-full bg-[var(--border-strong)]"></span><span>One uppercase letter (A-Z)</span></li>
+                            <li data-rule="lower" class="flex items-center gap-1.5"><span data-dot class="size-1.5 rounded-full bg-[var(--border-strong)]"></span><span>One lowercase letter (a-z)</span></li>
+                            <li data-rule="num" class="flex items-center gap-1.5"><span data-dot class="size-1.5 rounded-full bg-[var(--border-strong)]"></span><span>One number (0-9)</span></li>
+                            <li data-rule="sym" class="flex items-center gap-1.5 sm:col-span-2"><span data-dot class="size-1.5 rounded-full bg-[var(--border-strong)]"></span><span>One special character (!@#$%^&amp;*)</span></li>
+                        </ul>
+                        <p id="pwClientError" class="hidden text-[0.75rem] font-medium text-red-600 dark:text-red-400" role="alert"></p>
                     </div>
 
                     <x-turnstile theme="auto" />
@@ -154,6 +183,103 @@
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const form = document.getElementById('registerForm');
+            const pw = document.getElementById('password');
+            const pwc = document.getElementById('password_confirmation');
+            const matchMsg = document.getElementById('pwMatchMsg');
+            const strengthLabel = document.getElementById('pwStrengthLabel');
+            const clientErr = document.getElementById('pwClientError');
+            const bars = [1, 2, 3, 4].map((i) => document.getElementById('pwBar' + i));
+
+            document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.getAttribute('data-toggle-pw'));
+                    if (!target) return;
+                    const show = target.type === 'password';
+                    target.type = show ? 'text' : 'password';
+                    btn.textContent = show ? 'Hide' : 'Show';
+                });
+            });
+
+            const checkRules = (val) => ({
+                len: val.length >= 8,
+                upper: /[A-Z]/.test(val),
+                lower: /[a-z]/.test(val),
+                num: /[0-9]/.test(val),
+                sym: /[^A-Za-z0-9]/.test(val),
+            });
+
+            const updateUI = () => {
+                const val = pw.value;
+                const rules = checkRules(val);
+                let passed = 0;
+
+                Object.entries(rules).forEach(([key, ok]) => {
+                    if (ok) passed++;
+                    const li = document.querySelector(`#pwChecklist [data-rule="${key}"]`);
+                    if (!li) return;
+                    const dot = li.querySelector('[data-dot]');
+                    li.classList.toggle('text-primary-700', ok);
+                    li.classList.toggle('dark:text-primary-300', ok);
+                    li.classList.toggle('font-medium', ok);
+                    if (dot) {
+                        dot.className = ok
+                            ? 'size-1.5 rounded-full bg-primary-600 dark:bg-primary-400'
+                            : 'size-1.5 rounded-full bg-[var(--border-strong)]';
+                    }
+                });
+
+                const level = val.length === 0 ? 0 : passed <= 2 ? 1 : passed === 3 ? 2 : passed === 4 ? 3 : 4;
+                const meta = [
+                    { label: 'Enter password', color: 'bg-[var(--border-default)]', text: 'text-[var(--text-tertiary)]' },
+                    { label: 'Weak', color: 'bg-red-500', text: 'text-red-600 dark:text-red-400' },
+                    { label: 'Fair', color: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400' },
+                    { label: 'Good', color: 'bg-primary-400', text: 'text-primary-600 dark:text-primary-400' },
+                    { label: 'Strong', color: 'bg-primary-600', text: 'text-primary-700 dark:text-primary-300' },
+                ][level];
+
+                strengthLabel.textContent = meta.label;
+                strengthLabel.className = 'font-mono font-semibold ' + meta.text;
+                bars.forEach((b, i) => {
+                    b.className = 'h-1.5 rounded-full transition-colors ' + (i < level ? meta.color : 'bg-[var(--border-default)]');
+                });
+
+                if (pwc.value.length > 0) {
+                    const matched = pw.value === pwc.value;
+                    matchMsg.classList.remove('hidden');
+                    matchMsg.textContent = matched ? 'Passwords match.' : 'Passwords do not match.';
+                    matchMsg.className = 'mt-1 text-[0.74rem] font-medium ' + (matched ? 'text-primary-600 dark:text-primary-400' : 'text-red-600 dark:text-red-400');
+                } else {
+                    matchMsg.classList.add('hidden');
+                }
+                clientErr.classList.add('hidden');
+                return passed === 5;
+            };
+
+            pw.addEventListener('input', updateUI);
+            pwc.addEventListener('input', updateUI);
+
+            form.addEventListener('submit', (e) => {
+                const allOk = updateUI();
+                if (!allOk) {
+                    e.preventDefault();
+                    clientErr.textContent = 'Please meet all 5 password requirements above before creating your account.';
+                    clientErr.classList.remove('hidden');
+                    pw.focus();
+                    return;
+                }
+                if (pw.value !== pwc.value) {
+                    e.preventDefault();
+                    clientErr.textContent = 'Password confirmation does not match.';
+                    clientErr.classList.remove('hidden');
+                    pwc.focus();
+                }
+            });
+        })();
+    </script>
 
     @php
         $firebaseConfig = [

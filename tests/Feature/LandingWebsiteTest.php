@@ -17,7 +17,7 @@ class LandingWebsiteTest extends TestCase
     {
         $routes = [
             '/',
-            '/product',
+            '/gateway',
             '/platform',
             '/workflows',
             '/pricing',
@@ -34,14 +34,15 @@ class LandingWebsiteTest extends TestCase
             $response->assertStatus(200);
         }
 
-        // Legacy NVIDIA URL redirects cleanly to Product page
-        $this->get('/nvidia-architecture')->assertRedirect('/product')->assertStatus(301);
+        // Legacy URLs redirect cleanly to canonical /gateway page
+        $this->get('/nvidia-architecture')->assertRedirect('/gateway')->assertStatus(301);
+        $this->get('/product')->assertRedirect('/gateway')->assertStatus(301);
     }
 
     public function test_nvidia_only_appears_on_product_page_and_no_long_hyphens(): void
     {
-        // Product page hosts the NVIDIA stack
-        $product = $this->get('/product');
+        // Gateway page hosts the NVIDIA stack
+        $product = $this->get('/gateway');
         $product->assertStatus(200)
             ->assertSee('MarbleSequence Gateway')
             ->assertSee('NVIDIA Dynamo')
@@ -113,7 +114,11 @@ class LandingWebsiteTest extends TestCase
             ->assertDontSee('Open Console')
             ->assertDontSee('cf-turnstile')
             ->assertSee('Cookie Notice')
-            ->assertSee('Ask Assistant');
+            ->assertSee('app.chatwoot.com', false)
+            ->assertSee('UAsnX42QrCtsuoSJLgFzE4mM', false)
+            ->assertSee('Explore MarbleSequence Gateway')
+            ->assertDontSee('>Product<', false)
+            ->assertDontSee('>Sitemap<', false);
 
         // About Us page displays Vision, Mission, and updated founder bio
         $this->get('/company')
@@ -123,18 +128,22 @@ class LandingWebsiteTest extends TestCase
             ->assertSee('Our Mission')
             ->assertSee('MarbleSequence Gateway');
 
-        // Navbar Product button opens in same tab and no Console link in header
+        // Navbar Gateway button opens in same tab and no Console link in header
         $html = $home->getContent();
         $this->assertStringNotContainsString('>Sign in<', $html);
         $this->assertStringContainsString('/pricing/checkout/developer', $html);
         $this->assertStringContainsString('/pricing/checkout/growth', $html);
 
-        // Sitemap XML
+        // Sitemap XML (dynamic route & physical file)
         $sitemap = $this->get('/sitemap.xml');
         $sitemap->assertStatus(200);
         $this->assertStringContainsString('xml', (string) $sitemap->headers->get('Content-Type'));
-        $sitemap->assertSee('https://marblesequence.com/product', false)
+        $sitemap->assertSee('https://marblesequence.com/gateway', false)
             ->assertSee('https://marblesequence.com/pricing', false);
+
+        $staticSitemap = file_get_contents(public_path('sitemap.xml'));
+        $this->assertNotFalse(simplexml_load_string($staticSitemap));
+        $this->assertStringContainsString('https://marblesequence.com/gateway', $staticSitemap);
 
         // robots.txt
         $robots = file_get_contents(public_path('robots.txt'));
@@ -249,6 +258,37 @@ class LandingWebsiteTest extends TestCase
 
         $this->assertDatabaseHas('contact_inquiries', [
             'email' => 'nadia@example.com',
+            'plan_interest' => 'growth',
+        ]);
+    }
+
+    public function test_direct_stripe_checkout_redirects_straight_to_hosted_stripe_page(): void
+    {
+        Config::set('services.stripe.secret', 'sk_test_mock_direct_redirect_12345');
+
+        Http::fake([
+            'https://api.stripe.com/v1/checkout/sessions' => Http::response([
+                'id' => 'cs_test_hosted_001',
+                'url' => 'https://checkout.stripe.com/c/pay/cs_test_hosted_001',
+            ], 200),
+            'https://api.stripe.com/v1/checkout/sessions/cs_test_hosted_001' => Http::response([
+                'id' => 'cs_test_hosted_001',
+                'payment_status' => 'paid',
+                'amount_total' => 19900,
+                'customer_details' => ['name' => 'Kavin Dev', 'email' => 'kavin@example.com'],
+                'metadata' => ['interval' => 'monthly'],
+            ], 200),
+        ]);
+
+        $this->get('/pricing/checkout/growth?interval=monthly')
+            ->assertRedirect('https://checkout.stripe.com/c/pay/cs_test_hosted_001');
+
+        $this->get('/pricing/checkout/growth/success?session_id=cs_test_hosted_001')
+            ->assertRedirect(route('pricing.checkout', ['plan' => 'growth']))
+            ->assertSessionHas('checkout_receipt');
+
+        $this->assertDatabaseHas('contact_inquiries', [
+            'email' => 'kavin@example.com',
             'plan_interest' => 'growth',
         ]);
     }

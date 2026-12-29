@@ -17,7 +17,7 @@
                     <x-icon name="arrow-right" class="icon icon-shift"/>
                 </a>
                 <a href="{{ route('product') }}" class="btn btn-secondary btn-lg">
-                    Explore Product
+                    Explore MarbleSequence Gateway
                 </a>
             </div>
         </div>

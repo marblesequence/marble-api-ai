@@ -105,6 +105,8 @@ jobs:
               --exclude '.well-known/' \
               --exclude-glob 'vendor/**/.git*' \
               ./ .
+            put -O public public/robots.txt
+            put -O public public/sitemap.xml
             bye
           EOF
 

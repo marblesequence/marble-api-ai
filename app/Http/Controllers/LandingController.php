@@ -244,7 +244,7 @@ class LandingController extends Controller
 
         $urls = [
             ['loc' => $base.'/', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '1.0'],
-            ['loc' => $base.'/product', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $base.'/gateway', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $base.'/platform', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => $base.'/workflows', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => $base.'/pricing', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.9'],

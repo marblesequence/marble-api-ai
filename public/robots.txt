@@ -9,5 +9,6 @@ Disallow: /cpanel/
 Disallow: /deploy
 Disallow: /deploy/
 Disallow: /stripe/
+Disallow: /pricing/checkout/
 
 Sitemap: https://marblesequence.com/sitemap.xml

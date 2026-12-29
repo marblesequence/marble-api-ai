@@ -273,7 +273,29 @@ class DashboardTest extends TestCase
 
     public function test_registration_and_firebase_google_auth_and_dashboard_qa_updates(): void
     {
-        // Email registration creates Developer user and signs in
+        // Weak passwords rejected (too short, missing uppercase/number/symbol, mismatch)
+        $this->post('/register', [
+            'name' => 'Weak User',
+            'email' => 'weak@marblesequence.com',
+            'password' => 'simple',
+            'password_confirmation' => 'simple',
+        ])->assertSessionHasErrors('password');
+
+        $this->post('/register', [
+            'name' => 'Weak User',
+            'email' => 'weak@marblesequence.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertSessionHasErrors('password');
+
+        $this->post('/register', [
+            'name' => 'Weak User',
+            'email' => 'weak@marblesequence.com',
+            'password' => 'StrongPass123!',
+            'password_confirmation' => 'Different123!',
+        ])->assertSessionHasErrors('password');
+
+        // Strong email registration creates Developer user and signs in
         $this->post('/register', [
             'name' => 'New Dev',
             'email' => 'newdev@marblesequence.com',

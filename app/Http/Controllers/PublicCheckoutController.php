@@ -18,7 +18,7 @@ class PublicCheckoutController extends Controller
 {
     public function __construct(protected StripeSandboxService $stripe) {}
 
-    public function show(Request $request, string $plan): View
+    public function show(Request $request, string $plan): View|RedirectResponse
     {
         $plan = $plan === 'endpoint' ? 'growth' : $plan;
         $catalog = $this->stripe->catalogPlans();
@@ -28,6 +28,24 @@ class PublicCheckoutController extends Controller
         $planData = $catalog[$plan];
         $amountCents = $interval === 'annual' ? $planData['annual_cents'] : $planData['monthly_cents'];
         $hasLiveStripe = $this->stripe->hasRealSandboxKeys();
+        $stripeError = null;
+
+        if ($hasLiveStripe && ! session()->has('checkout_receipt') && ! $request->boolean('local')) {
+            try {
+                $session = $this->stripe->createCheckoutSession(
+                    $request->user(),
+                    $planData,
+                    $interval,
+                    null,
+                    route('pricing.checkout.success', ['plan' => $plan]),
+                    route('pricing')
+                );
+
+                return redirect()->away($session['url']);
+            } catch (\Throwable $e) {
+                $stripeError = 'Stripe Checkout could not be started: '.$e->getMessage();
+            }
+        }
 
         return view('landing.stripe-checkout', [
             'plan' => $planData,
@@ -35,7 +53,7 @@ class PublicCheckoutController extends Controller
             'amountFormatted' => '$'.number_format($amountCents / 100, 2),
             'hasLiveStripe' => $hasLiveStripe,
             'receipt' => session('checkout_receipt'),
-        ]);
+        ])->withErrors($stripeError ? ['stripe' => $stripeError] : []);
     }
 
     public function process(Request $request, string $plan): RedirectResponse
@@ -197,18 +215,40 @@ class PublicCheckoutController extends Controller
 
         $sessionId = (string) $request->query('session_id', '');
         $session = $sessionId !== '' ? $this->stripe->retrieveCheckoutSession($sessionId) : null;
+        $customerEmail = (string) ($session['customer_details']['email'] ?? $session['customer_email'] ?? '');
+        $customerName = (string) ($session['customer_details']['name'] ?? 'Subscriber');
+        $interval = ucfirst((string) ($session['metadata']['interval'] ?? 'Monthly'));
+        $amount = isset($session['amount_total'])
+            ? '$'.number_format(((int) $session['amount_total']) / 100, 2)
+            : '$'.number_format($catalog[$plan]['monthly_cents'] / 100, 2);
+        $invoiceNumber = 'STRIPE-'.strtoupper(Str::random(6));
+
+        if ($customerEmail !== '') {
+            ContactInquiry::create([
+                'name' => $customerName,
+                'email' => strtolower($customerEmail),
+                'plan_interest' => $plan,
+                'office' => 'usa',
+                'message' => sprintf(
+                    'Stripe Checkout confirmed: %s (%s) %s. Reference %s (Session %s).',
+                    $catalog[$plan]['name'],
+                    strtolower($interval),
+                    $amount,
+                    $invoiceNumber,
+                    $sessionId
+                ),
+            ]);
+        }
 
         return redirect()
             ->route('pricing.checkout', ['plan' => $plan])
             ->with('checkout_receipt', [
-                'invoice_number' => 'STRIPE-'.strtoupper(Str::random(6)),
+                'invoice_number' => $invoiceNumber,
                 'plan_name' => $catalog[$plan]['name'],
-                'interval' => ucfirst((string) ($session['metadata']['interval'] ?? 'Monthly')),
-                'amount' => isset($session['amount_total'])
-                    ? '$'.number_format(((int) $session['amount_total']) / 100, 2)
-                    : '$'.number_format($catalog[$plan]['monthly_cents'] / 100, 2),
-                'customer_name' => (string) ($session['customer_details']['name'] ?? 'Subscriber'),
-                'customer_email' => (string) ($session['customer_email'] ?? ''),
+                'interval' => $interval,
+                'amount' => $amount,
+                'customer_name' => $customerName,
+                'customer_email' => $customerEmail,
                 'card_brand' => 'Stripe',
                 'card_last4' => '••••',
             ]);

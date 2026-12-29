@@ -78,9 +78,9 @@ const initNavigation = () => {
 
 const initScrollSpy = () => {
     const navItems = Array.from(document.querySelectorAll('[data-nav-sections]'));
-    if (!navItems.length || !('IntersectionObserver' in window)) return;
+    if (!navItems.length) return;
 
-    const sectionMap = new Map();
+    const tracked = [];
     navItems.forEach((item) => {
         const ids = (item.getAttribute('data-nav-sections') || '')
             .split(',')
@@ -88,40 +88,56 @@ const initScrollSpy = () => {
             .filter(Boolean);
         ids.forEach((id) => {
             const section = document.getElementById(id);
-            if (section) sectionMap.set(section, item);
+            if (section) {
+                tracked.push({ section, item });
+            }
         });
     });
 
-    if (sectionMap.size === 0) return;
+    if (!tracked.length) return;
 
     const setActive = (activeEl) => {
         navItems.forEach((item) => item.classList.remove('is-active'));
         if (activeEl) activeEl.classList.add('is-active');
     };
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            const visible = entries
-                .filter((e) => e.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-            if (visible.length > 0) {
-                const targetNav = sectionMap.get(visible[0].target);
-                if (targetNav) setActive(targetNav);
+    let ticking = false;
+    const updateActiveNav = () => {
+        ticking = false;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const headerOffset = 140;
+
+        // Above the first tracked section: keep all scroll-spy links inactive
+        const ordered = tracked
+            .slice()
+            .sort((a, b) => a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top);
+
+        let activeItem = null;
+        for (const entry of ordered) {
+            const top = entry.section.getBoundingClientRect().top + scrollTop;
+            if (top - headerOffset <= scrollTop) {
+                activeItem = entry.item;
             }
-        },
-        {
-            rootMargin: '-25% 0px -55% 0px',
-            threshold: [0.1, 0.3, 0.6],
         }
-    );
 
-    sectionMap.forEach((_, section) => observer.observe(section));
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY < 160) {
-            navItems.forEach((item) => item.classList.remove('is-active'));
+        // At bottom of page, highlight the last tracked section's nav item
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
+            activeItem = ordered[ordered.length - 1].item;
         }
-    }, { passive: true });
+
+        setActive(activeItem);
+    };
+
+    const requestUpdate = () => {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateActiveNav);
+        }
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    updateActiveNav();
 };
 
 const initTabs = () => {
@@ -621,94 +637,6 @@ const initContactForms = () => {
     });
 };
 
-const initChatbot = () => {
-    const root = document.querySelector('[data-chatbot]');
-    if (!root) return;
-
-    const toggle = document.getElementById('msChatbotToggle');
-    const panel = document.getElementById('msChatbotPanel');
-    const closeBtn = root.querySelector('[data-chatbot-close]');
-    const messages = document.getElementById('msChatbotMessages');
-    const form = document.getElementById('msChatbotForm');
-    const input = document.getElementById('msChatbotInput');
-    if (!toggle || !panel || !messages || !form || !input) return;
-
-    const replyFor = (query) => {
-        const q = query.toLowerCase();
-        if (q.includes('product') || q.includes('nvidia') || q.includes('module') || q.includes('overview')) {
-            return 'MarbleSequence Gateway includes 6 core tools: AI Model Management, API Connection Management, API Access Management, Request History and Tracking, Configuration Management, and Usage and Performance Tracking. Explore more on <a href="/product" class="underline text-accent-ink">Product</a>.';
-        }
-        if (q.includes('price') || q.includes('pricing') || q.includes('plan') || q.includes('stripe') || q.includes('cost')) {
-            return 'We offer 3 plans: Developer Plan ($99/mo), Growth Plan ($199/mo), and Enterprise Plan (Custom Pricing). Checkout securely with Stripe on <a href="/pricing" class="underline text-accent-ink">Pricing</a>.';
-        }
-        if (q.includes('office') || q.includes('address') || q.includes('phone') || q.includes('kandy') || q.includes('san francisco')) {
-            return 'USA HQ: 101 California Street, San Francisco, CA 94111 (+1 415 104 0247).<br>Sri Lanka: No. 42, Peradeniya Road, Kandy 20000 (+94 81 083 0247). See <a href="/company#offices" class="underline text-accent-ink">Global Offices</a>.';
-        }
-        if (q.includes('api') || q.includes('security') || q.includes('rbac') || q.includes('key') || q.includes('role')) {
-            return 'API keys are SHA-256 hashed with masked prefixes. Access is governed by 4 RBAC roles (Administrator, ML Engineer, Developer, Viewer) with CSRF and Turnstile security. See <a href="/workflows" class="underline text-accent-ink">Workflows</a>.';
-        }
-        if (q.includes('login') || q.includes('dashboard') || q.includes('console') || q.includes('sign in') || q.includes('register')) {
-            return 'You can access the console or create an account (with Email or Google Sign-In) in a new tab: <a href="/login" target="_blank" rel="noopener noreferrer" class="underline text-accent-ink">Sign In</a> or <a href="/register" target="_blank" rel="noopener noreferrer" class="underline text-accent-ink">Create Account</a>.';
-        }
-        if (q.includes('contact') || q.includes('sales') || q.includes('demo') || q.includes('support') || q.includes('email')) {
-            return 'Reach our engineering and enterprise sales teams through the <a href="/contact" class="underline text-accent-ink">Contact page</a> or email enterprise@marblesequence.com.';
-        }
-        return 'Thanks for reaching out! You can explore our <a href="/product" class="underline text-accent-ink">Product</a>, check <a href="/pricing" class="underline text-accent-ink">Pricing</a>, or send your question directly on the <a href="/contact" class="underline text-accent-ink">Contact page</a>.';
-    };
-
-    const appendMsg = (html, isUser = false) => {
-        const bubble = document.createElement('div');
-        bubble.className = isUser
-            ? 'ml-8 rounded-xl rounded-tr-sm bg-accent px-3.5 py-2.5 text-on-accent leading-relaxed'
-            : 'mr-4 rounded-xl rounded-tl-sm border border-line bg-bg-raised px-3.5 py-2.5 text-text leading-relaxed';
-        if (isUser) {
-            bubble.textContent = html;
-        } else {
-            bubble.innerHTML = html;
-        }
-        messages.appendChild(bubble);
-        messages.scrollTop = messages.scrollHeight;
-    };
-
-    const setOpen = (open) => {
-        panel.classList.toggle('hidden', !open);
-        toggle.setAttribute('aria-expanded', String(open));
-        if (open) input.focus();
-    };
-
-    toggle.addEventListener('click', () => {
-        setOpen(panel.classList.contains('hidden'));
-    });
-    if (closeBtn) {
-        closeBtn.addEventListener('click', () => setOpen(false));
-    }
-
-    const handleSend = (text) => {
-        const cleaned = text.trim();
-        if (!cleaned) return;
-        appendMsg(cleaned, true);
-        setTimeout(() => appendMsg(replyFor(cleaned), false), 160);
-    };
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleSend(input.value);
-        input.value = '';
-    });
-
-    root.querySelectorAll('[data-chat-prompt]').forEach((chip) => {
-        chip.addEventListener('click', () => {
-            handleSend(chip.getAttribute('data-chat-prompt') || '');
-        });
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
-            setOpen(false);
-        }
-    });
-};
-
 const initCookieNotice = () => {
     const notice = document.getElementById('msCookieNotice');
     if (!notice) return;
@@ -784,6 +712,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initRevealAndCounters();
     initNewsletterForms();
     initContactForms();
-    initChatbot();
     initCookieNotice();
 });

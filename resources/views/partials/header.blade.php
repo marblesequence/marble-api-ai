@@ -58,7 +58,7 @@
                 </li>
                 <li>
                     <a href="{{ route('company') }}"
-                       data-nav-sections="faq,cta"
+                       data-nav-sections="testimonials,faq,cta"
                        class="nav-link {{ request()->routeIs('company') ? 'is-active' : '' }}">Company</a>
                 </li>
                 <li>
@@ -73,8 +73,8 @@
                 <span class="dark:hidden"><x-icon name="moon" class="h-4 w-4"/></span>
                 <span class="hidden dark:inline"><x-icon name="sun" class="h-4 w-4"/></span>
             </button>
-            <a href="{{ route('product') }}" class="btn btn-primary btn-sm hidden sm:inline-flex {{ request()->routeIs('product') ? 'ring-2 ring-accent/40' : '' }}">
-                Product
+            <a href="{{ route('product') }}" class="btn btn-primary btn-sm hidden sm:inline-flex whitespace-nowrap {{ request()->routeIs('product') ? 'ring-2 ring-accent/40' : '' }}">
+                MarbleSequence Gateway
                 <x-icon name="arrow-right" class="icon icon-shift"/>
             </a>
             <button type="button"
@@ -97,7 +97,7 @@
             <a href="{{ route('contact') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">Contact</a>
             <div class="mt-3 border-t border-line pt-4">
                 <a href="{{ route('product') }}" class="btn btn-primary btn-sm w-full">
-                    Product
+                    MarbleSequence Gateway
                     <x-icon name="arrow-right" class="icon icon-shift"/>
                 </a>
             </div>
