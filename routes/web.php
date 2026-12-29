@@ -18,10 +18,11 @@ use Illuminate\Support\Facades\Route;
 // Public product landing website
 Route::controller(LandingController::class)->group(function () {
     Route::get('/', 'home')->name('home');
-    Route::get('/gateway', 'product')->name('product');
-    Route::redirect('/product', '/gateway', 301);
+    Route::get('/marble-x1', 'product')->name('product');
+    Route::redirect('/gateway', '/marble-x1', 301);
+    Route::redirect('/product', '/marble-x1', 301);
     Route::get('/platform', 'platform')->name('platform');
-    Route::redirect('/nvidia-architecture', '/gateway', 301)->name('nvidia');
+    Route::redirect('/nvidia-architecture', '/marble-x1', 301)->name('nvidia');
     Route::get('/workflows', 'workflows')->name('workflows');
     Route::get('/pricing', 'pricing')->name('pricing');
     Route::get('/company', 'company')->name('company');

@@ -3,7 +3,7 @@
 return [
     'brand' => [
         'name' => 'MarbleSequence',
-        'product_name' => 'MarbleSequence Gateway',
+        'product_name' => 'Marble X.1',
         'company' => 'Marble Sequence Technologies',
         'domain' => 'marblesequence.com',
         'url' => 'https://marblesequence.com',
@@ -311,7 +311,7 @@ return [
             'layer' => 'Layer 5: Orchestration',
             'name' => 'NVIDIA Dynamo',
             'role' => 'Inference orchestration framework',
-            'summary' => 'Coordinates distributed prefill/decode workers, KV-cache-aware routing, and autoscaling across multi-node clusters behind MarbleSequence endpoints.',
+            'summary' => 'Coordinates distributed prefill/decode workers, KV-cache-aware routing, and autoscaling across multi-node clusters behind Marble X.1 endpoints.',
             'focus' => 'Disaggregated serving & request scheduling',
             'badge' => 'Orchestration',
         ],
@@ -319,7 +319,7 @@ return [
             'layer' => 'Layer 4: Microservices',
             'name' => 'NVIDIA NIM',
             'role' => 'Model inference microservices',
-            'summary' => 'Standardized containerized inference endpoints exposing consistent OpenAI-compatible APIs mapped directly to the MarbleSequence Model Registry.',
+            'summary' => 'Standardized containerized inference endpoints exposing consistent OpenAI-compatible APIs mapped directly to the Marble X.1 Model Registry.',
             'focus' => 'Containerized model packaging & APIs',
             'badge' => 'Microservices',
         ],

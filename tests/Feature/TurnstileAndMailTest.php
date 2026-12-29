@@ -23,7 +23,7 @@ class TurnstileAndMailTest extends TestCase
 
     public function test_public_pitch_pages_contain_no_proposed_wording(): void
     {
-        foreach (['/', '/gateway', '/platform', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms'] as $uri) {
+        foreach (['/', '/marble-x1', '/platform', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms'] as $uri) {
             $response = $this->get($uri);
             $response->assertStatus(200);
             $content = strtolower($response->getContent());

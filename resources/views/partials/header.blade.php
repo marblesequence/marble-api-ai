@@ -74,7 +74,7 @@
                 <span class="hidden dark:inline"><x-icon name="sun" class="h-4 w-4"/></span>
             </button>
             <a href="{{ route('product') }}" class="btn btn-primary btn-sm hidden sm:inline-flex whitespace-nowrap {{ request()->routeIs('product') ? 'ring-2 ring-accent/40' : '' }}">
-                MarbleSequence Gateway
+                Marble X.1
                 <x-icon name="arrow-right" class="icon icon-shift"/>
             </a>
             <button type="button"
@@ -97,7 +97,7 @@
             <a href="{{ route('contact') }}" class="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-text hover:bg-surface-2">Contact</a>
             <div class="mt-3 border-t border-line pt-4">
                 <a href="{{ route('product') }}" class="btn btn-primary btn-sm w-full">
-                    MarbleSequence Gateway
+                    Marble X.1
                     <x-icon name="arrow-right" class="icon icon-shift"/>
                 </a>
             </div>

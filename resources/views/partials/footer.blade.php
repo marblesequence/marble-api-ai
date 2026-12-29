@@ -48,7 +48,7 @@
                 <div>
                     <h2 class="mono-label">Explore</h2>
                     <ul class="mt-4 grid gap-2.5">
-                        <li><a class="footer-link" href="{{ route('product') }}">MarbleSequence Gateway</a></li>
+                        <li><a class="footer-link" href="{{ route('product') }}">Marble X.1</a></li>
                         <li><a class="footer-link" href="{{ route('workflows') }}">Developer Workflows</a></li>
                         <li><a class="footer-link" href="{{ route('home') }}#governance">RBAC Governance</a></li>
                         <li><a class="footer-link" href="{{ route('pricing') }}">Commercial Plans</a></li>

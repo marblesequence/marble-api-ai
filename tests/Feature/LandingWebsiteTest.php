@@ -17,7 +17,7 @@ class LandingWebsiteTest extends TestCase
     {
         $routes = [
             '/',
-            '/gateway',
+            '/marble-x1',
             '/platform',
             '/workflows',
             '/pricing',
@@ -34,17 +34,18 @@ class LandingWebsiteTest extends TestCase
             $response->assertStatus(200);
         }
 
-        // Legacy URLs redirect cleanly to canonical /gateway page
-        $this->get('/nvidia-architecture')->assertRedirect('/gateway')->assertStatus(301);
-        $this->get('/product')->assertRedirect('/gateway')->assertStatus(301);
+        // Legacy URLs redirect cleanly to canonical /marble-x1 page
+        $this->get('/nvidia-architecture')->assertRedirect('/marble-x1')->assertStatus(301);
+        $this->get('/product')->assertRedirect('/marble-x1')->assertStatus(301);
+        $this->get('/gateway')->assertRedirect('/marble-x1')->assertStatus(301);
     }
 
     public function test_nvidia_only_appears_on_product_page_and_no_long_hyphens(): void
     {
-        // Gateway page hosts the NVIDIA stack
-        $product = $this->get('/gateway');
+        // Marble X.1 page hosts the NVIDIA stack
+        $product = $this->get('/marble-x1');
         $product->assertStatus(200)
-            ->assertSee('MarbleSequence Gateway')
+            ->assertSee('Marble X.1')
             ->assertSee('NVIDIA Dynamo')
             ->assertSee('NVIDIA NIM')
             ->assertSee('NVIDIA Triton')
@@ -116,7 +117,8 @@ class LandingWebsiteTest extends TestCase
             ->assertSee('Cookie Notice')
             ->assertSee('app.chatwoot.com', false)
             ->assertSee('UAsnX42QrCtsuoSJLgFzE4mM', false)
-            ->assertSee('Explore MarbleSequence Gateway')
+            ->assertSee('Explore Marble X.1')
+            ->assertSee('Marble X.1')
             ->assertDontSee('>Product<', false)
             ->assertDontSee('>Sitemap<', false);
 
@@ -138,12 +140,12 @@ class LandingWebsiteTest extends TestCase
         $sitemap = $this->get('/sitemap.xml');
         $sitemap->assertStatus(200);
         $this->assertStringContainsString('xml', (string) $sitemap->headers->get('Content-Type'));
-        $sitemap->assertSee('https://marblesequence.com/gateway', false)
+        $sitemap->assertSee('https://marblesequence.com/marble-x1', false)
             ->assertSee('https://marblesequence.com/pricing', false);
 
         $staticSitemap = file_get_contents(public_path('sitemap.xml'));
         $this->assertNotFalse(simplexml_load_string($staticSitemap));
-        $this->assertStringContainsString('https://marblesequence.com/gateway', $staticSitemap);
+        $this->assertStringContainsString('https://marblesequence.com/marble-x1', $staticSitemap);
 
         // robots.txt
         $robots = file_get_contents(public_path('robots.txt'));
