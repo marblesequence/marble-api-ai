@@ -17,7 +17,7 @@ class LandingWebsiteTest extends TestCase
     {
         $routes = [
             '/',
-            '/marble-x1',
+            '/product',
             '/platform',
             '/workflows',
             '/pricing',
@@ -34,16 +34,16 @@ class LandingWebsiteTest extends TestCase
             $response->assertStatus(200);
         }
 
-        // Legacy URLs redirect cleanly to canonical /marble-x1 page
-        $this->get('/nvidia-architecture')->assertRedirect('/marble-x1')->assertStatus(301);
-        $this->get('/product')->assertRedirect('/marble-x1')->assertStatus(301);
-        $this->get('/gateway')->assertRedirect('/marble-x1')->assertStatus(301);
+        // Legacy URLs redirect cleanly to canonical /product page
+        $this->get('/nvidia-architecture')->assertRedirect('/product')->assertStatus(301);
+        $this->get('/marble-x1')->assertRedirect('/product')->assertStatus(301);
+        $this->get('/gateway')->assertRedirect('/product')->assertStatus(301);
     }
 
     public function test_nvidia_only_appears_on_product_page_and_no_long_hyphens(): void
     {
         // Marble X.1 page hosts the Planned NVIDIA integration roadmap
-        $product = $this->get('/marble-x1');
+        $product = $this->get('/product');
         $product->assertStatus(200)
             ->assertSee('Marble X.1')
             ->assertSee('Planned Infrastructure Roadmap')
@@ -134,7 +134,7 @@ class LandingWebsiteTest extends TestCase
             ->assertDontSee('>Sitemap<', false);
 
         // Verify public pages present as an AI platform without exposing Laravel/MySQL/SQL/PHP copy
-        foreach (['/', '/marble-x1', '/platform', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms'] as $uri) {
+        foreach (['/', '/product', '/platform', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms'] as $uri) {
             $body = $this->get($uri)->assertStatus(200)->getContent();
             $this->assertStringNotContainsStringIgnoringCase('laravel', $body, "Found 'Laravel' on {$uri}");
             $this->assertStringNotContainsStringIgnoringCase('mysql', $body, "Found 'MySQL' on {$uri}");
@@ -165,12 +165,12 @@ class LandingWebsiteTest extends TestCase
         $sitemap = $this->get('/sitemap.xml');
         $sitemap->assertStatus(200);
         $this->assertStringContainsString('xml', (string) $sitemap->headers->get('Content-Type'));
-        $sitemap->assertSee('https://marblesequence.com/marble-x1', false)
+        $sitemap->assertSee('https://marblesequence.com/product', false)
             ->assertSee('https://marblesequence.com/pricing', false);
 
         $staticSitemap = file_get_contents(public_path('sitemap.xml'));
         $this->assertNotFalse(simplexml_load_string($staticSitemap));
-        $this->assertStringContainsString('https://marblesequence.com/marble-x1', $staticSitemap);
+        $this->assertStringContainsString('https://marblesequence.com/product', $staticSitemap);
 
         // robots.txt
         $robots = file_get_contents(public_path('robots.txt'));
