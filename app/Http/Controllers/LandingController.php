@@ -30,7 +30,6 @@ class LandingController extends Controller
             'rbacRoles' => config('marblesequence.rbac_roles'),
             'governancePillars' => config('marblesequence.governance_pillars'),
             'plans' => config('marblesequence.plans'),
-            'testimonials' => config('marblesequence.testimonials'),
             'faqs' => config('marblesequence.faqs'),
         ]);
     }
@@ -73,7 +72,6 @@ class LandingController extends Controller
         return view('landing.pricing', [
             'brand' => config('marblesequence.brand'),
             'plans' => config('marblesequence.plans'),
-            'testimonials' => config('marblesequence.testimonials'),
             'faqs' => config('marblesequence.faqs'),
             'rbacRoles' => config('marblesequence.rbac_roles'),
         ]);

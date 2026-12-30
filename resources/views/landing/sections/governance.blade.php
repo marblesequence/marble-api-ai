@@ -10,53 +10,32 @@
         </div>
 
         <div class="mt-12 grid gap-6 lg:grid-cols-2">
-            <!-- Left: Ozmio-style 90-day uptime telemetry bars -->
+            <!-- Left: Governance Pillars & Built-in Security -->
             <div class="card card-pad flex flex-col justify-between" data-reveal>
                 <div>
                     <div class="flex items-center justify-between gap-3">
                         <h3 class="text-lg font-semibold text-text">Service Activity Overview</h3>
-                        <span class="badge badge-ok font-mono text-[0.68rem]">90-day view</span>
+                        <span class="badge badge-ok font-mono text-[0.68rem]">Audit-ready</span>
                     </div>
-                    <p class="mt-1.5 text-[0.86rem] text-muted">Review service availability and monitor the activity of your connected API services over time.</p>
+                    <p class="mt-1.5 text-[0.86rem] text-muted">Five built-in governance controls record ownership, configuration changes, and request activity in your SQL database.</p>
 
-                    <ul class="mt-7 grid gap-6">
-                        @foreach ([
-                            ['name' => 'Model Registry API', 'pct' => '99.99%', 'warns' => [74], 'downs' => []],
-                            ['name' => 'Endpoint Config Store', 'pct' => '99.98%', 'warns' => [42, 68], 'downs' => []],
-                            ['name' => 'Request Audit Ledger', 'pct' => '99.95%', 'warns' => [51], 'downs' => [28]],
-                        ] as $svc)
-                            <li>
-                                <div class="flex items-center justify-between text-[0.88rem]">
-                                    <span class="font-medium text-text">{{ $svc['name'] }}</span>
-                                    <span class="font-mono text-[0.78rem] text-muted">{{ $svc['pct'] }}</span>
-                                </div>
-                                <div class="uptime mt-2.5" aria-hidden="true">
-                                    @for ($d = 1; $d <= 90; $d++)
-                                        @php
-                                            $cls = in_array($d, $svc['downs']) ? 'down' : (in_array($d, $svc['warns']) ? 'warn' : 'up');
-                                        @endphp
-                                        <span class="{{ $cls }}"></span>
-                                    @endfor
+                    <ul class="mt-6 grid gap-3">
+                        @foreach ($governancePillars as $pillar)
+                            <li class="flex items-start gap-3 rounded-xl border border-line bg-bg-raised px-4 py-3">
+                                <x-icon name="shield" class="mt-0.5 h-4 w-4 flex-none text-accent-ink"/>
+                                <div>
+                                    <p class="text-[0.88rem] font-medium text-text">{{ $pillar['title'] }}</p>
+                                    <p class="mt-0.5 text-[0.8rem] text-muted">{{ $pillar['detail'] }}</p>
                                 </div>
                             </li>
                         @endforeach
                     </ul>
-                    <div class="mt-4 flex justify-between font-mono text-[0.7rem] text-faint" aria-hidden="true">
-                        <span>90 days ago</span>
-                        <span>today</span>
-                    </div>
                 </div>
 
-                <div class="mt-8 border-t border-line pt-6">
-                    <p class="mono-label mb-3">5 Governance Pillars</p>
-                    <ul class="grid gap-2 sm:grid-cols-2">
-                        @foreach ($governancePillars as $pillar)
-                            <li class="flex items-start gap-2 text-[0.83rem] text-muted">
-                                <x-icon name="shield" class="mt-0.5 h-3.5 w-3.5 flex-none text-accent-ink"/>
-                                <span>{{ $pillar['title'] }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
+                <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5 text-[0.75rem]">
+                    <span class="badge">SHA-256 hashed API keys</span>
+                    <span class="badge">CSRF &amp; Turnstile protection</span>
+                    <span class="badge">SQL activity log</span>
                 </div>
             </div>
 
@@ -93,7 +72,7 @@
                     </table>
                 </div>
                 <div class="border-t border-line bg-surface-2 px-6 py-4 text-[0.82rem] text-muted">
-                    Every role also includes scoped access to <strong class="font-medium text-text">Inference Request History</strong> and <strong class="font-medium text-text">Usage &amp; Performance Analytics</strong>.
+                    Every role also includes scoped access to <strong class="font-medium text-text">Request History and Tracking</strong> and <strong class="font-medium text-text">Usage and Performance Tracking</strong>.
                 </div>
             </div>
         </div>

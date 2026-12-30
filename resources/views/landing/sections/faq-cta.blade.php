@@ -31,7 +31,7 @@
     </div>
 </section>
 
-<!-- Final CTA card (Ozmio LLM API pattern) -->
+<!-- Final CTA card -->
 <section id="cta" class="section" aria-labelledby="cta-title">
     <div class="container-oz">
         <div class="card overflow-hidden p-7 sm:p-10 lg:p-12" data-reveal>
@@ -48,23 +48,30 @@
                             Contact Enterprise
                             <x-icon name="arrow-right" class="icon icon-shift"/>
                         </a>
-                        <a href="{{ route('company') }}" class="btn btn-secondary btn-lg">About the Company</a>
+                        <a href="{{ route('product') }}" class="btn btn-secondary btn-lg">Explore Marble X.1</a>
                     </div>
                 </div>
 
-                <div class="overflow-hidden rounded-2xl border border-line bg-bg-raised">
-                    <div class="flex items-center justify-between border-b border-line px-4 py-2.5">
-                        <span class="mono-label text-[0.68rem]">Laravel quickstart</span>
-                        <button type="button" class="btn btn-ghost btn-sm h-7 gap-1 px-2 text-[0.72rem]" data-copy-target="#cta-cmd" aria-label="Copy quickstart commands">
-                            <x-icon name="copy" class="h-3.5 w-3.5"/>
-                            <span data-copy-label>Copy</span>
-                        </button>
-                    </div>
-                    <pre class="code p-5"><code id="cta-cmd"><span class="text-faint">$</span> composer install
-<span class="text-faint">$</span> php artisan migrate --seed
-<span class="text-faint">$</span> php artisan serve
-<span class="text-ok">✓ MarbleSequence ready on http://127.0.0.1:8000</span>
-<span class="text-muted">  6 modules, 4 RBAC roles, SQL backed</span></code></pre>
+                <div class="rounded-2xl border border-line bg-bg-raised p-6">
+                    <p class="mono-label mb-4">Onboarding Flow</p>
+                    <ol class="grid gap-3 text-[0.88rem] text-muted">
+                        <li class="flex items-start gap-3">
+                            <span class="grid h-6 w-6 flex-none place-items-center rounded-md border border-line bg-surface font-mono text-[0.72rem] text-accent-ink">1</span>
+                            <span>Create your workspace and assign RBAC roles to team members.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="grid h-6 w-6 flex-none place-items-center rounded-md border border-line bg-surface font-mono text-[0.72rem] text-accent-ink">2</span>
+                            <span>Register externally hosted AI model endpoints and parameters.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="grid h-6 w-6 flex-none place-items-center rounded-md border border-line bg-surface font-mono text-[0.72rem] text-accent-ink">3</span>
+                            <span>Provision SHA-256 hashed API key records with named owners.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="grid h-6 w-6 flex-none place-items-center rounded-md border border-line bg-surface font-mono text-[0.72rem] text-accent-ink">4</span>
+                            <span>Review request logs, audit history, and SQL usage summaries.</span>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </div>

@@ -11,7 +11,7 @@
                 About Us
             </h1>
             <p class="lead max-w-2xl">
-                Marble Sequence Technologies is a SaaS company established on February 19, 2024. We focus on AI infrastructure and API management, helping businesses manage AI models, API connections, access details, and service activity through MarbleSequence Gateway.
+                Marble Sequence Technologies is a SaaS company established on February 19, 2024. We focus on AI infrastructure and API management, helping businesses manage AI models, API connections, access details, and service activity through Marble X.1.
             </p>
         </div>
     </section>
@@ -34,14 +34,39 @@
     </section>
 
     <section id="founder" class="section">
-        <div class="container-oz grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="container-oz grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
             <div class="card card-pad" data-reveal>
                 <p class="mono-label text-accent-ink">Founder &amp; Leadership</p>
-                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-text">{{ $brand['founder'] }}</h2>
-                <p class="mt-1 text-[0.95rem] text-muted">Founder, {{ $brand['company'] }}</p>
-                <p class="mt-5 text-[0.95rem] leading-relaxed text-muted">
-                    Kavin Rajendran founded Marble Sequence Technologies on February 19, 2024, to simplify AI model management, API connections, and service access for engineering teams. His vision is to bring essential AI management tools together in one organised platform.
+
+                <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-5">
+                    <img src="{{ asset('images/team/kavin-rajendran.png') }}"
+                         alt="Kavin Rajendran, Founder of MarbleSequence"
+                         class="h-28 w-28 sm:h-32 sm:w-32 flex-none rounded-2xl border border-line-strong object-cover object-top shadow-md"
+                         width="128"
+                         height="128">
+                    <div class="min-w-0">
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text">{{ $brand['founder'] }}</h2>
+                        <p class="mt-1 text-[0.92rem] font-medium text-muted">Kavin Rajendran | Founder, MarbleSequence</p>
+                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                            <span class="badge gap-1.5">
+                                <x-icon name="map-pin" class="h-3.5 w-3.5 text-accent-ink"/>
+                                San Francisco, United States
+                            </span>
+                            <a href="https://www.linkedin.com/company/marble-sequence-technologie/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="badge badge-accent gap-1.5 hover:border-line-strong transition-colors">
+                                <x-icon name="linkedin" class="h-3.5 w-3.5"/>
+                                LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mt-6 text-[0.95rem] leading-relaxed text-muted">
+                    Kavin Rajendran founded Marble Sequence Technologies on February 19, 2024, to simplify AI model management, API connections, and service access for engineering teams. Operating between San Francisco and Kandy, he directs product strategy and platform architecture across Marble X.1, focusing on clear governance, role-based access control, and reliable SQL-backed operational tooling for AI teams.
                 </p>
+
                 <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6">
                     <div>
                         <dt class="mono-label text-[0.66rem]">Founded Date</dt>
@@ -87,6 +112,31 @@
                     Contact Our Team
                     <x-icon name="arrow-right" class="icon icon-shift"/>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="section pt-0">
+        <div class="container-oz">
+            <div class="section-head mb-8" data-reveal>
+                <h2 class="h-section text-text">Engineering &amp; Delivery Organization</h2>
+                <p class="lead">Marble Sequence Technologies operates a dual-region team spanning product leadership in California and core engineering delivery in Sri Lanka.</p>
+            </div>
+            <div class="grid gap-6 md:grid-cols-2">
+                <article class="card card-pad" data-reveal>
+                    <span class="badge badge-accent">San Francisco, United States</span>
+                    <h3 class="mt-4 text-xl font-semibold text-text">Product Strategy &amp; Enterprise Partnerships</h3>
+                    <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">
+                        Leads Marble X.1 product roadmap planning, enterprise onboarding, commercial agreements, and client architecture reviews for North American and global organizations.
+                    </p>
+                </article>
+                <article class="card card-pad" data-reveal>
+                    <span class="badge badge-accent">Kandy, Sri Lanka</span>
+                    <h3 class="mt-4 text-xl font-semibold text-text">Platform Engineering &amp; Quality Assurance</h3>
+                    <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">
+                        Builds and maintains the PHP/Laravel backend, relational SQL schemas, RBAC security controls, Stripe billing integration, responsive UI, and automated QA test suites.
+                    </p>
+                </article>
             </div>
         </div>
     </section>

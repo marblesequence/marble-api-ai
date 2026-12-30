@@ -1,7 +1,7 @@
 @extends('layouts.landing')
 
-@section('title', 'Marble X.1 | Accelerated AI Inference & Model API Platform | MarbleSequence')
-@section('description', 'Explore Marble X.1 by MarbleSequence: six integrated AI management modules, role-based access governance, and a five-layer NVIDIA accelerated inference architecture.')
+@section('title', 'Marble X.1 | AI Model API Management Dashboard | MarbleSequence')
+@section('description', 'Marble X.1 is a centralized AI Model API management dashboard for registering, configuring, securing, and auditing externally hosted AI model endpoints, with a planned NVIDIA serving integration roadmap.')
 
 @section('content')
     <section class="relative overflow-hidden border-b border-line pt-16 pb-16 lg:pt-24 lg:pb-20">
@@ -10,8 +10,8 @@
             <h1 class="h-display max-w-4xl text-text">
                 Marble X.1
             </h1>
-            <p class="lead max-w-2xl">
-                Marble X.1 is MarbleSequence's flagship AI Model API and Accelerated Inference platform, combining centralized model management, API connection routing, credential governance, request tracking, and performance analytics over a five-layer NVIDIA serving stack.
+            <p class="lead max-w-3xl">
+                Marble X.1 is MarbleSequence's centralized AI Model API management dashboard for registering, configuring, securing, and auditing externally hosted or third-party AI model endpoints. MarbleSequence does not host or execute the underlying AI models.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
@@ -31,7 +31,7 @@
                     Inside Marble X.1: six core capabilities
                 </h2>
                 <p class="lead">
-                    Built on PHP, Laravel, and relational SQL storage, Marble X.1 keeps AI models, API connections, access details, configurations, request logs, and analytics organised in one platform.
+                    Built today on PHP, Laravel, and relational SQL storage, Marble X.1 keeps AI models, API connections, access details, configurations, request logs, and analytics organised in one platform.
                 </p>
             </div>
 
@@ -62,21 +62,22 @@
         </div>
     </section>
 
-    <!-- NVIDIA Five-Layer Technology Architecture (Exclusive to Marble X.1 Page) -->
+    <!-- Planned NVIDIA Technology Integration Roadmap (Exclusive to Marble X.1 Page) -->
     <section id="nvidia-stack" class="section divider-x bg-bg-raised" aria-labelledby="marble-x1-nvidia-title">
         <div class="container-oz">
             <div class="section-head mb-12" data-reveal>
+                <span class="badge badge-warn mb-4 w-fit">Planned Infrastructure Roadmap</span>
                 <h2 id="marble-x1-nvidia-title" class="h-section text-text">
-                    Marble X.1 NVIDIA technology architecture
+                    Planned NVIDIA Technology Integration
                 </h2>
                 <p class="lead">
-                    Marble X.1 unifies control-plane governance, endpoint routing, API key lifecycle, and request telemetry over a five-layer NVIDIA accelerated inference stack.
+                    Today, Marble X.1 operates as a PHP/Laravel and SQL control plane for managing external model APIs. On our infrastructure roadmap, we plan to integrate five NVIDIA serving layers (Dynamo, NIM, Triton, TensorRT-LLM, and CUDA) to enable future accelerated GPU inference orchestration behind Marble X.1 endpoints.
                 </p>
             </div>
 
-            <!-- Five-layer schematic -->
+            <!-- Five-layer planned schematic -->
             <div class="card mb-8 p-5 sm:p-7 overflow-x-auto" data-reveal>
-                <svg viewBox="0 0 1060 220" class="w-full min-w-[780px] h-auto" role="img" aria-label="Marble X.1 control plane to NVIDIA five-layer inference stack schematic">
+                <svg viewBox="0 0 1060 220" class="w-full min-w-[780px] h-auto" role="img" aria-label="Marble X.1 control plane to planned NVIDIA five-layer serving roadmap schematic">
                     <defs>
                         <marker id="arrowAccentMarbleX1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                             <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-ink)"/>
@@ -92,15 +93,15 @@
                     <line x1="196" y1="110" x2="226" y2="110" stroke="var(--accent-ink)" stroke-width="2" marker-end="url(#arrowAccentMarbleX1)"/>
 
                     <rect x="232" y="28" width="150" height="164" rx="14" fill="var(--bg-raised)" stroke="var(--accent-ink)" stroke-width="1.8"/>
-                    <text x="307" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--accent-ink)">CONTROL PLANE</text>
+                    <text x="307" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--accent-ink)">LIVE TODAY</text>
                     <text x="307" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">Marble X.1</text>
-                    <text x="307" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">Registry &amp; Configs</text>
+                    <text x="307" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">Laravel &amp; SQL</text>
                     <text x="307" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">RBAC &amp; Audit Logs</text>
-                    <text x="307" y="158" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">Usage Telemetry</text>
+                    <text x="307" y="158" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">API Key Governance</text>
 
-                    <line x1="382" y1="110" x2="412" y2="110" stroke="var(--accent-ink)" stroke-width="2" marker-end="url(#arrowAccentMarbleX1)"/>
+                    <line x1="382" y1="110" x2="412" y2="110" stroke="var(--accent-ink)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowAccentMarbleX1)"/>
 
-                    <text x="420" y="37" font-family="var(--font-mono)" font-size="10" fill="var(--faint)">NVIDIA ACCELERATED INFERENCE STACK</text>
+                    <text x="420" y="37" font-family="var(--font-mono)" font-size="10" fill="var(--faint)">PLANNED NVIDIA SERVING ROADMAP</text>
 
                     @php
                         $layers = [
@@ -112,12 +113,12 @@
                         ];
                     @endphp
                     @foreach ($layers as $i => [$lvl, $name, $role, $x])
-                        <rect x="{{ $x }}" y="48" width="114" height="124" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.4"/>
+                        <rect x="{{ $x }}" y="48" width="114" height="124" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 3"/>
                         <text x="{{ $x + 57 }}" y="76" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--accent-ink)">{{ $lvl }}</text>
                         <text x="{{ $x + 57 }}" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">{{ $name }}</text>
                         <text x="{{ $x + 57 }}" y="132" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">{{ $role }}</text>
                         @if ($i < 4)
-                            <line x1="{{ $x + 114 }}" y1="110" x2="{{ $x + 126 }}" y2="110" stroke="var(--line-strong)" stroke-width="1.8" marker-end="url(#arrowAccentMarbleX1)"/>
+                            <line x1="{{ $x + 114 }}" y1="110" x2="{{ $x + 126 }}" y2="110" stroke="var(--line-strong)" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrowAccentMarbleX1)"/>
                         @endif
                     @endforeach
                 </svg>
@@ -132,13 +133,13 @@
                                 <h3 class="mt-2 text-2xl font-semibold text-text">{{ $item['name'] }}</h3>
                                 <p class="mt-1 text-[0.88rem] text-muted">{{ $item['role'] }}</p>
                             </div>
-                            <span class="badge badge-ok mt-4 w-fit">{{ $item['badge'] }} layer</span>
+                            <span class="badge badge-warn mt-4 w-fit">{{ $item['badge'] }}</span>
                         </div>
                         <div class="flex flex-col justify-center">
                             <p class="text-[0.95rem] leading-relaxed text-muted">{{ $item['summary'] }}</p>
                             <div class="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-[0.78rem] text-text">
                                 <x-icon name="cpu" class="h-4 w-4 text-accent-ink"/>
-                                <span>Architectural focus: {{ $item['focus'] }}</span>
+                                <span>Target capability: {{ $item['focus'] }}</span>
                             </div>
                         </div>
                     </article>

@@ -200,69 +200,66 @@ const initGatewaySimulator = () => {
     if (!sim) return;
 
     const specs = {
-        'ms-llama-3.3-70b-v2': {
+        'meta-llama/llama-3.3-70b-instruct': {
             endpoint: '/v1/chat/completions',
-            version: 'v2.4.1',
-            latency: '138 ms',
-            tps: '164 tok/s',
-            owner: 'Core Inference Team',
-            status: '200 OK',
+            provider: 'Meta',
+            format: 'JSON',
+            auth: 'Bearer Key',
+            hosting: 'External API',
+            status: 'Schema Preview',
             response: {
-                id: 'req_ms_01JFQ8K9V2X4M',
-                object: 'gateway.inference.record',
-                model: 'ms-llama-3.3-70b-v2',
-                model_version: 'v2.4.1',
+                example_only: true,
+                object: 'marble_x1.request_log_schema',
+                model: 'meta-llama/llama-3.3-70b-instruct',
+                provider: 'Meta',
+                license: 'Llama 3.3 Community License',
                 endpoint: '/v1/chat/completions',
+                hosting: 'external_endpoint',
                 api_key_prefix: 'ms_live_••••9a42',
-                serving_runtime: 'TensorRT-LLM / Triton',
-                usage: { prompt_tokens: 48, completion_tokens: 186, total_tokens: 234 },
-                telemetry: { latency_ms: 138, status_code: 200, environment: 'production' },
-                status: 'recorded',
+                tracked_fields: ['request_uid', 'model_id', 'endpoint_id', 'status_code', 'latency_ms', 'total_tokens'],
             },
         },
-        'ms-nemotron-49b-v1': {
-            endpoint: '/v1/reasoning/completions',
-            version: 'v1.8.0',
-            latency: '154 ms',
-            tps: '142 tok/s',
-            owner: 'Platform Architecture',
-            status: '200 OK',
-            response: {
-                id: 'req_ms_01JFQ8M4P8R2D',
-                object: 'gateway.inference.record',
-                model: 'ms-nemotron-49b-v1',
-                model_version: 'v1.8.0',
-                endpoint: '/v1/reasoning/completions',
-                api_key_prefix: 'ms_live_••••3f18',
-                serving_runtime: 'Containerized Serving',
-                usage: { prompt_tokens: 62, completion_tokens: 214, total_tokens: 276 },
-                telemetry: { latency_ms: 154, status_code: 200, environment: 'production' },
-                status: 'recorded',
-            },
-        },
-        'ms-mistral-codestral-22b': {
+        'mistralai/codestral-22b': {
             endpoint: '/v1/code/completions',
-            version: 'v2.1.3',
-            latency: '96 ms',
-            tps: '218 tok/s',
-            owner: 'Developer Platform',
-            status: '200 OK',
+            provider: 'Mistral AI',
+            format: 'JSON',
+            auth: 'Bearer Key',
+            hosting: 'External API',
+            status: 'Schema Preview',
             response: {
-                id: 'req_ms_01JFQ8N9T1C6H',
-                object: 'gateway.inference.record',
-                model: 'ms-mistral-codestral-22b',
-                model_version: 'v2.1.3',
+                example_only: true,
+                object: 'marble_x1.request_log_schema',
+                model: 'mistralai/codestral-22b',
+                provider: 'Mistral AI',
+                license: 'MNPL-0.1',
                 endpoint: '/v1/code/completions',
+                hosting: 'external_endpoint',
+                api_key_prefix: 'ms_live_••••3f18',
+                tracked_fields: ['request_uid', 'model_id', 'endpoint_id', 'status_code', 'latency_ms', 'total_tokens'],
+            },
+        },
+        'deepseek-ai/deepseek-coder-33b': {
+            endpoint: '/v1/code/fim',
+            provider: 'DeepSeek',
+            format: 'JSON',
+            auth: 'Bearer Key',
+            hosting: 'External API',
+            status: 'Schema Preview',
+            response: {
+                example_only: true,
+                object: 'marble_x1.request_log_schema',
+                model: 'deepseek-ai/deepseek-coder-33b',
+                provider: 'DeepSeek',
+                license: 'DeepSeek Model License',
+                endpoint: '/v1/code/fim',
+                hosting: 'external_endpoint',
                 api_key_prefix: 'ms_live_••••7e01',
-                serving_runtime: 'TensorRT-LLM',
-                usage: { prompt_tokens: 112, completion_tokens: 148, total_tokens: 260 },
-                telemetry: { latency_ms: 96, status_code: 200, environment: 'production' },
-                status: 'recorded',
+                tracked_fields: ['request_uid', 'model_id', 'endpoint_id', 'status_code', 'latency_ms', 'total_tokens'],
             },
         },
     };
 
-    let currentModel = 'ms-llama-3.3-70b-v2';
+    let currentModel = 'meta-llama/llama-3.3-70b-instruct';
     let streamTimer = null;
 
     const outEl = sim.querySelector('[data-sim-out]');
@@ -285,10 +282,10 @@ const initGatewaySimulator = () => {
         if (codeBadge) {
             codeBadge.innerHTML = `<span class="text-ok">${spec.status}</span>`;
         }
-        setStat('latency', spec.latency);
-        setStat('tps', spec.tps);
-        setStat('version', spec.version);
-        setStat('state', 'Active');
+        setStat('format', spec.format);
+        setStat('auth', spec.auth);
+        setStat('provider', spec.provider);
+        setStat('hosting', spec.hosting);
 
         if (!outEl) return;
         if (instant || prefersReducedMotion()) {

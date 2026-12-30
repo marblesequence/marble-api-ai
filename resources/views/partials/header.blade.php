@@ -58,7 +58,7 @@
                 </li>
                 <li>
                     <a href="{{ route('company') }}"
-                       data-nav-sections="testimonials,faq,cta"
+                       data-nav-sections="faq,cta"
                        class="nav-link {{ request()->routeIs('company') ? 'is-active' : '' }}">Company</a>
                 </li>
                 <li>

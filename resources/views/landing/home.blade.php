@@ -1,7 +1,7 @@
 @extends('layouts.landing')
 
-@section('title', 'MarbleSequence Gateway | One Place to Keep Everything Connected')
-@section('description', 'MarbleSequence brings AI models, API connections, access details, and usage tracking together in one platform.')
+@section('title', 'MarbleSequence | Marble X.1 AI Model API Management Dashboard')
+@section('description', 'Marble X.1 is a centralized AI Model API management dashboard for registering, configuring, securing, and auditing externally hosted or third-party AI model endpoints.')
 
 @section('content')
     @include('landing.sections.hero')
@@ -12,6 +12,5 @@
     @include('landing.sections.workflows')
     @include('landing.sections.governance')
     @include('landing.sections.pricing')
-    @include('landing.sections.testimonials')
     @include('landing.sections.faq-cta')
 @endsection

@@ -42,10 +42,13 @@ class LandingWebsiteTest extends TestCase
 
     public function test_nvidia_only_appears_on_product_page_and_no_long_hyphens(): void
     {
-        // Marble X.1 page hosts the NVIDIA stack
+        // Marble X.1 page hosts the Planned NVIDIA integration roadmap
         $product = $this->get('/marble-x1');
         $product->assertStatus(200)
             ->assertSee('Marble X.1')
+            ->assertSee('Planned Infrastructure Roadmap')
+            ->assertSee('Planned NVIDIA Technology Integration')
+            ->assertSee('does not host or execute the underlying AI models')
             ->assertSee('NVIDIA Dynamo')
             ->assertSee('NVIDIA NIM')
             ->assertSee('NVIDIA Triton')
@@ -72,6 +75,7 @@ class LandingWebsiteTest extends TestCase
         $home = $this->get('/');
         $home->assertStatus(200)
             ->assertSee('One Place to Keep Everything Connected')
+            ->assertSee('does not host or execute the underlying AI models')
             ->assertSee('Everything You Need to Manage AI Services')
             ->assertSee('Everything You Need to Manage AI Models')
             ->assertSee('AI Model Management')
@@ -88,20 +92,17 @@ class LandingWebsiteTest extends TestCase
             ->assertSee('$199')
             ->assertSee('Enterprise Plan')
             ->assertSee('Custom Pricing')
-            ->assertSee('Experiences from Our Users')
-            ->assertSee('Daniel Carter')
-            ->assertSee('Sarah Mitchell')
-            ->assertSee('Michael Anderson')
-            ->assertSee('Emily Wilson')
-            ->assertSee('James Bennett')
             ->assertSee('Everything You Need to Know')
             ->assertSee('Bring Your AI Services Together')
-            ->assertDontSee('How does the accelerated serving architecture connect with MarbleSequence?')
+            ->assertSee('Built with Llama')
+            ->assertSee('meta-llama/llama-3.3-70b-instruct')
+            ->assertSee('Mistral AI')
+            ->assertSee('DeepSeek')
             ->assertSee('Marble Sequence Technologies Inc.')
             ->assertSee('Marble Sequence Technologies (Pvt) Ltd')
             ->assertSee('101 California Street')
             ->assertSee('No. 42, Peradeniya Road')
-            ->assertSee('+1 415 104 0247')
+            ->assertSee('+1 (415) 104-0247')
             ->assertSee('+94 81 083 0247')
             ->assertSee('Kavin Rajendran')
             ->assertSee('February 19, 2024')
@@ -114,6 +115,16 @@ class LandingWebsiteTest extends TestCase
             ->assertDontSee('GitHub')
             ->assertDontSee('Open Console')
             ->assertDontSee('cf-turnstile')
+            ->assertDontSee('2,126,700')
+            ->assertDontSee('1.4M')
+            ->assertDontSee('99.98%')
+            ->assertDontSee('99.99%')
+            ->assertDontSee('php artisan serve')
+            ->assertDontSee('MarbleSequence ready on http://127.0.0.1:8000')
+            ->assertDontSee('Laravel quickstart')
+            ->assertDontSee('Daniel Carter')
+            ->assertDontSee('ms-llama-3.3-70b-v2')
+            ->assertDontSee('Inconsistent usage monitoring')
             ->assertSee('Cookie Notice')
             ->assertSee('app.chatwoot.com', false)
             ->assertSee('UAsnX42QrCtsuoSJLgFzE4mM', false)
@@ -122,13 +133,17 @@ class LandingWebsiteTest extends TestCase
             ->assertDontSee('>Product<', false)
             ->assertDontSee('>Sitemap<', false);
 
-        // About Us page displays Vision, Mission, and updated founder bio
+        // About Us page displays Vision, Mission, Founder portrait, location & org
         $this->get('/company')
             ->assertStatus(200)
             ->assertSee('About Us')
             ->assertSee('Our Vision')
             ->assertSee('Our Mission')
-            ->assertSee('MarbleSequence Gateway');
+            ->assertSee('kavin-rajendran.png', false)
+            ->assertSee('San Francisco, United States')
+            ->assertSee('Kavin Rajendran | Founder, MarbleSequence')
+            ->assertSee('https://www.linkedin.com/company/marble-sequence-technologie/', false)
+            ->assertSee('Marble X.1');
 
         // Navbar Gateway button opens in same tab and no Console link in header
         $html = $home->getContent();

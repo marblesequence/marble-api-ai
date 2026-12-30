@@ -93,7 +93,7 @@
         </div>
 
         <div class="mt-10 flex flex-col gap-4 border-t border-line pt-6 text-[0.83rem] text-faint sm:flex-row sm:items-center sm:justify-between">
-            <p>© {{ now()->year }} {{ $brand['company'] }}. Founded {{ $brand['founded_date'] }} by {{ $brand['founder'] }}.</p>
+            <p>© {{ now()->year }} {{ $brand['company'] }}. Founded {{ $brand['founded_date'] }} by {{ $brand['founder'] }}. Built with Llama.</p>
             <div class="flex flex-wrap items-center gap-5">
                 <a class="footer-link text-[0.83rem]" href="{{ route('privacy') }}">Privacy</a>
                 <a class="footer-link text-[0.83rem]" href="{{ route('terms') }}">Terms</a>
