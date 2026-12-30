@@ -69,7 +69,7 @@
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="grid h-6 w-6 flex-none place-items-center rounded-md border border-line bg-surface font-mono text-[0.72rem] text-accent-ink">4</span>
-                            <span>Review request logs, audit history, and SQL usage summaries.</span>
+                            <span>Review request logs, audit trails, and intelligent usage summaries.</span>
                         </li>
                     </ol>
                 </div>

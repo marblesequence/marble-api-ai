@@ -1,7 +1,7 @@
 @extends('layouts.landing')
 
 @section('title', 'Platform Architecture | MarbleSequence')
-@section('description', 'Explore MarbleSequence’s six control-plane modules, PHP/Laravel and SQL architecture, and governance pillars.')
+@section('description', 'Explore MarbleSequence’s six intelligent AI control-plane modules, architecture, and enterprise governance pillars.')
 
 @section('content')
     <section class="relative overflow-hidden border-b border-line pt-16 pb-16 lg:pt-24 lg:pb-20">
@@ -11,7 +11,7 @@
                 Platform modules and architecture
             </h1>
             <p class="lead max-w-2xl">
-                Built with PHP/Laravel and a relational SQL database, MarbleSequence organizes AI models, API endpoints, credential records, request logs, configurations, and usage reporting.
+                Designed as an intelligent AI API control plane, MarbleSequence organizes AI models, API endpoints, credential records, request logs, configurations, and smart usage reporting.
             </p>
         </div>
     </section>
@@ -53,9 +53,9 @@
     <section class="section divider-x bg-bg-raised">
         <div class="container-oz grid gap-6 lg:grid-cols-2">
             <div class="card card-pad" data-reveal>
-                <h2 class="text-2xl font-semibold text-text">PHP / Laravel + SQL Foundation</h2>
+                <h2 class="text-2xl font-semibold text-text">Intelligent Control-Plane Architecture</h2>
                 <ul class="mt-5 grid gap-3 text-[0.9rem] text-muted">
-                    <li class="flex items-start gap-2.5"><x-icon name="database" class="mt-0.5 h-4 w-4 flex-none text-accent-ink"/><span>Relational SQL database (SQLite / MySQL) with normalized foreign keys and CRUD workflows.</span></li>
+                    <li class="flex items-start gap-2.5"><x-icon name="database" class="mt-0.5 h-4 w-4 flex-none text-accent-ink"/><span>Structured, high-integrity data store with full model-to-endpoint relationship mapping and audit trails.</span></li>
                     <li class="flex items-start gap-2.5"><x-icon name="shield" class="mt-0.5 h-4 w-4 flex-none text-accent-ink"/><span>Role-based access across Administrator, ML Engineer, Developer, and Viewer roles.</span></li>
                     <li class="flex items-start gap-2.5"><x-icon name="sliders" class="mt-0.5 h-4 w-4 flex-none text-accent-ink"/><span>Server-side API configuration validation and chronological activity history.</span></li>
                     <li class="flex items-start gap-2.5"><x-icon name="bar-chart" class="mt-0.5 h-4 w-4 flex-none text-accent-ink"/><span>Responsive UI optimized for desktop, tablet, and mobile engineering teams.</span></li>

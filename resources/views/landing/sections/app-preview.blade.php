@@ -216,7 +216,7 @@
                                 </div>
                             </div>
                             <ul class="mt-5 grid gap-2.5 text-[0.86rem] text-muted">
-                                <li class="flex items-center gap-2"><x-icon name="check" class="h-4 w-4 text-accent-ink"/> Parameter range validation before SQL commit</li>
+                                <li class="flex items-center gap-2"><x-icon name="check" class="h-4 w-4 text-accent-ink"/> Automated parameter validation before deployment</li>
                                 <li class="flex items-center gap-2"><x-icon name="check" class="h-4 w-4 text-accent-ink"/> Explicit timeout, retry, and rate-limit fields</li>
                                 <li class="flex items-center gap-2"><x-icon name="check" class="h-4 w-4 text-accent-ink"/> Automatic revision numbering on updates</li>
                             </ul>
@@ -250,7 +250,7 @@
                     <div class="mt-6 grid gap-4 sm:grid-cols-3">
                         <div class="rounded-xl border border-line bg-bg-raised p-4">
                             <p class="mono-label">Request Volume Tracking</p>
-                            <p class="mt-2 text-lg font-semibold text-text">Daily SQL totals</p>
+                            <p class="mt-2 text-lg font-semibold text-text">Real-time request volumes</p>
                             <p class="mt-1 text-[0.78rem] text-muted">Aggregated from logged workspace records</p>
                         </div>
                         <div class="rounded-xl border border-line bg-bg-raised p-4">
@@ -266,7 +266,7 @@
                     </div>
                     <div class="mt-5 rounded-xl border border-line bg-bg-raised p-4" aria-label="Illustrative analytics chart layout">
                         <div class="mb-2 flex items-center justify-between text-[0.72rem] text-faint font-mono">
-                            <span>Illustrative analytics layout (live SQL data in authenticated console)</span>
+                            <span>Illustrative analytics layout (live workspace telemetry in authenticated console)</span>
                             <span>14-day view</span>
                         </div>
                         <svg viewBox="0 0 700 145" class="h-36 w-full" role="img" aria-label="Illustrative 14-day bar and trend chart layout">

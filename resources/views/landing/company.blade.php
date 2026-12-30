@@ -64,7 +64,7 @@
                 </div>
 
                 <p class="mt-6 text-[0.95rem] leading-relaxed text-muted">
-                    Kavin Rajendran founded Marble Sequence Technologies on February 19, 2024, to simplify AI model management, API connections, and service access for engineering teams. Operating between San Francisco and Kandy, he directs product strategy and platform architecture across Marble X.1, focusing on clear governance, role-based access control, and reliable SQL-backed operational tooling for AI teams.
+                    Kavin Rajendran founded Marble Sequence Technologies on February 19, 2024, to simplify AI model management, API connections, and service access for engineering teams. Operating between San Francisco and Kandy, he directs product strategy and platform architecture across Marble X.1, focusing on clear governance, role-based access control, and intelligent operational tooling for modern AI teams.
                 </p>
 
                 <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6">
@@ -134,7 +134,7 @@
                     <span class="badge badge-accent">Kandy, Sri Lanka</span>
                     <h3 class="mt-4 text-xl font-semibold text-text">Platform Engineering &amp; Quality Assurance</h3>
                     <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">
-                        Builds and maintains the PHP/Laravel backend, relational SQL schemas, RBAC security controls, Stripe billing integration, responsive UI, and automated QA test suites.
+                        Builds and maintains the core AI control-plane services, API governance engine, RBAC security controls, Stripe billing integration, responsive console UI, and automated QA test suites.
                     </p>
                 </article>
             </div>

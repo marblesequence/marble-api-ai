@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
 
     <title>@yield('title', 'MarbleSequence | AI Model API & Inference Gateway Control Plane')</title>
-    <meta name="description" content="@yield('description', 'MarbleSequence centralizes AI model registries, API endpoint configurations, API key records, inference request history, and usage analytics built on Laravel and SQL.')">
+    <meta name="description" content="@yield('description', 'MarbleSequence is an intelligent AI operations control plane for managing model APIs, endpoints, access keys, request telemetry, and governance.')">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @if (config('services.turnstile.enabled') && request()->routeIs('contact'))

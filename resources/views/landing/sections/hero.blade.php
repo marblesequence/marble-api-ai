@@ -50,7 +50,7 @@
                         <div class="flex items-center border-b border-line px-3">
                             <div class="no-scrollbar flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Request snippet language">
                                 <button type="button" role="tab" id="st-curl" aria-controls="sp-curl" aria-selected="true" class="code-tab">cURL</button>
-                                <button type="button" role="tab" id="st-php" aria-controls="sp-php" aria-selected="false" tabindex="-1" class="code-tab">PHP / Laravel</button>
+                                <button type="button" role="tab" id="st-go" aria-controls="sp-go" aria-selected="false" tabindex="-1" class="code-tab">Go</button>
                                 <button type="button" role="tab" id="st-py" aria-controls="sp-py" aria-selected="false" tabindex="-1" class="code-tab">Python</button>
                                 <button type="button" role="tab" id="st-js" aria-controls="sp-js" aria-selected="false" tabindex="-1" class="code-tab">JavaScript</button>
                             </div>
@@ -73,15 +73,14 @@
     ]
   }'</span></code></pre>
 
-                            <pre id="sp-php" role="tabpanel" aria-labelledby="st-php" class="code" tabindex="0" hidden><code><span class="tok-k">use</span> Illuminate\Support\Facades\Http;
+                            <pre id="sp-go" role="tabpanel" aria-labelledby="st-go" class="code" tabindex="0" hidden><code><span class="tok-k">package</span> main
 
-<span class="tok-c">// Example payload logged to Marble X.1</span>
-$response = Http::<span class="tok-f">withToken</span>(config(<span class="tok-s">'services.llm.key'</span>))
-    -><span class="tok-f">post</span>(<span class="tok-s">'https://your-endpoint.example.com<span data-sim-endpoint-name>/v1/chat/completions</span>'</span>, [
-        <span class="tok-s">'model'</span>       => <span class="tok-s">'<span data-sim-model-name>meta-llama/llama-3.3-70b-instruct</span>'</span>,
-        <span class="tok-s">'temperature'</span> => <span class="tok-n">0.2</span>,
-        <span class="tok-s">'max_tokens'</span>  => <span class="tok-n">512</span>,
-    ]);</code></pre>
+<span class="tok-k">import</span> (<span class="tok-s">"bytes"</span>; <span class="tok-s">"net/http"</span>; <span class="tok-s">"os"</span>)
+
+payload := []<span class="tok-k">byte</span>(<span class="tok-s">`{"model":"<span data-sim-model-name>meta-llama/llama-3.3-70b-instruct</span>","temperature":0.2}`</span>)
+req, _ := http.<span class="tok-f">NewRequest</span>(<span class="tok-s">"POST"</span>, <span class="tok-s">"https://your-endpoint.example.com<span data-sim-endpoint-name>/v1/chat/completions</span>"</span>, bytes.<span class="tok-f">NewBuffer</span>(payload))
+req.Header.<span class="tok-f">Set</span>(<span class="tok-s">"Authorization"</span>, <span class="tok-s">"Bearer "</span>+os.<span class="tok-f">Getenv</span>(<span class="tok-s">"API_KEY"</span>))
+resp, _ := http.DefaultClient.<span class="tok-f">Do</span>(req)</code></pre>
 
                             <pre id="sp-py" role="tabpanel" aria-labelledby="st-py" class="code" tabindex="0" hidden><code><span class="tok-k">import</span> requests, os
 

@@ -133,6 +133,16 @@ class LandingWebsiteTest extends TestCase
             ->assertDontSee('>Product<', false)
             ->assertDontSee('>Sitemap<', false);
 
+        // Verify public pages present as an AI platform without exposing Laravel/MySQL/SQL/PHP copy
+        foreach (['/', '/marble-x1', '/platform', '/workflows', '/pricing', '/company', '/contact', '/privacy', '/terms'] as $uri) {
+            $body = $this->get($uri)->assertStatus(200)->getContent();
+            $this->assertStringNotContainsStringIgnoringCase('laravel', $body, "Found 'Laravel' on {$uri}");
+            $this->assertStringNotContainsStringIgnoringCase('mysql', $body, "Found 'MySQL' on {$uri}");
+            $this->assertStringNotContainsStringIgnoringCase('sqlite', $body, "Found 'SQLite' on {$uri}");
+            $this->assertStringNotContainsStringIgnoringCase('tailwind', $body, "Found 'Tailwind' on {$uri}");
+            $this->assertStringNotContainsString('PHP/', $body, "Found 'PHP/' on {$uri}");
+        }
+
         // About Us page displays Vision, Mission, Founder portrait, location & org
         $this->get('/company')
             ->assertStatus(200)

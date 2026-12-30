@@ -389,19 +389,21 @@ CODE,
             'step' => '02',
             'title' => 'Connect Your API Services',
             'summary' => 'Connect your AI models to the right API endpoints. Organise connection details and manage the settings required for each service.',
-            'lang' => 'PHP / Laravel',
+            'lang' => 'Python',
             'code' => <<<'CODE'
-$endpoint = ApiEndpoint::create([
-    'name'       => 'chat-completions-prod',
-    'url'        => 'https://api.marblesequence.com/v1/chat/completions',
-    'model_id'   => $model->id,
-    'status'     => 'active',
-    'config'     => [
-        'temperature' => 0.2,
-        'max_tokens'  => 2048,
-        'timeout_ms'  => 15000,
-    ],
-]);
+import requests, os
+
+res = requests.post(
+    "https://api.marblesequence.com/v1/endpoints",
+    headers={"Authorization": f"Bearer {os.environ['MS_ADMIN_TOKEN']}"},
+    json={
+        "name": "chat-completions-prod",
+        "url": "https://your-endpoint.example.com/v1/chat/completions",
+        "model": "meta-llama/llama-3.3-70b-instruct",
+        "status": "active",
+        "config": {"temperature": 0.2, "max_tokens": 2048},
+    },
+)
 CODE,
         ],
         [
@@ -425,16 +427,15 @@ CODE,
             'step' => '04',
             'title' => 'Review Requests and Usage',
             'summary' => 'Review API request history, model activity, and service performance. Keep track of important details and understand your overall usage.',
-            'lang' => 'SQL Summary',
+            'lang' => 'Analytics API',
             'code' => <<<'CODE'
-SELECT m.slug,
-       COUNT(r.id) AS total_requests,
-       AVG(r.latency_ms) AS avg_latency_ms,
-       SUM(CASE WHEN r.status_code = 200 THEN 1 ELSE 0 END) AS ok_count
-FROM inference_requests r
-JOIN ai_models m ON m.id = r.model_id
-GROUP BY m.slug
-ORDER BY total_requests DESC;
+GET /api/v1/analytics/usage?window=7d
+{
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "window": "7d",
+  "status_breakdown": { "2xx": "99%", "4xx": "1%" },
+  "group_by": ["model", "endpoint", "environment"]
+}
 CODE,
         ],
     ],
@@ -513,11 +514,11 @@ CODE,
     'faqs' => [
         [
             'q' => 'What does MarbleSequence manage for AI engineering teams?',
-            'a' => 'MarbleSequence centralizes AI model registries, versioned API endpoints, hashed API key records, parameter configurations, inference request logs, and usage analytics inside a single Laravel and SQL operational control plane.',
+            'a' => 'MarbleSequence centralizes AI model registries, versioned API endpoints, hashed API key records, parameter configurations, inference request logs, and usage analytics inside a unified, intelligent AI operations control plane.',
         ],
         [
-            'q' => 'What technology stack powers the MarbleSequence platform?',
-            'a' => 'The platform runs on PHP/Laravel for both the public product website and the authenticated management console, backed by a relational SQL database (SQLite/MySQL compatible), Tailwind CSS v4 via Vite, SMTP notifications, and Cloudflare Turnstile bot protection.',
+            'q' => 'How is the MarbleSequence platform architected for AI teams?',
+            'a' => 'MarbleSequence is engineered as an enterprise cloud control plane with structured high-integrity data storage, automated parameter validation, encrypted API key governance, role-based access control, real-time analytics reporting, and Cloudflare Turnstile edge protection.',
         ],
         [
             'q' => 'Which user roles are supported for access governance?',

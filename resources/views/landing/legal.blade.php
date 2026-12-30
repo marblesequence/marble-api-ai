@@ -41,7 +41,7 @@
                     <div>
                         <h2 class="text-lg font-semibold text-text">4. Third-Party Service Processors</h2>
                         <ul class="mt-2 list-disc ps-5 space-y-1.5">
-                            <li><strong class="text-text">Formspree:</strong> Dual-delivers contact inquiries and newsletter opt-ins to our engineering inbox alongside our SQL database.</li>
+                            <li><strong class="text-text">Formspree:</strong> Dual-delivers contact inquiries and newsletter opt-ins to our engineering inbox alongside our encrypted application database.</li>
                             <li><strong class="text-text">Stripe:</strong> Processes subscription checkouts and invoice records. Card numbers are never stored on our application servers.</li>
                             <li><strong class="text-text">Google Firebase Authentication:</strong> Provides optional Google Sign-In identity verification for dashboard access.</li>
                             <li><strong class="text-text">Cloudflare Turnstile:</strong> Protects contact and authentication forms against automated spam and bot traffic.</li>

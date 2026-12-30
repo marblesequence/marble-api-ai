@@ -17,7 +17,7 @@
                         <h3 class="text-lg font-semibold text-text">Service Activity Overview</h3>
                         <span class="badge badge-ok font-mono text-[0.68rem]">Audit-ready</span>
                     </div>
-                    <p class="mt-1.5 text-[0.86rem] text-muted">Five built-in governance controls record ownership, configuration changes, and request activity in your SQL database.</p>
+                    <p class="mt-1.5 text-[0.86rem] text-muted">Five built-in governance controls record ownership, configuration changes, and request activity inside a tamper-evident enterprise audit store.</p>
 
                     <ul class="mt-6 grid gap-3">
                         @foreach ($governancePillars as $pillar)
@@ -35,7 +35,7 @@
                 <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5 text-[0.75rem]">
                     <span class="badge">SHA-256 hashed API keys</span>
                     <span class="badge">CSRF &amp; Turnstile protection</span>
-                    <span class="badge">SQL activity log</span>
+                    <span class="badge">Immutable activity log</span>
                 </div>
             </div>
 

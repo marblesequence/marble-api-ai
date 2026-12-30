@@ -31,7 +31,7 @@
                     Inside Marble X.1: six core capabilities
                 </h2>
                 <p class="lead">
-                    Built today on PHP, Laravel, and relational SQL storage, Marble X.1 keeps AI models, API connections, access details, configurations, request logs, and analytics organised in one platform.
+                    Engineered as an intelligent AI operations control plane, Marble X.1 keeps AI models, API connections, access details, configurations, request logs, and analytics organised in one platform.
                 </p>
             </div>
 
@@ -71,7 +71,7 @@
                     Planned NVIDIA Technology Integration
                 </h2>
                 <p class="lead">
-                    Today, Marble X.1 operates as a PHP/Laravel and SQL control plane for managing external model APIs. On our infrastructure roadmap, we plan to integrate five NVIDIA serving layers (Dynamo, NIM, Triton, TensorRT-LLM, and CUDA) to enable future accelerated GPU inference orchestration behind Marble X.1 endpoints.
+                    Today, Marble X.1 operates as a centralized AI management control plane for governing external model APIs. On our infrastructure roadmap, we plan to integrate five NVIDIA serving layers (Dynamo, NIM, Triton, TensorRT-LLM, and CUDA) to enable future accelerated GPU inference orchestration behind Marble X.1 endpoints.
                 </p>
             </div>
 
@@ -95,7 +95,7 @@
                     <rect x="232" y="28" width="150" height="164" rx="14" fill="var(--bg-raised)" stroke="var(--accent-ink)" stroke-width="1.8"/>
                     <text x="307" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--accent-ink)">LIVE TODAY</text>
                     <text x="307" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">Marble X.1</text>
-                    <text x="307" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">Laravel &amp; SQL</text>
+                    <text x="307" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">AI Control Plane</text>
                     <text x="307" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">RBAC &amp; Audit Logs</text>
                     <text x="307" y="158" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">API Key Governance</text>
 
